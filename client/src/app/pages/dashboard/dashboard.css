@@ -1,7 +1,14 @@
 .test-card {
+  background: #f7f3fc;
+  border-color: #e4daef;
   transition:
     border-color 0.2s,
     box-shadow 0.2s;
+}
+
+:host-context(.my-app-dark) .test-card {
+  background: #292331;
+  border-color: #51465e;
 }
 
 .test-card:hover {

@@ -94,30 +94,22 @@
   justify-content: center;
 }
 
-.category-select {
-  width: 165px;
+.question-count-pill {
+  background: #f1ebfa;
+  border: 1px solid #e6dcf6;
+  color: #704ab8;
+  font-weight: 600;
 }
 
-.category-select::ng-deep .p-select-label {
-  min-height: 0;
-  padding: 5px 4px;
-  font-size: 10px;
-}
-
-.category-select::ng-deep .p-select-dropdown {
-  width: 28px;
+.session-count-pill {
+  background: #e9f4ed;
+  border: 1px solid #d5e8dc;
+  color: #3e704e;
+  font-weight: 600;
 }
 
 @media (max-width: 760px) {
   .shuffle-options {
     width: min(250px, 100%);
-  }
-
-  .category-select {
-    width: 129px;
-  }
-
-  .category-select::ng-deep .p-select-label {
-    font-size: 9px;
   }
 }

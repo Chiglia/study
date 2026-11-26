@@ -2,6 +2,8 @@ html.my-app-dark {
   --ink: #f0eaf5;
   --muted: #aaa0b5;
   --border: #3a3343;
+  --control-background: #211c28;
+  --control-border: #443a4f;
   background: #17141c;
 }
 
@@ -30,6 +32,8 @@ html.my-app-dark .category-pill,
 html.my-app-dark .empty-icon,
 html.my-app-dark .answer-letter,
 html.my-app-dark .result-icon { background: #30263e; border-color: #4a395e; color: #c0a5e4; }
+html.my-app-dark .question-count-pill { background: #30263e; border-color: #4a395e; color: #c0a5e4; font-weight: 600; }
+html.my-app-dark .session-count-pill { background: #1d3027; border-color: #315541; color: #9ac3a9; font-weight: 600; }
 html.my-app-dark .session-badge,
 html.my-app-dark .local-note { background: #1d3027; border-color: #315541; color: #9ac3a9; }
 html.my-app-dark .order-choice,

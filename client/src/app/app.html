@@ -1,15 +1,32 @@
 <ng-container *transloco="let t">
   <div class="app-layout">
     <aside class="sidebar">
-      <a class="brand" routerLink="/" [attr.aria-label]="t('app.brandLabel')"><span class="brand-icon"><i class="pi pi-bolt"></i></span>Quiz<span>Flow</span></a>
-      <div class="workspace-label">{{ t('app.workspace') }}</div>
-      <nav [attr.aria-label]="t('app.mainNavigation')">
-        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"><i class="pi pi-th-large"></i> {{ t('app.dashboard') }}</a>
-      </nav>
-      <app-test-navigation />
-      <div class="sidebar-bottom">
-        <button class="help-button" (click)="help.set(true)"><i class="pi pi-question-circle"></i> {{ t('app.help') }} <i class="pi pi-arrow-up-right"></i></button>
-        <div class="sidebar-footer">{{ t('app.sidebarFooter') }}</div>
+      <div class="sidebar-header flex items-center justify-between">
+        <a class="brand" routerLink="/" [attr.aria-label]="t('app.brandLabel')"><span class="brand-icon"><i class="pi pi-bolt"></i></span>Quiz<span>Flow</span></a>
+        <button
+          class="grid h-10 w-10 cursor-pointer place-items-center rounded-lg border border-[var(--border)] bg-transparent text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-[var(--purple)] focus-visible:outline-offset-2 min-[761px]:hidden"
+          type="button"
+          [attr.aria-label]="mobileNavOpen() ? t('app.closeNavigation') : t('app.openNavigation')"
+          aria-controls="mobile-navigation"
+          [attr.aria-expanded]="mobileNavOpen()"
+          (click)="mobileNavOpen.update(open => !open)"
+        >
+          <i [class]="mobileNavOpen() ? 'pi pi-times' : 'pi pi-bars'" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div
+        id="mobile-navigation"
+        [class]="mobileNavOpen() ? 'sidebar-navigation' : 'sidebar-navigation max-[760px]:hidden'"
+      >
+        <div class="workspace-label">{{ t('app.workspace') }}</div>
+        <nav [attr.aria-label]="t('app.mainNavigation')">
+          <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"><i class="pi pi-th-large"></i> {{ t('app.dashboard') }}</a>
+        </nav>
+        <app-test-navigation />
+        <div class="sidebar-bottom">
+          <button class="help-button" (click)="help.set(true)"><i class="pi pi-question-circle"></i> {{ t('app.help') }} <i class="pi pi-arrow-up-right"></i></button>
+          <div class="sidebar-footer">{{ t('app.sidebarFooter') }}</div>
+        </div>
       </div>
     </aside>
     <div class="main-layout">

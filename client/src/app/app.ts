@@ -3,7 +3,7 @@ import { Title } from '@angular/platform-browser';
 import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { NavigationEnd } from '@angular/router';
-import { filter, merge, startWith, switchMap } from 'rxjs';
+import { filter, merge, startWith, switchMap, tap } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { QuizStore } from './services/quiz-store';
 import { ModalFocus } from './services/modal-focus';
@@ -22,6 +22,7 @@ export class App {
   readonly theme = inject(ThemeService);
   readonly store = inject(QuizStore);
   readonly help = signal(false);
+  readonly mobileNavOpen = signal(false);
   private readonly router = inject(Router);
   private readonly transloco = inject(TranslocoService);
   private readonly title = inject(Title);
@@ -32,6 +33,9 @@ export class App {
       this.transloco.langChanges$,
     ).pipe(
       startWith(null),
+      tap(event => {
+        if (event instanceof NavigationEnd) this.mobileNavOpen.set(false);
+      }),
       switchMap(() => this.transloco.selectTranslate(this.titleKey())),
       takeUntilDestroyed(),
     ).subscribe(title => this.title.setTitle(title));

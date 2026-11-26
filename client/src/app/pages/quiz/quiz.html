@@ -93,8 +93,10 @@
           </div>
         } @else {
           <div class="mt-[27px] flex items-center justify-between gap-[15px] border-t border-[var(--border)] pt-[23px] max-md:gap-2.5">
-            <button pButton [text]="true" class="max-md:flex-1" icon="pi pi-arrow-left" [label]="t('quiz.back')" (click)="reviewPrevious()" [disabled]="!reviewableQuestions().length"></button>
-            <div class="flex items-center justify-end max-md:flex-1">
+            @if (reviewableQuestions().length) {
+              <button pButton [text]="true" class="max-md:flex-1" icon="pi pi-arrow-left" [label]="t('quiz.back')" (click)="reviewPrevious()"></button>
+            }
+            <div class="ml-auto flex items-center justify-end max-md:flex-1">
               <button pButton class="max-md:w-full" icon="pi pi-arrow-right" iconPos="right" [label]="pageComplete() ? t('quiz.seeResult') : t('quiz.next')" (click)="next()" [disabled]="store.blocked()"></button>
             </div>
           </div>

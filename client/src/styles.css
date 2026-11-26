@@ -3,7 +3,7 @@
 @import 'primeicons/primeicons.css';
 @import './dark-theme.css';
 
-:root { --purple: #7954ca; --ink: #383044; --muted: #9a92a6; --border: #ede9f2; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; color: var(--ink); background: #faf9fd; font-synthesis: none; }
+:root { --purple: #7954ca; --ink: #383044; --muted: #9a92a6; --border: #ede9f2; --control-background: #fff; --control-border: #e6dfef; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; color: var(--ink); background: #faf9fd; font-synthesis: none; }
 * { box-sizing: border-box; }
 body { margin: 0; }
 button, input, textarea, select { font: inherit; }
@@ -39,3 +39,8 @@ textarea { resize: vertical; min-height: 84px; }
 .form-error { color: #b95d58; background: #fff4f2; padding: 12px; border-radius: 7px; font-size: 12px; line-height: 1.7; }
 @media (max-width: 760px) { .modal-backdrop { padding: 12px; }.dialog { padding: 27px 20px; max-height: calc(100dvh - 24px); }.dialog h2 { font-size: 21px; }.dialog-actions .button { padding-inline: 12px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
+
+.test-search-input,
+p-select.test-sort-select { height: 44px; border: 1px solid var(--control-border); border-radius: 9px; background: var(--control-background); color: var(--ink); font-size: 13px; box-shadow: none; }
+.test-search-input { padding: 11px 13px 11px 37px; line-height: 20px; min-width: 0; width: 100%; }
+p-select.test-sort-select .p-select-label { display: flex; align-items: center; min-width: 0; font-size: 13px; color: var(--ink); padding: 0 13px; }

@@ -10,6 +10,7 @@ import { QuestionEditor } from './question-editor';
 import { TestSelector } from '../../components/test-selector/test-selector';
 import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
+import { InputTextModule } from 'primeng/inputtext';
 import { SelectModule } from 'primeng/select';
 import { TagModule } from 'primeng/tag';
 
@@ -23,6 +24,7 @@ import { TagModule } from 'primeng/tag';
     TranslocoDirective,
     ButtonModule,
     CardModule,
+    InputTextModule,
     SelectModule,
     TagModule,
   ],

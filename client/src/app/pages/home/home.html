@@ -73,37 +73,44 @@
     </div>
   </section>
 
-  <p class="mb-0 mt-2 text-[10px] text-[var(--muted)]">
-    {{ t('home.questionSessions', {questions: store.questions().length, sessions: store.results().length}) }}
-  </p>
-
   <section class="mt-8">
-    <div class="mb-[18px] flex items-center justify-between gap-[15px] max-md:flex-wrap max-md:items-start">
-      <div>
-        <h2 class="m-0 flex items-center gap-[9px] text-[17px] tracking-[-0.3px]">
-          {{ t('home.questionCount') }}
-          <p-tag styleClass="count-pill rounded-md px-[7px] py-1 text-[10px]" severity="secondary" [value]="store.questions().length.toString()" />
-        </h2>
-      </div>
-      <button pButton icon="pi pi-plus" [label]="t('home.newQuestion')" (click)="edit()" [disabled]="store.blocked()"></button>
-    </div>
-
     <p-card class="question-panel relative z-10 block overflow-hidden">
-      <div class="flex justify-between gap-4 border-b border-[var(--home-toolbar-border)] bg-[var(--home-panel)] px-[21px] py-4 max-md:gap-[5px] max-md:p-3">
-        <div class="flex flex-1 items-center gap-2.5 max-md:gap-[7px]">
-          <i class="pi pi-search text-xs text-[#aaa3b6]"></i>
-          <input
-            class="w-full border-0 bg-transparent p-0 py-1.5 text-[11px] shadow-none max-md:text-[10px]"
-            [attr.aria-label]="t('home.searchQuestions')"
-            [placeholder]="t('home.searchPlaceholder')"
-            [ngModel]="search()"
-            (ngModelChange)="search.set($event)"
-          >
+      <div class="flex flex-wrap items-center gap-3 border-b border-[var(--home-toolbar-border)] bg-[var(--home-panel)] px-[21px] py-4 max-md:p-3">
+        <button
+          pButton
+          icon="pi pi-plus"
+          [label]="t('home.newQuestion')"
+          [attr.aria-label]="t('home.newQuestion')"
+          class="max-md:!size-10 max-md:!p-0 max-md:[&_.p-button-label]:hidden"
+          (click)="edit()"
+          [disabled]="store.blocked()"
+        ></button>
+        <div class="flex shrink-0 flex-wrap items-center gap-3">
+          <span class="inline-flex items-center gap-1">
+            <p-tag styleClass="count-pill question-count-pill rounded-md px-[7px] py-1 text-[10px]" severity="secondary" [value]="store.questions().length.toString()" [attr.aria-label]="t('catalog.questionCount', {count: store.questions().length})" />
+            <span class="text-[10px] text-[var(--muted)]">{{ t('home.questionsLabel') }}</span>
+          </span>
+          <span class="inline-flex items-center gap-1">
+            <p-tag styleClass="count-pill session-count-pill rounded-md px-[7px] py-1 text-[10px]" severity="secondary" [value]="store.results().length.toString()" [attr.aria-label]="t('home.completedSessionsCount', {count: store.results().length})" />
+            <span class="text-[10px] text-[var(--muted)] max-md:hidden">{{ t('home.completedSessions') }}</span>
+            <span class="hidden text-[10px] text-[var(--muted)] max-md:inline">{{ t('home.sessionsLabel') }}</span>
+          </span>
         </div>
-        <div class="relative z-10 flex items-center gap-[5px] rounded-md border border-[var(--border)] pl-2.5 max-md:pl-[7px]">
-          <i class="pi pi-filter text-xs text-[#aaa3b6]"></i>
+        <div class="flex w-full min-w-0 flex-wrap gap-3 min-[1200px]:ml-auto min-[1200px]:w-[470px] min-[1200px]:max-w-full max-md:contents">
+          <label class="relative min-w-0 flex-[1_1_220px] max-md:order-2 max-md:!w-full max-md:flex-none">
+            <i class="pi pi-search absolute left-3 top-1/2 -translate-y-1/2 text-xs text-[var(--muted)]" aria-hidden="true"></i>
+            <input
+              pInputText
+              class="test-search-input w-full"
+              type="search"
+              [attr.aria-label]="t('home.searchQuestions')"
+              [ngModel]="search()"
+              (ngModelChange)="search.set($event)"
+              [placeholder]="t('home.searchPlaceholder')"
+            >
+          </label>
           <p-select
-            class="category-select"
+            class="test-sort-select min-w-0 flex-[1_1_225px] max-md:order-1 max-md:ml-auto max-md:!size-10 max-md:!border-0 max-md:!bg-transparent max-md:!p-0 max-md:flex-none max-md:[&_.p-select-label]:!w-0 max-md:[&_.p-select-label]:!p-0 max-md:[&_.p-select-label]:!text-[0px] max-md:[&_.p-select-clear-icon]:hidden"
             [options]="categoryOptions()"
             optionLabel="label"
             optionValue="value"
@@ -114,7 +121,12 @@
             appendTo="body"
             panelStyleClass="category-select-panel"
             (ngModelChange)="category.set($event ?? '')"
-          />
+          >
+            <ng-template #dropdownicon>
+              <i class="pi pi-filter hidden max-md:inline"></i>
+              <i class="pi pi-chevron-down inline max-md:hidden"></i>
+            </ng-template>
+          </p-select>
         </div>
       </div>
 
