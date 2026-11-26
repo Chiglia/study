@@ -123,8 +123,8 @@
             (ngModelChange)="category.set($event ?? '')"
           >
             <ng-template #dropdownicon>
-              <i class="pi pi-filter hidden max-md:inline"></i>
-              <i class="pi pi-chevron-down inline max-md:hidden"></i>
+              <span class="!hidden max-[760px]:!inline-flex items-center gap-1"><i class="pi pi-sort-alt" aria-hidden="true"></i><i class="pi pi-chevron-down text-[8px]" aria-hidden="true"></i></span>
+              <i class="pi pi-chevron-down !inline max-[760px]:!hidden" aria-hidden="true"></i>
             </ng-template>
           </p-select>
         </div>

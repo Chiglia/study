@@ -13,7 +13,7 @@
 
     @if (store.collections().length) {
       <div
-        class="flex flex-wrap gap-[30px] border-t border-[var(--border)] pt-5 max-md:gap-[18px]"
+        class="flex flex-wrap gap-[30px] border-t border-[var(--border)] pt-5 max-md:hidden"
         [attr.aria-label]="t('dashboard.summaryLabel')"
       >
         <span class="text-xs text-[var(--muted)] max-md:text-[11px]">
@@ -59,8 +59,8 @@
           <h2 id="dashboard-tests-title" class="mb-2.5 mt-0 text-xl font-[650]">{{ t('dashboard.yourTests') }}</h2>
           <p class="m-0 text-[13px] leading-[1.8] text-[var(--muted)]">{{ t('dashboard.openTestHint') }}</p>
         </div>
-        <div class="flex w-full min-w-0 flex-wrap gap-3 min-[1200px]:w-[470px] min-[1200px]:max-w-full max-[480px]:flex-col">
-          <label class="relative min-w-0 flex-[1_1_220px] max-[480px]:flex-auto" [attr.aria-label]="t('dashboard.searchTests')">
+        <div class="flex w-full min-w-0 flex-wrap gap-3 min-[1200px]:w-[470px] min-[1200px]:max-w-full max-md:contents">
+          <label class="relative min-w-0 flex-[1_1_220px] max-md:order-2 max-md:!w-full max-md:flex-none" [attr.aria-label]="t('dashboard.searchTests')">
             <i class="pi pi-search absolute left-3 top-1/2 -translate-y-1/2 text-xs text-[var(--muted)]" aria-hidden="true"></i>
             <input
               pInputText
@@ -72,7 +72,7 @@
             />
           </label>
           <p-select
-            class="test-sort-select min-w-0 flex-[1_1_225px] max-[480px]:flex-auto"
+            class="test-sort-select min-w-0 flex-[1_1_225px] max-md:order-1 max-md:ml-auto max-md:!size-10 max-md:!border-0 max-md:!bg-transparent max-md:!p-0 max-md:flex-none max-md:[&_.p-select-label]:!w-0 max-md:[&_.p-select-label]:!p-0 max-md:[&_.p-select-label]:!text-[0px]"
             [options]="sortOptions()"
             optionLabel="label"
             optionValue="value"
@@ -80,7 +80,12 @@
             (ngModelChange)="sortBy.set($event)"
             [ariaLabel]="t('dashboard.sortTests')"
             appendTo="body"
-          />
+          >
+            <ng-template #dropdownicon>
+              <span class="!hidden max-[760px]:!inline-flex items-center gap-1"><i class="pi pi-sort-alt" aria-hidden="true"></i><i class="pi pi-chevron-down text-[8px]" aria-hidden="true"></i></span>
+              <i class="pi pi-chevron-down !inline max-[760px]:!hidden" aria-hidden="true"></i>
+            </ng-template>
+          </p-select>
         </div>
       </div>
       <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,310px),1fr))] gap-5">
