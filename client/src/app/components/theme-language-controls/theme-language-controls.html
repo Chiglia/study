@@ -1,0 +1,20 @@
+<ng-container *transloco="let t">
+  <div class="flex items-center gap-1.5 text-[12px] leading-[18px] text-[#9997a6]">
+    <button
+      type="button"
+      class="theme-toggle grid h-[21px] w-8 cursor-pointer place-items-center rounded-md border border-[var(--border)] bg-transparent px-1.5 py-[3px] !text-[10px] !leading-[1.2] !font-bold text-[var(--muted)] hover:border-[var(--purple)] hover:text-[var(--purple)] focus-visible:outline-2 focus-visible:outline-[var(--purple)] focus-visible:outline-offset-2"
+      (click)="theme.toggleTheme()"
+      [attr.aria-label]="theme.theme() === 'light' ? t('app.switchToDark') : t('app.switchToLight')"
+      [title]="theme.theme() === 'light' ? t('app.switchToDark') : t('app.switchToLight')"
+    >
+      <i [class]="'text-[11px] ' + (theme.theme() === 'light' ? 'pi pi-moon' : 'pi pi-sun')" aria-hidden="true"></i>
+    </button>
+    <button
+      type="button"
+      class="language-toggle flex h-[21px] w-8 cursor-pointer items-center justify-center rounded-md border border-[var(--border)] bg-transparent px-1.5 py-[3px] !text-[10px] !leading-[1.2] !font-bold text-[var(--muted)] hover:border-[var(--purple)] hover:text-[var(--purple)] focus-visible:outline-2 focus-visible:outline-[var(--purple)] focus-visible:outline-offset-2"
+      (click)="toggleLanguage()"
+      [attr.aria-label]="language.currentLang === 'it' ? t('app.switchToEnglish') : t('app.switchToItalian')"
+      [title]="language.currentLang === 'it' ? t('app.switchToEnglish') : t('app.switchToItalian')"
+    >{{ language.currentLang === 'it' ? 'EN' : 'IT' }}</button>
+  </div>
+</ng-container>

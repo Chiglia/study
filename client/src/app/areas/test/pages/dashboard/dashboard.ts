@@ -6,7 +6,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { QuizStore } from '../../services/quiz-store';
 import { QuizCollection } from '../../services/quiz.models';
-import { TestSelector } from '../../components/test-selector/test-selector';
+import { TestSelector } from '../../../../components/test-selector/test-selector';
 import { InputTextModule } from 'primeng/inputtext';
 import { SelectModule } from 'primeng/select';
 

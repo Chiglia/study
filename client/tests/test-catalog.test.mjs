@@ -1,14 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { importCatalogTest, parseCatalog } from '../src/app/services/test-catalog.ts';
-import { parseUserTest } from '../src/app/services/test-file.ts';
+import { importCatalogTest, parseCatalog } from '../src/app/areas/test/services/test-catalog.ts';
+import { parseUserTest } from '../src/app/areas/test/services/test-file.ts';
 import {
   activeCollection,
   emptyLibrary,
   parseLibrary,
   saveCollection,
-} from '../src/app/services/quiz-library.ts';
+} from '../src/app/areas/test/services/quiz-library.ts';
 
 const preset = {
   id: 'math',

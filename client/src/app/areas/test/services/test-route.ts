@@ -11,12 +11,3 @@ export const testRoute: CanActivateFn = route => {
   }
   return store.active()?.id === id || store.select(id);
 };
-
-export const legacyTestRoute: CanActivateFn = route => {
-  const store = inject(QuizStore);
-  const router = inject(Router);
-  const id = store.active()?.id;
-  return router.createUrlTree(id
-    ? (route.routeConfig?.path === 'test' ? ['/test', id, 'svolgi'] : ['/test', id])
-    : ['/']);
-};

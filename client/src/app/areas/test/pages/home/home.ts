@@ -5,9 +5,9 @@ import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { categories, Question } from '../../services/quiz.models';
 import { QuizStore } from '../../services/quiz-store';
-import { ModalFocus } from '../../services/modal-focus';
+import { ModalFocus } from '../../../../services/modal-focus';
 import { QuestionEditor } from './question-editor';
-import { TestSelector } from '../../components/test-selector/test-selector';
+import { TestSelector } from '../../../../components/test-selector/test-selector';
 import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
 import { InputTextModule } from 'primeng/inputtext';
@@ -90,7 +90,7 @@ export class Home {
       randomizeAnswers: this.randomizeAnswers(),
       questionsPerPage: this.questionsPerPage(),
     })) {
-      void this.router.navigate(['/test', this.store.active()?.id, 'svolgi']);
+      void this.router.navigate(['/test', this.store.active()?.id, 'play']);
     }
   }
 

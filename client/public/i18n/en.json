@@ -1,6 +1,7 @@
 {
   "titles": {
     "dashboard": "Dashboard | QuizFlow",
+    "review": "Review | QuizFlow",
     "questions": "My questions | QuizFlow",
     "quiz": "Take a quiz | QuizFlow",
     "notFound": "404 - Page not found | QuizFlow"
@@ -9,6 +10,8 @@
     "brandLabel": "QuizFlow, dashboard",
     "workspace": "YOUR STUDY SPACE",
     "dashboard": "Dashboard",
+    "goToTests": "Go to quizzes",
+    "backToReview": "Back to review",
     "mainNavigation": "Main navigation",
     "openNavigation": "Open navigation menu",
     "closeNavigation": "Close navigation menu",
@@ -41,6 +44,14 @@
     "repository": "QuizFlow GitHub repository (opens in a new tab)",
     "repositoryTitle": "GitHub repository",
     "madeBy": "Made by Chiglia"
+  },
+  "review": {
+    "brandLabel": "QuizFlow, review dashboard",
+    "eyebrow": "YOUR REVIEW SPACE",
+    "title": "Review at your own pace.",
+    "description": "A dedicated space for topics you want to explore.",
+    "emptyTitle": "Review is coming soon",
+    "emptyDescription": "Creating and saving notes and concept maps is not available yet. In the meantime, you can continue practicing with your quizzes."
   },
   "dashboard": {
     "eyebrow": "LEARN YOUR WAY",

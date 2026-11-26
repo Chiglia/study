@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { advanceQuestion, answerQuestion, createSession, parseData } from '../src/app/services/quiz-state.ts';
+import { advanceQuestion, answerQuestion, createSession, parseData } from '../src/app/areas/test/services/quiz-state.ts';
 
 const questions = ['a', 'b', 'c', 'd', 'e'].map(id => ({
   id, text: `Domanda ${id}`, options: ['Sì', 'No'], correct: 0, category: 'Generale',

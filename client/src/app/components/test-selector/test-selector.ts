@@ -1,11 +1,11 @@
 import { Component, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { QuizStore } from '../../services/quiz-store';
+import { QuizStore } from '../../areas/test/services/quiz-store';
 import { ModalFocus } from '../../services/modal-focus';
 import { TestImport } from '../test-import/test-import';
 import { TranslocoDirective } from '@jsverse/transloco';
-import { QUESTIONS_PER_ESTIMATED_TEST } from '../../services/storage-capacity';
+import { QUESTIONS_PER_ESTIMATED_TEST } from '../../areas/test/services/storage-capacity';
 import { ButtonModule } from 'primeng/button';
 
 @Component({
@@ -45,7 +45,7 @@ export class TestSelector {
   remove(): void {
     if (this.store.deleteTest(this.targetId)) {
       this.mode.set(null);
-      void this.router.navigate(['/']);
+      void this.router.navigate(['/test']);
     }
   }
 }

@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { parsePdfTest } from '../src/app/services/pdf-test-parser.ts';
-import { readPdfLines } from '../src/app/services/pdf-test-reader.ts';
+import { parsePdfTest } from '../src/app/areas/test/services/pdf-test-parser.ts';
+import { readPdfLines } from '../src/app/areas/test/services/pdf-test-reader.ts';
 
 const line = (text, x = 20, bold = false) => ({ text, x, bold: Array(text.length).fill(bold) });
 let sequence = 0;

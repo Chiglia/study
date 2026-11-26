@@ -2,7 +2,7 @@
   <div class="app-layout">
     <aside class="sidebar">
       <div class="sidebar-header flex items-center justify-between">
-        <a class="brand" routerLink="/" [attr.aria-label]="t('app.brandLabel')"><span class="brand-icon"><i class="pi pi-bolt"></i></span>Quiz<span>Flow</span></a>
+        <a class="brand" routerLink="/test" [attr.aria-label]="t('app.brandLabel')"><span class="brand-icon"><i class="pi pi-bolt"></i></span>Quiz<span>Flow</span></a>
         <button
           class="grid h-10 w-10 cursor-pointer place-items-center rounded-lg border border-[var(--border)] bg-transparent text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-[var(--purple)] focus-visible:outline-offset-2 min-[761px]:hidden"
           type="button"
@@ -20,7 +20,8 @@
       >
         <div class="workspace-label">{{ t('app.workspace') }}</div>
         <nav [attr.aria-label]="t('app.mainNavigation')">
-          <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"><i class="pi pi-th-large"></i> {{ t('app.dashboard') }}</a>
+          <a routerLink="/test" routerLinkActive="active" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{exact: true}"><i class="pi pi-th-large"></i> {{ t('app.dashboard') }}</a>
+          <a routerLink="/review"><i class="pi pi-arrow-left"></i> {{ t('app.backToReview') }}</a>
         </nav>
         <app-test-navigation />
         <div class="sidebar-bottom">
@@ -32,10 +33,7 @@
     <div class="main-layout">
       <header class="topbar">
         <span class="local-status"><span aria-hidden="true"></span> {{ t('app.localSave') }}</span>
-        <div class="topbar-actions">
-          <button class="theme-toggle" type="button" (click)="theme.toggleTheme()" [attr.aria-label]="theme.theme() === 'light' ? t('app.switchToDark') : t('app.switchToLight')" [title]="theme.theme() === 'light' ? t('app.switchToDark') : t('app.switchToLight')"><i [class]="theme.theme() === 'light' ? 'pi pi-moon' : 'pi pi-sun'" aria-hidden="true"></i></button>
-          <button class="language-toggle" type="button" (click)="toggleLanguage()" [attr.aria-label]="language.currentLang === 'it' ? t('app.switchToEnglish') : t('app.switchToItalian')" [title]="language.currentLang === 'it' ? t('app.switchToEnglish') : t('app.switchToItalian')">{{ language.currentLang === 'it' ? 'EN' : 'IT' }}</button>
-        </div>
+        <app-theme-language-controls />
       </header>
       @if (store.error()) {
         <div class="storage-error" role="alert"><i class="pi pi-exclamation-triangle"></i><span>{{ store.error() }}</span>@if (store.blocked()) { <button class="button secondary" (click)="reset()">{{ t('app.restoreData') }}</button> }</div>

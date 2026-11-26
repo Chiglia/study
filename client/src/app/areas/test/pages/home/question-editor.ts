@@ -4,7 +4,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { categories, Question } from '../../services/quiz.models';
 import { QuizStore } from '../../services/quiz-store';
-import { ModalFocus } from '../../services/modal-focus';
+import { ModalFocus } from '../../../../services/modal-focus';
 import { SelectModule } from 'primeng/select';
 
 @Component({

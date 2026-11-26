@@ -1,6 +1,6 @@
 # QuizFlow
 
-Applicazione Angular solo frontend per creare domande a scelta multipla e allenarsi con test casuali. Non richiede account o backend.
+Applicazione Angular solo frontend con aree separate per il ripasso e per i test a scelta multipla. Non richiede account o backend.
 
 ## Avvio
 
@@ -13,15 +13,19 @@ Aprire `http://localhost:4200`. Per generare il sito statico: `npm run build`.
 
 ## Funzionamento
 
-- La dashboard mostra i test e le azioni Crea test e Importa, senza azioni per inserire domande o avviare sessioni.
+- Il codice delle aree e organizzato in `src/app/areas/review` e `src/app/areas/test`: ciascuna contiene il proprio layout e le proprie pagine. La pagina di errore rimane condivisa in `src/app/pages/errors`.
+- I servizi e i modelli specifici dei quiz si trovano in `src/app/areas/test/services`; i servizi generici restano in `src/app/services`.
+- L'indirizzo `/` apre `/review`, una pagina introduttiva per il ripasso. La creazione e il salvataggio di testi e mappe concettuali non sono ancora disponibili.
+- Le due aree hanno sidebar indipendenti: Vai ai test apre `/test`; Torna al ripasso apre `/review`.
+- La dashboard dei test su `/test` mostra i test e le azioni Crea test e Importa, senza azioni per inserire domande o avviare sessioni.
 - Importa apre una finestra con due tab: Da file a sinistra (selezionato inizialmente) e Dal catalogo a destra, navigabili con le frecce e i tasti Home/End.
 - Dal catalogo permette di cercare per nome o categoria e aggiungere copie indipendenti dei test preimpostati alla raccolta locale. I nomi gia presenti ricevono un suffisso numerico.
 - Da file aggiunge alla raccolta un test personale da un file JSON o PDF, elaborato localmente nel browser.
 - Crea test richiede un nome e apre la pagina dedicata `/test/:id`, dove aggiungere, cercare, filtrare e modificare le domande, rinominare o eliminare il test.
-- Il pulsante Play (o Riprendi test) si trova nella pagina di modifica e apre `/test/:id/svolgi`.
+- Il pulsante Play (o Riprendi test) si trova nella pagina di modifica e apre `/test/:id/play`.
 - Il menu Opzioni permette di rinominare o eliminare il test e di scegliere ordine e numero di domande per schermata (1, 3, 5, 10 oppure tutte). La scelta viene salvata nella sessione e non cambia durante una ripresa.
 - La sidebar mostra I miei test come elenco sempre aperto, seguito dagli ultimi due test modificati. Creazione, rinomina e modifiche alle domande aggiornano l'ordine; navigazione e risposte no.
-- Ogni URL identifica il test: ricaricamento, link diretti e navigazione indietro ripristinano il contesto corretto. I precedenti percorsi `/domande` e `/test` reindirizzano al test selezionato, se presente.
+- Ogni URL identifica il test: ricaricamento, link diretti e navigazione indietro ripristinano il contesto corretto. I vecchi percorsi `/domande` e `/test/:id/svolgi` non sono piu supportati; `/test` ora apre la dashboard.
 - Domande, avanzamento, risultati e statistiche sono indipendenti per ogni test. Passare da un test a un altro conserva il punto di entrambi e anche la selezione viene salvata.
 - Puoi eliminare un test con conferma (domande, sessione e risultati inclusi). Anche l'ultimo test puo essere eliminato; una nuova installazione parte senza test predefiniti.
 - Creazione, modifica ed eliminazione di domande con 2–6 opzioni distinte e una sola risposta corretta.

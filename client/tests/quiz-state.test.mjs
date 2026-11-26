@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   advanceQuestion, answerQuestion, createSession, incorrectQuestionIds, parseData,
-} from '../src/app/services/quiz-state.ts';
+} from '../src/app/areas/test/services/quiz-state.ts';
 
 const questions = ['a', 'b', 'c'].map(id => ({
   id, text: `Domanda ${id}`, options: ['Corretta', 'Errata'], correct: 0, category: 'Generale',

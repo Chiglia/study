@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import {
   activeCollection, deleteCollection, emptyLibrary, parseLibrary,
   recentCollections, saveCollection, selectCollection, updateCollection,
-} from '../src/app/services/quiz-library.ts';
-import { advanceQuestion, answerQuestion, createSession } from '../src/app/services/quiz-state.ts';
-import { estimateStorage, LOCAL_STORAGE_QUOTA_BYTES } from '../src/app/services/storage-capacity.ts';
+} from '../src/app/areas/test/services/quiz-library.ts';
+import { advanceQuestion, answerQuestion, createSession } from '../src/app/areas/test/services/quiz-state.ts';
+import { estimateStorage, LOCAL_STORAGE_QUOTA_BYTES } from '../src/app/areas/test/services/storage-capacity.ts';
 
 const question = {
   id: 'q', text: 'Quanto fa 2 + 2?', options: ['4', '5'], correct: 0, category: 'Generale',

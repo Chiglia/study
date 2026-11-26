@@ -1,0 +1,13 @@
+:host {
+  --review-surface: #fff;
+  --review-active-background: #eee9fb;
+  --review-active-color: #7954ca;
+  --review-hover-background: #f7f5fc;
+}
+
+:host-context(.my-app-dark) {
+  --review-surface: #1f1b27;
+  --review-active-background: #342747;
+  --review-active-color: #c8a9f2;
+  --review-hover-background: #2b2334;
+}

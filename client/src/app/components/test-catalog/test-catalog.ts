@@ -1,7 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { QuizStore } from '../../services/quiz-store';
-import { CatalogTest, parseCatalog } from '../../services/test-catalog';
+import { QuizStore } from '../../areas/test/services/quiz-store';
+import { CatalogTest, parseCatalog } from '../../areas/test/services/test-catalog';
 import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';

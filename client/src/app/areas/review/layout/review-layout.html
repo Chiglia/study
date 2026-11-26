@@ -1,0 +1,41 @@
+<ng-container *transloco="let t">
+  <div class="min-h-screen min-[761px]:flex">
+    <aside class="border-b border-[var(--border)] bg-[var(--review-surface)] px-5 pb-2.5 pt-4 min-[761px]:fixed min-[761px]:inset-y-0 min-[761px]:left-0 min-[761px]:z-20 min-[761px]:flex min-[761px]:w-[218px] min-[761px]:flex-col min-[761px]:overflow-y-auto min-[761px]:border-b-0 min-[761px]:border-r min-[761px]:px-[15px] min-[761px]:pb-[18px] min-[761px]:pt-[35px] min-[1101px]:w-[252px] min-[1101px]:px-[22px]">
+      <div class="flex items-center justify-between">
+        <a routerLink="/review" [attr.aria-label]="t('review.brandLabel')" class="mb-[18px] flex items-center text-2xl font-extrabold tracking-[-1.1px] text-[var(--ink)] min-[761px]:mx-2.5 min-[761px]:mb-[49px] min-[761px]:text-[26px]">
+          <span class="mr-2.5 grid h-8 w-[30px] -rotate-[5deg] place-items-center rounded-xl bg-[var(--purple)] text-white min-[761px]:h-[39px] min-[761px]:w-[37px]"><i class="pi pi-bolt text-lg min-[761px]:text-[22px]" aria-hidden="true"></i></span>
+          Quiz<span class="text-[var(--purple)]">Flow</span>
+        </a>
+        <button type="button" class="grid h-10 w-10 cursor-pointer place-items-center rounded-lg border border-[var(--border)] bg-transparent text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-[var(--purple)] focus-visible:outline-offset-2 min-[761px]:hidden"
+          [attr.aria-label]="mobileNavOpen() ? t('app.closeNavigation') : t('app.openNavigation')"
+          aria-controls="review-mobile-navigation" [attr.aria-expanded]="mobileNavOpen()"
+          (click)="mobileNavOpen.update(open => !open)">
+          <i [class]="mobileNavOpen() ? 'pi pi-times' : 'pi pi-bars'" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div id="review-mobile-navigation" [class]="mobileNavOpen() ? '' : 'max-[760px]:hidden'" class="min-[761px]:flex min-[761px]:flex-1 min-[761px]:flex-col">
+        <div class="mx-3.5 mb-[18px] hidden text-[9px] font-bold tracking-[1.6px] text-[#a0a1af] min-[761px]:block">{{ t('app.workspace') }}</div>
+        <nav class="flex gap-[5px] min-[761px]:grid min-[761px]:gap-[7px]" [attr.aria-label]="t('app.mainNavigation')">
+          <a routerLink="/review" routerLinkActive="active" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{exact: true}"
+            class="flex flex-1 items-center justify-center gap-[7px] rounded-[9px] px-1.5 py-3 text-[11px] font-[550] text-[#737386] hover:bg-[var(--review-hover-background)] [&.active]:bg-[var(--review-active-background)] [&.active]:font-bold [&.active]:text-[var(--review-active-color)] min-[761px]:justify-start min-[761px]:gap-[13px] min-[761px]:p-3.5 min-[761px]:text-[13px]">
+            <i class="pi pi-th-large" aria-hidden="true"></i>{{ t('app.dashboard') }}
+          </a>
+          <a routerLink="/test" class="flex flex-1 items-center justify-center gap-[7px] rounded-[9px] px-1.5 py-3 text-[11px] font-[550] text-[#737386] hover:bg-[var(--review-hover-background)] min-[761px]:justify-start min-[761px]:gap-[13px] min-[761px]:p-3.5 min-[761px]:text-[13px]">
+            <i class="pi pi-arrow-right" aria-hidden="true"></i>{{ t('app.goToTests') }}
+          </a>
+        </nav>
+        <div class="mt-auto hidden border-t border-[var(--border)] pb-0.5 pt-[19px] text-center text-[9px] text-[#a6a4b2] min-[761px]:block">{{ t('app.sidebarFooter') }}</div>
+      </div>
+    </aside>
+    <div class="flex min-w-0 flex-1 flex-col min-[761px]:ml-[218px] min-[1101px]:ml-[252px]">
+      <header class="hidden h-[34px] shrink-0 items-center justify-end border-b border-[var(--border)] bg-[var(--review-surface)] px-[25px] min-[761px]:flex min-[1101px]:px-[43px]">
+        <app-theme-language-controls />
+      </header>
+      <main class="mx-auto w-full max-w-[1450px] flex-1 px-5 py-[25px] min-[761px]:px-[25px] min-[761px]:py-[30px] min-[1101px]:px-[43px] min-[1101px]:pb-7 min-[1101px]:pt-[39px] min-[1550px]:pt-[52px]"><router-outlet /></main>
+      <footer class="mx-5 flex flex-wrap justify-between gap-[15px] border-t border-[var(--border)] py-[22px] text-[10px] text-[#a3a0b0] min-[761px]:mx-[25px] min-[1101px]:mx-[43px]">
+        <span><i class="pi pi-code mr-[5px]" aria-hidden="true"></i>{{ t('app.footerCredit') }}</span>
+        <span>QuizFlow <span class="mx-2">•</span><a href="https://github.com/Chiglia/study" target="_blank" rel="noopener noreferrer" [attr.aria-label]="t('app.repository')" [title]="t('app.repositoryTitle')"><i class="pi pi-github" aria-hidden="true"></i></a></span>
+      </footer>
+    </div>
+  </div>
+</ng-container>

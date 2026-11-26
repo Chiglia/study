@@ -1,15 +1,15 @@
 import { Component, inject, input, signal } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { Router } from '@angular/router';
-import { QuizStore } from '../../services/quiz-store';
-import { parseUserTest } from '../../services/test-file';
+import { QuizStore } from '../../areas/test/services/quiz-store';
+import { parseUserTest } from '../../areas/test/services/test-file';
 import { ModalFocus } from '../../services/modal-focus';
-import { parsePdfTest, PdfTestPreview } from '../../services/pdf-test-parser';
-import { readPdfLines } from '../../services/pdf-test-reader';
-import { CatalogTest } from '../../services/test-catalog';
+import { parsePdfTest, PdfTestPreview } from '../../areas/test/services/pdf-test-parser';
+import { readPdfLines } from '../../areas/test/services/pdf-test-reader';
+import { CatalogTest } from '../../areas/test/services/test-catalog';
 import { TestCatalog } from '../test-catalog/test-catalog';
 import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
-import { translateError } from '../../services/translate-error';
+import { translateError } from '../../areas/test/services/translate-error';
 import { ButtonModule } from 'primeng/button';
 
 @Component({

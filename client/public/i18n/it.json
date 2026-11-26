@@ -1,6 +1,7 @@
 {
   "titles": {
     "dashboard": "Dashboard | QuizFlow",
+    "review": "Ripasso | QuizFlow",
     "questions": "Le mie domande | QuizFlow",
     "quiz": "Svolgi test | QuizFlow",
     "notFound": "404 - Pagina non trovata | QuizFlow"
@@ -9,6 +10,8 @@
     "brandLabel": "QuizFlow, dashboard",
     "workspace": "IL TUO SPAZIO DI STUDIO",
     "dashboard": "Dashboard",
+    "goToTests": "Vai ai test",
+    "backToReview": "Torna al ripasso",
     "mainNavigation": "Navigazione principale",
     "openNavigation": "Apri menu di navigazione",
     "closeNavigation": "Chiudi menu di navigazione",
@@ -41,6 +44,14 @@
     "repository": "Repository QuizFlow su GitHub (si apre in una nuova scheda)",
     "repositoryTitle": "Repository su GitHub",
     "madeBy": "Fatto da Chiglia"
+  },
+  "review": {
+    "brandLabel": "QuizFlow, dashboard ripasso",
+    "eyebrow": "IL TUO SPAZIO DI RIPASSO",
+    "title": "Il tuo ripasso, un passo alla volta.",
+    "description": "Uno spazio dedicato agli argomenti che vuoi approfondire.",
+    "emptyTitle": "Il ripasso è in arrivo",
+    "emptyDescription": "La creazione e il salvataggio di testi e mappe concettuali non sono ancora disponibili. Nel frattempo puoi continuare ad allenarti con i tuoi test."
   },
   "dashboard": {
     "eyebrow": "IL TUO APPRENDIMENTO, A MODO TUO",

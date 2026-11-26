@@ -1,30 +1,27 @@
 import { Routes } from '@angular/router';
-import { legacyTestRoute, testRoute } from './services/test-route';
+import { testRoute } from './areas/test/services/test-route';
 
 export const routes: Routes = [
     {
         path: '',
-        loadComponent: () => import('./pages/dashboard/dashboard').then(m => m.Dashboard),
+        redirectTo: 'review',
+        pathMatch: 'full',
     },
     {
-        path: 'domande',
-        canActivate: [legacyTestRoute],
-        loadComponent: () => import('./pages/home/home').then(m => m.Home),
+        path: 'review',
+        loadComponent: () => import('./areas/review/layout/review-layout').then(m => m.ReviewLayout),
+        children: [
+            { path: '', loadComponent: () => import('./areas/review/pages/review/review').then(m => m.Review) },
+        ],
     },
     {
         path: 'test',
-        canActivate: [legacyTestRoute],
-        loadComponent: () => import('./pages/quiz/quiz').then(m => m.Quiz),
-    },
-    {
-        path: 'test/:id',
-        canActivate: [testRoute],
-        loadComponent: () => import('./pages/home/home').then(m => m.Home),
-    },
-    {
-        path: 'test/:id/svolgi',
-        canActivate: [testRoute],
-        loadComponent: () => import('./pages/quiz/quiz').then(m => m.Quiz),
+        loadComponent: () => import('./areas/test/layout/test-layout').then(m => m.TestLayout),
+        children: [
+            { path: '', loadComponent: () => import('./areas/test/pages/dashboard/dashboard').then(m => m.Dashboard) },
+            { path: ':id', canActivate: [testRoute], loadComponent: () => import('./areas/test/pages/home/home').then(m => m.Home) },
+            { path: ':id/play', canActivate: [testRoute], loadComponent: () => import('./areas/test/pages/quiz/quiz').then(m => m.Quiz) },
+        ],
     },
     {
         path: 'page-not-found',

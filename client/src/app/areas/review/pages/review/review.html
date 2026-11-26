@@ -1,0 +1,15 @@
+<ng-container *transloco="let t">
+  <section class="overview mb-[35px] rounded-xl border border-[var(--border)] bg-white p-6 max-md:p-[18px]">
+    <span class="eyebrow">{{ t('review.eyebrow') }}</span>
+    <h1 class="my-3.5 text-[clamp(26px,2.5vw,36px)] font-bold tracking-[-1px]">{{ t('review.title') }}</h1>
+    <p class="m-0 text-[13px] leading-[1.8] text-[var(--muted)]">{{ t('review.description') }}</p>
+  </section>
+  <section class="welcome-card rounded-[17px] border border-[#e6dcf6] bg-[#f0eafa] px-7 py-[65px] text-center max-md:px-5 max-md:py-[35px]">
+    <span class="welcome-icon inline-grid h-[75px] w-[75px] place-items-center rounded-[20px] bg-white/60 text-[var(--purple)]">
+      <i class="pi pi-book text-[30px]" aria-hidden="true"></i>
+    </span>
+    <h2 class="mb-[15px] mt-6 text-[29px] font-[650] tracking-[-0.5px] max-md:text-[25px]">{{ t('review.emptyTitle') }}</h2>
+    <p class="mx-auto max-w-[560px] text-sm leading-[1.9] text-[#91819f]">{{ t('review.emptyDescription') }}</p>
+    <a pButton routerLink="/test" class="mt-6" [label]="t('app.goToTests')" icon="pi pi-arrow-right" iconPos="right"></a>
+  </section>
+</ng-container>
