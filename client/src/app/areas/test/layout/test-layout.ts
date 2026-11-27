@@ -5,12 +5,14 @@ import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { filter } from 'rxjs';
 import { TestNavigation } from '../../../components/test-navigation/test-navigation';
 import { ThemeLanguageControls } from '../../../components/theme-language-controls/theme-language-controls';
+import { AppBrand } from '../../../components/app-brand/app-brand';
+import { AppFooter } from '../../../components/app-footer/app-footer';
 import { ModalFocus } from '../../../services/modal-focus';
 import { QuizStore } from '../services/quiz-store';
 
 @Component({
   selector: 'app-test-layout',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, ModalFocus, TestNavigation, TranslocoDirective, ThemeLanguageControls],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, ModalFocus, TestNavigation, TranslocoDirective, ThemeLanguageControls, AppBrand, AppFooter],
   templateUrl: './test-layout.html',
   styleUrl: './test-layout.css',
 })

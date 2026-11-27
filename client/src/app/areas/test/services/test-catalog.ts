@@ -1,6 +1,6 @@
 import type { Question, QuizLibrary } from './quiz.models';
-import { parseData } from './quiz-state.ts';
-import { saveCollection, updateCollection } from './quiz-library.ts';
+import { createSession, parseData } from './quiz-state.ts';
+import { activeCollection, saveCollection, selectCollection, updateCollection } from './quiz-library.ts';
 
 export interface CatalogTest {
     id: string;
@@ -44,5 +44,19 @@ export function importCatalogTest(library: QuizLibrary, test: CatalogTest,
     const id = createId();
     if (library.collections.some(item => item.id === id)) throw new Error('Identificativo del test gia presente.');
     const questions = structuredClone(validated.questions).map(question => ({ ...question, id: createId() }));
-    return updateCollection(saveCollection(library, id, name), { questions });
+    const imported = updateCollection(saveCollection(library, id, name), { questions });
+    return {
+      ...imported,
+      collections: imported.collections.map(item => item.id === id ? { ...item, catalogId: validated.id } : item),
+    };
+}
+
+export function prepareCatalogTest(
+    library: QuizLibrary, test: CatalogTest, createId?: () => string,
+): QuizLibrary {
+    const existing = library.collections.find(item => item.catalogId === test.id);
+    const selected = existing
+      ? selectCollection(library, existing.id)
+      : importCatalogTest(library, test, createId);
+    return updateCollection(selected, { session: createSession(activeCollection(selected).questions) });
 }

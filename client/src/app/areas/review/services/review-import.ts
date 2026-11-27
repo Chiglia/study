@@ -4,6 +4,7 @@ import { parseReviewDocumentDraft } from './review.models.ts';
 export interface ReviewPreset extends ReviewDocumentDraft {
   id: string;
   topic: string;
+  testId?: string;
 }
 
 export function parseReviewFile(raw: string): ReviewDocumentDraft[] {
@@ -25,7 +26,9 @@ export function parseReviewCatalog(value: unknown, language = 'it'): ReviewPrese
   const presets = value['documents'].map((item: unknown): ReviewPreset => {
     if (!isRecord(item) || typeof item['id'] !== 'string' || !item['id'].trim()
       || item['topic'] !== undefined && (typeof item['topic'] !== 'string'
-        || !item['topic'].trim() || item['topic'].length > 60)) {
+        || !item['topic'].trim() || item['topic'].length > 60)
+      || item['testId'] !== undefined && (typeof item['testId'] !== 'string'
+        || !item['testId'].trim() || item['testId'].length > 100)) {
       throw new Error('Invalid review catalog item');
     }
     const translations = item['translations'];
@@ -44,6 +47,7 @@ export function parseReviewCatalog(value: unknown, language = 'it'): ReviewPrese
     return {
       ...draft, id: item['id'].trim(),
       topic: typeof localizedItem['topic'] === 'string' ? localizedItem['topic'].trim() : draft.title,
+      ...(typeof item['testId'] === 'string' ? { testId: item['testId'].trim() } : {}),
     };
   });
   if (new Set(presets.map(item => item.id)).size !== presets.length) {

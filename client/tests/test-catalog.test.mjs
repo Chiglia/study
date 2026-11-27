@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { importCatalogTest, parseCatalog } from '../src/app/areas/test/services/test-catalog.ts';
+import { importCatalogTest, parseCatalog, prepareCatalogTest } from '../src/app/areas/test/services/test-catalog.ts';
 import { parseUserTest } from '../src/app/areas/test/services/test-file.ts';
 import {
   activeCollection,
@@ -52,6 +52,27 @@ test('importazioni ripetute e nomi lunghi ricevono nomi e identificativi distint
   assert.deepEqual(parseLibrary(JSON.stringify(library)), library);
 });
 
+test('avvia il quiz collegato senza duplicarlo e seleziona la raccolta corretta', () => {
+  const other = { ...preset, id: 'other', name: 'Altro argomento' };
+  let library = importCatalogTest(emptyLibrary(), preset, createId);
+  const preparedId = library.activeId;
+  library = importCatalogTest(library, other, createId);
+  const otherId = library.activeId;
+
+  const started = prepareCatalogTest(library, preset, createId);
+  assert.equal(started.collections.length, 2);
+  assert.equal(started.activeId, preparedId);
+  assert.equal(started.collections.find(item => item.id === preparedId).catalogId, preset.id);
+  assert.deepEqual(started.collections.find(item => item.id === preparedId).session.queue,
+    started.collections.find(item => item.id === preparedId).questions.map(question => question.id));
+  assert.equal(started.collections.find(item => item.id === otherId).session, null);
+
+  const restarted = prepareCatalogTest(started, preset, createId);
+  assert.equal(restarted.collections.length, 2);
+  assert.equal(restarted.activeId, preparedId);
+  assert.deepEqual(restarted.collections.find(item => item.id === preparedId).session.answers, {});
+});
+
 test('catalogo rifiuta schema errato, domande vuote, risposte non valide e id duplicati', () => {
   for (const value of [
     null,
@@ -63,6 +84,12 @@ test('catalogo rifiuta schema errato, domande vuote, risposte non valide e id du
   ]) {
     assert.throws(() => parseCatalog(value));
   }
+  assert.throws(() => parseLibrary(JSON.stringify({
+    version: 2, activeId: 'broken', collections: [{
+      id: 'broken', name: 'Errato', modifiedAt: 0, catalogId: ' ',
+      questions: [], session: null, results: [],
+    }],
+  })));
   assert.throws(() =>
     importCatalogTest(saveCollection(emptyLibrary(), 'same', 'Altro'), preset, () => 'same'),
   );
@@ -72,10 +99,11 @@ test('catalogo rifiuta schema errato, domande vuote, risposte non valide e id du
 test('il JSON pubblico contiene test validi e importabili', async () => {
   const raw = await readFile(new URL('../public/test-catalog.json', import.meta.url), 'utf8');
   const catalog = parseCatalog(JSON.parse(raw));
-  assert.equal(catalog.length, 4);
+  assert.equal(catalog.length, 5);
   for (const preset of catalog) {
     assert.ok(preset.questions.length >= 10, `${preset.name}: servono almeno 10 domande`);
   }
+  assert.equal(catalog.find(item => item.id === 'frazioni').name, 'Frazioni');
   let library = emptyLibrary();
   for (const preset of catalog) library = importCatalogTest(library, preset, createId);
   assert.equal(library.collections.length, catalog.length);

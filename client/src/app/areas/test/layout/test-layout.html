@@ -2,7 +2,7 @@
   <div class="app-layout">
     <aside class="sidebar">
       <div class="sidebar-header flex items-center justify-between">
-        <a class="brand" routerLink="/test" [attr.aria-label]="t('app.brandLabel')"><span class="brand-icon"><i class="pi pi-bolt"></i></span>Quiz<span>Flow</span></a>
+        <app-brand destination="/test" [label]="t('app.brandLabel')" />
         <button
           class="grid h-10 w-10 cursor-pointer place-items-center rounded-lg border border-[var(--border)] bg-transparent text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-[var(--purple)] focus-visible:outline-offset-2 min-[761px]:hidden"
           type="button"
@@ -19,9 +19,15 @@
         [class]="mobileNavOpen() ? 'sidebar-navigation' : 'sidebar-navigation max-[760px]:hidden'"
       >
         <div class="workspace-label">{{ t('app.workspace') }}</div>
-        <nav [attr.aria-label]="t('app.mainNavigation')">
-          <a routerLink="/test" routerLinkActive="active" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{exact: true}"><i class="pi pi-th-large"></i> {{ t('app.dashboard') }}</a>
-          <a routerLink="/review"><i class="pi pi-arrow-left"></i> {{ t('app.backToReview') }}</a>
+        <nav class="flex gap-[5px] min-[761px]:grid min-[761px]:gap-[7px]" [attr.aria-label]="t('app.mainNavigation')">
+          <a routerLink="/test" routerLinkActive="active" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{exact: true}"
+            class="flex flex-1 items-center justify-center gap-[7px] rounded-[9px] px-1.5 py-3 text-[11px] font-[550] text-[#737386] hover:bg-[var(--review-hover-background)] [&.active]:bg-[var(--review-active-background)] [&.active]:font-bold [&.active]:text-[var(--review-active-color)] min-[761px]:justify-start min-[761px]:gap-[13px] min-[761px]:p-3.5 min-[761px]:text-[13px]">
+            <i class="pi pi-th-large" aria-hidden="true"></i>{{ t('app.dashboard') }}
+          </a>
+          <a routerLink="/review"
+            class="flex flex-1 items-center justify-center gap-[7px] rounded-[9px] px-1.5 py-3 text-[11px] font-[550] text-[#737386] hover:bg-[var(--review-hover-background)] min-[761px]:justify-start min-[761px]:gap-[13px] min-[761px]:p-3.5 min-[761px]:text-[13px]">
+            <i class="pi pi-arrow-left" aria-hidden="true"></i>{{ t('app.backToReview') }}
+          </a>
         </nav>
         <app-test-navigation />
         <div class="sidebar-bottom">
@@ -39,7 +45,7 @@
         <div class="storage-error" role="alert"><i class="pi pi-exclamation-triangle"></i><span>{{ store.error() }}</span>@if (store.blocked()) { <button class="button secondary" (click)="reset()">{{ t('app.restoreData') }}</button> }</div>
       }
       <main><router-outlet /></main>
-      <footer class="main-footer"><span><i class="pi pi-code" aria-hidden="true"></i> {{ t('app.footerCredit') }}</span><span>QuizFlow <span class="footer-dot">•</span><a class="github-link" href="https://github.com/Chiglia/study" target="_blank" rel="noopener noreferrer" [attr.aria-label]="t('app.repository')" [title]="t('app.repositoryTitle')"><i class="pi pi-github" aria-hidden="true"></i></a></span></footer>
+      <app-footer />
     </div>
   </div>
   @if (help()) {

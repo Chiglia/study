@@ -38,6 +38,7 @@ export interface QuizCollection {
   id: string;
   name: string;
   modifiedAt: number;
+  catalogId?: string;
   questions: Question[];
   session: QuizSession | null;
   results: QuizResult[];

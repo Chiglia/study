@@ -2,10 +2,7 @@
   <div class="min-h-screen min-[761px]:flex">
     <aside class="border-b border-[var(--border)] bg-[var(--review-surface)] px-5 pb-2.5 pt-4 min-[761px]:fixed min-[761px]:inset-y-0 min-[761px]:left-0 min-[761px]:z-20 min-[761px]:flex min-[761px]:w-[218px] min-[761px]:flex-col min-[761px]:overflow-y-auto min-[761px]:border-b-0 min-[761px]:border-r min-[761px]:px-[15px] min-[761px]:pb-[18px] min-[761px]:pt-[35px] min-[1101px]:w-[252px] min-[1101px]:px-[22px]">
       <div class="flex items-center justify-between">
-        <a routerLink="/review" [attr.aria-label]="t('review.brandLabel')" class="mb-[18px] flex items-center text-2xl font-extrabold tracking-[-1.1px] text-[var(--ink)] min-[761px]:mx-2.5 min-[761px]:mb-[49px] min-[761px]:text-[26px]">
-          <span class="mr-2.5 grid h-8 w-[30px] -rotate-[5deg] place-items-center rounded-xl bg-[var(--purple)] text-white min-[761px]:h-[39px] min-[761px]:w-[37px]"><i class="pi pi-bolt text-lg min-[761px]:text-[22px]" aria-hidden="true"></i></span>
-          Quiz<span class="text-[var(--purple)]">Flow</span>
-        </a>
+        <app-brand destination="/review" [label]="t('review.brandLabel')" />
         <button type="button" class="grid h-10 w-10 cursor-pointer place-items-center rounded-lg border border-[var(--border)] bg-transparent text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-[var(--purple)] focus-visible:outline-offset-2 min-[761px]:hidden"
           [attr.aria-label]="mobileNavOpen() ? t('app.closeNavigation') : t('app.openNavigation')"
           aria-controls="review-mobile-navigation" [attr.aria-expanded]="mobileNavOpen()"
@@ -79,10 +76,7 @@
         <app-theme-language-controls />
       </header>
       <main class="mx-auto w-full max-w-[1450px] flex-1 px-5 py-[25px] min-[761px]:px-[25px] min-[761px]:py-[30px] min-[1101px]:px-[43px] min-[1101px]:pb-7 min-[1101px]:pt-[39px] min-[1550px]:pt-[52px]"><router-outlet /></main>
-      <footer class="mx-5 flex flex-wrap justify-between gap-[15px] border-t border-[var(--border)] py-[22px] text-[10px] text-[#a3a0b0] min-[761px]:mx-[25px] min-[1101px]:mx-[43px]">
-        <span><i class="pi pi-code mr-[5px]" aria-hidden="true"></i>{{ t('app.footerCredit') }}</span>
-        <span>QuizFlow <span class="mx-2">•</span><a href="https://github.com/Chiglia/study" target="_blank" rel="noopener noreferrer" [attr.aria-label]="t('app.repository')" [title]="t('app.repositoryTitle')"><i class="pi pi-github" aria-hidden="true"></i></a></span>
-      </footer>
+      <app-footer />
     </div>
   </div>
 </ng-container>

@@ -42,7 +42,16 @@ export function parseLibrary(raw: string): QuizLibrary {
     if (typeof modifiedAt !== 'number' || !Number.isFinite(modifiedAt) || modifiedAt < 0) {
       throw new Error('La data di modifica del test non è valida.');
     }
-    return { id: item['id'], name: item['name'], modifiedAt, questions, session, results };
+    const catalogId = item['catalogId'];
+    if (catalogId !== undefined && (typeof catalogId !== 'string'
+      || !catalogId.trim() || catalogId.length > 100)) {
+      throw new Error('Il riferimento al catalogo del test non è valido.');
+    }
+    return {
+      id: item['id'], name: item['name'], modifiedAt,
+      ...(typeof catalogId === 'string' ? { catalogId: catalogId.trim() } : {}),
+      questions, session, results,
+    };
   });
   if (new Set(collections.map(item => item.id)).size !== collections.length
     || (collections.length ? !collections.some(item => item.id === value['activeId']) : value['activeId'] !== '')) {

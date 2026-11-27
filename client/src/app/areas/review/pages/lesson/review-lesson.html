@@ -117,7 +117,16 @@
           }
           <span class="text-xs text-[var(--muted)]">{{ t('reviewLesson.stepCounter', {current: stepIndex() + 1, total: steps().length}) }}</span>
           @if (completed() && atLastStep()) {
-            <a routerLink="/review" class="rounded-lg bg-[var(--purple)] px-4 py-2.5 text-sm font-semibold text-white">{{ t('reviewLesson.returnToPaths') }}</a>
+            <div class="flex flex-wrap gap-2">
+              @if (current.testId) {
+                <button type="button" class="rounded-lg bg-[var(--purple)] px-4 py-2.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
+                  [disabled]="launchingTest()" (click)="startTopicTest()">
+                  {{ launchingTest() ? t('reviewLesson.startingTest') : t('reviewLesson.startTopicTest', {topic: current.topic}) }}
+                  <i [class]="launchingTest() ? 'pi pi-spin pi-spinner ml-1.5' : 'pi pi-arrow-right ml-1.5'" aria-hidden="true"></i>
+                </button>
+              }
+              <a routerLink="/review" class="rounded-lg border border-[var(--border)] px-4 py-2.5 text-sm font-semibold">{{ t('reviewLesson.returnToPaths') }}</a>
+            </div>
           } @else {
             <button type="button" class="rounded-lg bg-[var(--purple)] px-4 py-2.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40"
               [disabled]="!canAdvance() || store.blocked()" (click)="nextStep()">

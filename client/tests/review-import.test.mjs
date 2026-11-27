@@ -52,7 +52,12 @@ test('catalogo e modello pubblici rispettano lo schema documentale', async () =>
   const catalog = parseReviewCatalog(JSON.parse(await readFile(
     new URL('../public/review-catalog.json', import.meta.url), 'utf8',
   )));
+  const quizCatalog = JSON.parse(await readFile(
+    new URL('../public/test-catalog.json', import.meta.url), 'utf8',
+  ));
   assert.equal(catalog.length, 6);
+  assert.equal(catalog.find(item => item.id === 'fractions').testId, 'frazioni');
+  assert.ok(quizCatalog.tests.some(item => item.id === catalog.find(lesson => lesson.id === 'fractions').testId));
   assert.ok(catalog.every(item => item.blocks.length >= 15));
   assert.ok(catalog.every(item => item.blocks
     .filter(block => block.type === 'heading' || block.type === 'paragraph')
@@ -95,6 +100,12 @@ test('mantiene compatibile il catalogo senza sottoargomenti e rifiuta topic non 
   assert.equal(legacyCatalog[0].topic, document.title);
   assert.throws(() => parseReviewCatalog({
     version: 2, documents: [{ id: 'invalid-topic', ...document, topic: ' '.repeat(61) }],
+  }));
+  assert.equal(parseReviewCatalog({
+    version: 2, documents: [{ id: 'linked', ...document, testId: 'topic-quiz' }],
+  })[0].testId, 'topic-quiz');
+  assert.throws(() => parseReviewCatalog({
+    version: 2, documents: [{ id: 'invalid-test', ...document, testId: ' ' }],
   }));
 });
 

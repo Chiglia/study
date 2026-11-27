@@ -328,6 +328,132 @@
           "category": "Tecnologia"
         }
       ]
+    },
+    {
+      "id": "frazioni",
+      "name": "Frazioni",
+      "questions": [
+        {
+          "id": "fraction-1",
+          "text": "Nella frazione 3/8, che cosa indica il numeratore?",
+          "options": [
+            "Le parti considerate",
+            "Le parti totali",
+            "Il valore dell'intero",
+            "Il denominatore"
+          ],
+          "correct": 0,
+          "category": "Scienze"
+        },
+        {
+          "id": "fraction-2",
+          "text": "Quale frazione è equivalente a 2/3?",
+          "options": [
+            "3/5",
+            "4/6",
+            "2/6",
+            "6/8"
+          ],
+          "correct": 1,
+          "category": "Scienze"
+        },
+        {
+          "id": "fraction-3",
+          "text": "Qual è la forma ridotta di 18/24?",
+          "options": [
+            "2/3",
+            "3/4",
+            "4/5",
+            "6/8"
+          ],
+          "correct": 1,
+          "category": "Scienze"
+        },
+        {
+          "id": "fraction-4",
+          "text": "Quale frazione è maggiore: 5/8 o 3/4?",
+          "options": [
+            "5/8",
+            "3/4",
+            "Sono uguali",
+            "Non si possono confrontare"
+          ],
+          "correct": 1,
+          "category": "Scienze"
+        },
+        {
+          "id": "fraction-5",
+          "text": "Quanto fa 1/3 + 1/4?",
+          "options": [
+            "2/7",
+            "2/12",
+            "7/12",
+            "5/7"
+          ],
+          "correct": 2,
+          "category": "Scienze"
+        },
+        {
+          "id": "fraction-6",
+          "text": "Quanto fa 5/6 - 1/4?",
+          "options": [
+            "4/2",
+            "7/12",
+            "4/10",
+            "1/2"
+          ],
+          "correct": 1,
+          "category": "Scienze"
+        },
+        {
+          "id": "fraction-7",
+          "text": "Quanto fa 2/3 × 3/5?",
+          "options": [
+            "2/5",
+            "6/8",
+            "1/5",
+            "5/6"
+          ],
+          "correct": 0,
+          "category": "Scienze"
+        },
+        {
+          "id": "fraction-8",
+          "text": "Quanto fa 3/4 ÷ 1/2?",
+          "options": [
+            "3/8",
+            "1/4",
+            "3/2",
+            "2/3"
+          ],
+          "correct": 2,
+          "category": "Scienze"
+        },
+        {
+          "id": "fraction-9",
+          "text": "Quale tra queste è una frazione propria?",
+          "options": [
+            "7/4",
+            "5/5",
+            "4/5",
+            "9/3"
+          ],
+          "correct": 2,
+          "category": "Scienze"
+        },
+        {
+          "id": "fraction-10",
+          "text": "Una ricetta usa 2/3 di tazza. Per una dose e mezza, quanta tazza serve?",
+          "options": [
+            "1/2",
+            "1",
+            "3/2",
+            "2"
+          ],
+          "correct": 1,
+          "category": "Scienze"
+        }
+      ]
     }
   ]
 }

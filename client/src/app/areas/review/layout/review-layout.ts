@@ -4,6 +4,8 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { filter } from 'rxjs';
 import { ThemeLanguageControls } from '../../../components/theme-language-controls/theme-language-controls';
+import { AppBrand } from '../../../components/app-brand/app-brand';
+import { AppFooter } from '../../../components/app-footer/app-footer';
 import { ReviewCatalogService } from '../services/review-catalog.service';
 import { ReviewPreset } from '../services/review-import';
 import { reviewSubjectIcon } from '../services/review-subject.utils';
@@ -11,7 +13,7 @@ import { groupLessonSteps } from '../pages/lesson/review-lesson.utils';
 
 @Component({
   selector: 'app-review-layout',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, TranslocoDirective, ThemeLanguageControls],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, TranslocoDirective, ThemeLanguageControls, AppBrand, AppFooter],
   templateUrl: './review-layout.html',
   styleUrl: './review-layout.css',
 })

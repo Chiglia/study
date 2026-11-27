@@ -9,6 +9,8 @@ import { ReviewCatalogService } from '../../services/review-catalog.service';
 import { reviewSubjectIcon } from '../../services/review-subject.utils';
 import { ReviewChartBar, reviewChartBars } from '../document-editor/review-document-editor.utils';
 import { groupLessonSteps } from './review-lesson.utils';
+import { QuizStore } from '../../../test/services/quiz-store';
+import { parseCatalog } from '../../../test/services/test-catalog';
 
 @Component({
   selector: 'app-review-lesson',
@@ -21,11 +23,13 @@ export class ReviewLesson {
   private readonly router = inject(Router);
   private readonly transloco = inject(TranslocoService);
   private readonly catalog = inject(ReviewCatalogService);
+  private readonly quizStore = inject(QuizStore);
   readonly subjectIcon = reviewSubjectIcon;
   readonly lesson = signal<ReviewPreset | null>(null);
   readonly notFound = signal(false);
   readonly error = signal('');
   readonly completed = signal(false);
+  readonly launchingTest = signal(false);
   readonly steps = computed(() => {
     const lesson = this.lesson();
     return lesson ? groupLessonSteps(lesson.title, lesson.blocks) : [];
@@ -106,6 +110,31 @@ export class ReviewLesson {
       return;
     }
     this.completed.set(true);
+  }
+
+  async startTopicTest(): Promise<void> {
+    const lesson = this.lesson();
+    if (!lesson?.testId || !this.completed() || !this.atLastStep() || this.launchingTest()) return;
+    this.launchingTest.set(true);
+    this.error.set('');
+    try {
+      const response = await fetch(new URL('test-catalog.json', document.baseURI));
+      if (!response.ok) throw new Error('Quiz catalog request failed');
+      const test = parseCatalog(await response.json()).find(item => item.id === lesson.testId);
+      if (!test) throw new Error(`Missing quiz for lesson ${lesson.id}`);
+      if (!this.quizStore.startCatalogTest(test)) {
+        this.error.set(this.quizStore.error() || this.transloco.translate('reviewLesson.testStartError'));
+        return;
+      }
+      const testId = this.quizStore.active()?.id;
+      if (!testId) throw new Error(`Quiz collection not selected for lesson ${lesson.id}`);
+      await this.router.navigate(['/test', testId, 'play']);
+    } catch (error) {
+      console.error('QuizFlow: avvio test della lezione non riuscito', error);
+      this.error.set(this.transloco.translate('reviewLesson.testStartError'));
+    } finally {
+      this.launchingTest.set(false);
+    }
   }
 
   selectAnswer(blockIndex: number, optionIndex: number): void {

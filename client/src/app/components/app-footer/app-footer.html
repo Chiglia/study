@@ -1,0 +1,10 @@
+<ng-container *transloco="let t">
+  <footer class="mx-5 flex flex-wrap justify-between gap-[15px] border-t border-[var(--border)] py-[22px] text-[9px] text-[#a3a0b0] min-[761px]:mx-[25px] min-[761px]:flex-nowrap min-[761px]:text-[10px] min-[1101px]:mx-[43px]">
+    <span><i class="pi pi-code mr-[5px] text-[10px]" aria-hidden="true"></i>{{ t('app.footerCredit') }}</span>
+    <span>QuizFlow <span class="mx-2">•</span><a href="https://github.com/Chiglia/study" target="_blank" rel="noopener noreferrer"
+      [attr.aria-label]="t('app.repository')" [title]="t('app.repositoryTitle')"
+      class="inline-flex items-center justify-center align-middle p-1 hover:text-[var(--purple)] focus-visible:rounded focus-visible:outline-2 focus-visible:outline-[var(--purple)] focus-visible:outline-offset-2">
+      <i class="pi pi-github text-[15px]" aria-hidden="true"></i>
+    </a></span>
+  </footer>
+</ng-container>

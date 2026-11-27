@@ -1,7 +1,7 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { Question, QuizCollection, QuizLibrary } from './quiz.models';
 import { advanceQuestion, answerQuestion, createSession, incorrectQuestionIds } from './quiz-state';
-import { CatalogTest, importCatalogTest } from './test-catalog';
+import { CatalogTest, importCatalogTest, prepareCatalogTest } from './test-catalog';
 import { TranslocoService } from '@jsverse/transloco';
 import { translateError } from './translate-error';
 import { estimateStorage } from './storage-capacity';
@@ -114,6 +114,10 @@ export class QuizStore {
 
   importTest(test: CatalogTest): boolean {
     return this.changeLibrary(() => importCatalogTest(this.data(), test));
+  }
+
+  startCatalogTest(test: CatalogTest): boolean {
+    return this.changeLibrary(() => prepareCatalogTest(this.data(), test));
   }
 
   deleteTest(id: string): boolean {
