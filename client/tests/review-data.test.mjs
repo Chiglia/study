@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { parseReviewDocument, parseReviewDocumentDraft, scheduleReview } from '../src/app/areas/review/services/review.models.ts';
 import { parseReviewCatalog } from '../src/app/areas/review/services/review-import.ts';
 import { parseReviewLibrary } from '../src/app/areas/review/services/review-library.ts';
+import { reviewSubjectIcon } from '../src/app/areas/review/services/review-subject.utils.ts';
 import { parseReviewPoints, reviewChartBars } from '../src/app/areas/review/pages/document-editor/review-document-editor.utils.ts';
 import { groupLessonSteps } from '../src/app/areas/review/pages/lesson/review-lesson.utils.ts';
 
@@ -61,10 +62,10 @@ test('raggruppa una lezione in passi per concetto e conserva gli esercizi con i 
   const blocks = parseReviewDocumentDraft({
     ...draft,
     blocks: [
-      { type: 'heading', text: 'Concetto iniziale' },
+      { type: 'heading', text: '1. Concetto iniziale' },
       { type: 'paragraph', text: 'Spiegazione iniziale.' },
       { type: 'exercise', question: 'Quale risposta?', options: ['Corretta', 'Sbagliata'], correctIndex: 0, explanation: 'Perché sì.' },
-      { type: 'heading', text: 'Concetto successivo' },
+      { type: 'heading', text: '2. Concetto successivo' },
       { type: 'paragraph', text: 'La seconda idea usa la prima.' },
     ],
   }).blocks;
@@ -152,4 +153,13 @@ test('carica tutte le lezioni con titoli e contenuti nella lingua selezionata', 
       }
     }
   }
+});
+
+test('mantiene le icone delle materie coerenti tra italiano e inglese', () => {
+  assert.equal(reviewSubjectIcon('Matematica'), 'pi pi-calculator');
+  assert.equal(reviewSubjectIcon('Mathematics'), 'pi pi-calculator');
+  assert.equal(reviewSubjectIcon('Fisica'), 'pi pi-bolt');
+  assert.equal(reviewSubjectIcon('Physics'), 'pi pi-bolt');
+  assert.equal(reviewSubjectIcon('Chimica'), 'pi pi-sparkles');
+  assert.equal(reviewSubjectIcon('Chemistry'), 'pi pi-sparkles');
 });

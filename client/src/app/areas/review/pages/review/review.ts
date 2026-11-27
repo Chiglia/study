@@ -10,6 +10,7 @@ import { ReviewStore } from '../../services/review-store';
 import { ReviewImport } from '../../components/review-import/review-import';
 import { ReviewPreset } from '../../services/review-import';
 import { ReviewCatalogService } from '../../services/review-catalog.service';
+import { reviewSubjectIcon } from '../../services/review-subject.utils';
 
 @Component({
   selector: 'app-review',
@@ -25,6 +26,7 @@ export class Review {
   readonly catalog = this.catalogStore.lessons;
   readonly catalogLoading = this.catalogStore.loading;
   readonly catalogError = this.catalogStore.error;
+  readonly subjectIcon = reviewSubjectIcon;
   readonly selectedSubject = signal<string | null>(null);
   readonly subjects = computed(() => {
     const groups = new Map<string, ReviewPreset[]>();
@@ -70,18 +72,6 @@ export class Review {
     const lesson = this.catalog().filter(item => this.store.isLessonDue(item.id))
       .sort((a, b) => (this.store.lessonDueAt(a.id) ?? 0) - (this.store.lessonDueAt(b.id) ?? 0))[0];
     if (lesson) void this.router.navigate(['/review/lesson', lesson.id]);
-  }
-
-  subjectIcon(subject: string): string {
-    const normalized = subject.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase();
-    if (normalized.includes('matemat')) return 'pi pi-calculator';
-    if (normalized.includes('fisic')) return 'pi pi-bolt';
-    if (normalized.includes('chimic')) return 'pi pi-sparkles';
-    if (normalized.includes('biolog')) return 'pi pi-sitemap';
-    if (normalized.includes('storia')) return 'pi pi-book';
-    if (normalized.includes('geograf') || normalized.includes('terra')) return 'pi pi-globe';
-    if (normalized.includes('astronom')) return 'pi pi-star';
-    return 'pi pi-lightbulb';
   }
 
   isDue(document: ReviewDocument): boolean {

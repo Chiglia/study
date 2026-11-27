@@ -6,6 +6,7 @@ import { filter } from 'rxjs';
 import { ThemeLanguageControls } from '../../../components/theme-language-controls/theme-language-controls';
 import { ReviewCatalogService } from '../services/review-catalog.service';
 import { ReviewPreset } from '../services/review-import';
+import { reviewSubjectIcon } from '../services/review-subject.utils';
 import { groupLessonSteps } from '../pages/lesson/review-lesson.utils';
 
 @Component({
@@ -17,6 +18,7 @@ import { groupLessonSteps } from '../pages/lesson/review-lesson.utils';
 export class ReviewLayout {
   readonly mobileNavOpen = signal(false);
   readonly catalog = inject(ReviewCatalogService);
+  readonly subjectIcon = reviewSubjectIcon;
   readonly expandedSubject = signal<string | null>(null);
   readonly expandedLesson = signal<string | null>(null);
   readonly activeConcept = signal<{ lessonId: string; step: number } | null>(null);

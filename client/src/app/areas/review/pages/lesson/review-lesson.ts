@@ -6,6 +6,7 @@ import { ReviewBlock } from '../../services/review.models';
 import { ReviewStore } from '../../services/review-store';
 import { ReviewPreset } from '../../services/review-import';
 import { ReviewCatalogService } from '../../services/review-catalog.service';
+import { reviewSubjectIcon } from '../../services/review-subject.utils';
 import { ReviewChartBar, reviewChartBars } from '../document-editor/review-document-editor.utils';
 import { groupLessonSteps } from './review-lesson.utils';
 
@@ -20,6 +21,7 @@ export class ReviewLesson {
   private readonly router = inject(Router);
   private readonly transloco = inject(TranslocoService);
   private readonly catalog = inject(ReviewCatalogService);
+  readonly subjectIcon = reviewSubjectIcon;
   readonly lesson = signal<ReviewPreset | null>(null);
   readonly notFound = signal(false);
   readonly error = signal('');

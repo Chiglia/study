@@ -36,7 +36,9 @@
                 <section>
                   <button type="button" class="flex w-full items-center gap-2 rounded-lg px-2 py-2 text-left text-xs font-semibold text-[var(--ink)] hover:bg-[var(--review-hover-background)]"
                     [attr.aria-expanded]="expandedSubject() === subject.name" (click)="toggleSubject(subject.name)">
-                    <i class="pi pi-book text-[11px] text-[var(--review-active-color)]" aria-hidden="true"></i>
+                    <span class="grid size-7 shrink-0 place-items-center rounded-full bg-[var(--review-active-background)]">
+                      <i [class]="'text-[11px] text-[var(--review-active-color)] ' + subjectIcon(subject.name)" aria-hidden="true"></i>
+                    </span>
                     <span class="min-w-0 flex-1">{{ subject.name }}</span>
                     <i [class]="expandedSubject() === subject.name ? 'pi pi-chevron-down text-[9px] text-[var(--muted)]' : 'pi pi-chevron-right text-[9px] text-[var(--muted)]'" aria-hidden="true"></i>
                   </button>

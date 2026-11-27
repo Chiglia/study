@@ -50,7 +50,7 @@
             <i class="pi pi-arrow-left" aria-hidden="true"></i>{{ t('reviewStudio.backToSubjects') }}
           </button>
           <div class="mb-5 flex items-center gap-4">
-            <span class="grid size-14 place-items-center rounded-2xl bg-[var(--review-active-background)] text-2xl text-[var(--review-active-color)]">
+            <span class="grid size-14 place-items-center rounded-full border border-[var(--review-active-color)] bg-[var(--review-active-background)] text-2xl text-[var(--review-active-color)]">
               <i [class]="subjectIcon(activeSubject)" aria-hidden="true"></i>
             </span>
             <div>
@@ -82,7 +82,7 @@
             @for (subject of subjects(); track subject.name) {
               <button type="button" class="group flex min-h-[150px] items-start gap-4 rounded-2xl border border-[var(--border)] bg-[var(--review-surface)] p-5 text-left transition hover:-translate-y-0.5 hover:border-[#c5b1e4] hover:shadow-md focus-visible:outline-2 focus-visible:outline-[var(--purple)]"
                 (click)="selectedSubject.set(subject.name)" [attr.aria-label]="t('reviewStudio.openSubject', {name: subject.name})">
-                <span class="grid size-12 shrink-0 place-items-center rounded-xl bg-[var(--review-active-background)] text-xl text-[var(--review-active-color)]">
+                <span class="grid size-12 shrink-0 place-items-center rounded-full border border-[var(--review-active-color)] bg-[var(--review-active-background)] text-xl text-[var(--review-active-color)]">
                   <i [class]="subjectIcon(subject.name)" aria-hidden="true"></i>
                 </span>
                 <span class="min-w-0 pt-1">
