@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="title description">
+  <title id="title">Grafico posizione-tempo del moto uniforme</title>
+  <desc id="description">Una retta crescente mostra che la posizione aumenta in modo uniforme nel tempo; la pendenza rappresenta la velocità.</desc>
+  <rect width="720" height="360" rx="24" fill="#f7f3ff"/>
+  <text x="52" y="48" fill="#392452" font-family="Arial, sans-serif" font-size="23" font-weight="700">Posizione x nel tempo t</text>
+  <path d="M112 286V88M112 286H642" fill="none" stroke="#766a81" stroke-width="3"/>
+  <path d="M112 286L610 108" fill="none" stroke="#7954ca" stroke-width="6" stroke-linecap="round"/>
+  <g fill="#7954ca">
+    <circle cx="112" cy="286" r="8"/><circle cx="236" cy="242" r="8"/>
+    <circle cx="361" cy="197" r="8"/><circle cx="485" cy="153" r="8"/>
+    <circle cx="610" cy="108" r="8"/>
+  </g>
+  <g fill="#59456f" font-family="Arial, sans-serif" font-size="16">
+    <text x="625" y="294">t (s)</text><text x="78" y="83">x (m)</text>
+    <text x="106" y="315">0</text><text x="226" y="315">1</text>
+    <text x="351" y="315">2</text><text x="475" y="315">3</text><text x="600" y="315">4</text>
+    <text x="80" y="291">0</text><text x="72" y="247">6</text>
+    <text x="63" y="202">12</text><text x="63" y="158">18</text><text x="63" y="113">24</text>
+  </g>
+  <text x="355" y="83" fill="#7954ca" font-family="Arial, sans-serif" font-size="16" font-weight="700">pendenza = velocità costante</text>
+</svg>

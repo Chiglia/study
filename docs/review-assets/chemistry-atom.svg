@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="title description">
+  <title id="title">Struttura semplificata di un atomo</title>
+  <desc id="description">Il nucleo contiene protoni positivi e neutroni neutri; gli elettroni negativi sono rappresentati in una regione esterna.</desc>
+  <rect width="720" height="360" rx="24" fill="#f7f3ff"/>
+  <text x="44" y="46" fill="#392452" font-family="Arial, sans-serif" font-size="24" font-weight="700">Un modello introduttivo dell'atomo</text>
+  <ellipse cx="355" cy="197" rx="210" ry="105" fill="none" stroke="#a993c8" stroke-width="3"/>
+  <ellipse cx="355" cy="197" rx="105" ry="48" transform="rotate(-37 355 197)" fill="none" stroke="#c6b5dd" stroke-width="3"/>
+  <circle cx="355" cy="197" r="52" fill="#e8ddf5" stroke="#7954ca" stroke-width="3"/>
+  <circle cx="337" cy="183" r="14" fill="#d97745"/>
+  <circle cx="372" cy="183" r="14" fill="#d97745"/>
+  <circle cx="337" cy="211" r="14" fill="#95a0ad"/>
+  <circle cx="372" cy="211" r="14" fill="#95a0ad"/>
+  <text x="337" y="188" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="13" font-weight="700">p+</text>
+  <text x="372" y="188" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="13" font-weight="700">p+</text>
+  <text x="337" y="216" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="13" font-weight="700">n</text>
+  <text x="372" y="216" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="13" font-weight="700">n</text>
+  <circle cx="145" cy="197" r="18" fill="#7954ca"/>
+  <circle cx="565" cy="197" r="18" fill="#7954ca"/>
+  <circle cx="355" cy="92" r="18" fill="#7954ca"/>
+  <circle cx="355" cy="302" r="18" fill="#7954ca"/>
+  <text x="145" y="204" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="16" font-weight="700">e−</text>
+  <text x="565" y="204" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="16" font-weight="700">e−</text>
+  <text x="355" y="99" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="16" font-weight="700">e−</text>
+  <text x="355" y="309" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="16" font-weight="700">e−</text>
+  <text x="52" y="340" fill="#59456f" font-family="Arial, sans-serif" font-size="16">Protoni p+ e neutroni n nel nucleo · elettroni e− nella regione esterna</text>
+</svg>

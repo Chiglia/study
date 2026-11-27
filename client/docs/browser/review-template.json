@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "documents": [
+    {
+      "title": "Ciclo dell'acqua",
+      "subject": "Scienze della Terra",
+      "blocks": [
+        { "type": "heading", "text": "Il ciclo dell'acqua" },
+        { "type": "paragraph", "text": "Descrivi qui le fasi principali e aggiungi tutti gli appunti utili." },
+        {
+          "type": "mindmap",
+          "central": "Ciclo dell'acqua",
+          "concepts": ["Evaporazione", "Condensazione", "Precipitazione", "Raccolta"]
+        },
+        {
+          "type": "chart",
+          "title": "Dati di esempio",
+          "points": [{ "label": "A", "value": 12 }, { "label": "B", "value": 18 }]
+        }
+      ]
+    }
+  ]
+}

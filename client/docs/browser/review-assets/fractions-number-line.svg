@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 190" role="img">
+  <rect x="28" y="24" width="584" height="142" rx="18" fill="#f7f3ff"/>
+  <line x1="92" y1="112" x2="548" y2="112" stroke="#766d82" stroke-width="4"/>
+  <path d="M548 112l-14-9v18z" fill="#766d82"/>
+  <g stroke="#766d82" stroke-width="3">
+    <path d="M92 101v22M206 101v22M320 101v22M434 101v22M548 101v22"/>
+  </g>
+  <g font-family="Arial,sans-serif" font-size="16" fill="#332d3a" text-anchor="middle">
+    <text x="92" y="145">0</text>
+    <text x="206" y="145">1/4</text>
+    <text x="320" y="145">1/2</text>
+    <text x="434" y="145">3/4</text>
+    <text x="548" y="145">1</text>
+  </g>
+  <circle cx="263" cy="112" r="8" fill="#f59e0b"/>
+  <circle cx="320" cy="112" r="8" fill="#7954ca"/>
+  <circle cx="396" cy="112" r="8" fill="#10b981"/>
+  <g font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle">
+    <text x="263" y="77" fill="#a16207">3/8</text>
+    <text x="320" y="55" fill="#7954ca">1/2</text>
+    <text x="396" y="77" fill="#047857">2/3</text>
+  </g>
+</svg>

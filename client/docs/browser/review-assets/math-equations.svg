@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" role="img" aria-labelledby="title description">
+  <title id="title">Equazione in equilibrio</title>
+  <desc id="description">I passaggi per risolvere tre x più due uguale undici: sottrai due da entrambi i membri, poi dividi per tre.</desc>
+  <rect width="720" height="340" rx="24" fill="#f7f3ff"/>
+  <text x="48" y="52" fill="#392452" font-family="Arial, sans-serif" font-size="23" font-weight="700">Mantieni l'equilibrio: stessa operazione sui due lati</text>
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <rect x="64" y="82" width="592" height="61" rx="14" fill="#fff" stroke="#d9c9ee" stroke-width="2"/>
+    <text x="360" y="122" fill="#392452" font-size="27" font-weight="700">3x + 2 = 11</text>
+    <text x="360" y="169" fill="#7954ca" font-size="16" font-weight="700">− 2 da entrambi i membri</text>
+    <rect x="64" y="182" width="592" height="55" rx="14" fill="#fff" stroke="#d9c9ee" stroke-width="2"/>
+    <text x="360" y="218" fill="#392452" font-size="26" font-weight="700">3x = 9</text>
+    <text x="360" y="265" fill="#7954ca" font-size="16" font-weight="700">÷ 3 da entrambi i membri</text>
+    <rect x="190" y="278" width="340" height="45" rx="14" fill="#7954ca"/>
+    <text x="360" y="309" fill="#fff" font-size="25" font-weight="700">x = 3</text>
+  </g>
+</svg>
