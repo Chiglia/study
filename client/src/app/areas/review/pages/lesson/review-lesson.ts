@@ -1,0 +1,151 @@
+import { Component, computed, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
+import { ReviewBlock } from '../../services/review.models';
+import { ReviewStore } from '../../services/review-store';
+import { ReviewPreset } from '../../services/review-import';
+import { ReviewCatalogService } from '../../services/review-catalog.service';
+import { ReviewChartBar, reviewChartBars } from '../document-editor/review-document-editor.utils';
+import { groupLessonSteps } from './review-lesson.utils';
+
+@Component({
+  selector: 'app-review-lesson',
+  imports: [RouterLink, TranslocoDirective],
+  templateUrl: './review-lesson.html',
+})
+export class ReviewLesson {
+  readonly store = inject(ReviewStore);
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly transloco = inject(TranslocoService);
+  private readonly catalog = inject(ReviewCatalogService);
+  readonly lesson = signal<ReviewPreset | null>(null);
+  readonly notFound = signal(false);
+  readonly error = signal('');
+  readonly completed = signal(false);
+  readonly steps = computed(() => {
+    const lesson = this.lesson();
+    return lesson ? groupLessonSteps(lesson.title, lesson.blocks) : [];
+  });
+  readonly stepIndex = signal(0);
+  readonly currentStep = computed(() => this.steps()[this.stepIndex()] ?? null);
+  readonly selectedAnswers = signal<Record<number, number>>({});
+  readonly checkedAnswers = signal<Record<number, number>>({});
+  readonly canAdvance = computed(() => {
+    const step = this.currentStep();
+    return !!step && step.blocks.every(item => item.block.type !== 'exercise'
+      || this.checkedAnswers()[item.index] === item.block.correctIndex);
+  });
+  readonly stepProgress = computed(() => this.steps().length
+    ? Math.round((this.stepIndex() + 1) / this.steps().length * 100) : 0);
+  readonly atLastStep = computed(() => this.stepIndex() === this.steps().length - 1);
+  private lessonRequest = 0;
+
+  constructor() {
+    this.route.queryParamMap.pipe(takeUntilDestroyed()).subscribe(params => {
+      this.setStepFromQuery(params.get('step'));
+    });
+    this.route.paramMap.pipe(takeUntilDestroyed()).subscribe(params => {
+      const id = params.get('id');
+      if (id) void this.loadLesson(id);
+      else {
+        this.lessonRequest++;
+        this.lesson.set(null);
+        this.notFound.set(true);
+      }
+    });
+    this.transloco.langChanges$.pipe(takeUntilDestroyed()).subscribe(() => {
+      const id = this.route.snapshot.paramMap.get('id');
+      const lesson = id ? this.catalog.find(id) : null;
+      if (!lesson) return;
+      this.lesson.set(lesson);
+      this.selectedAnswers.set({});
+      this.checkedAnswers.set({});
+    });
+  }
+
+  private async loadLesson(id: string): Promise<void> {
+    const request = ++this.lessonRequest;
+    this.lesson.set(null);
+    this.notFound.set(false);
+    this.error.set('');
+    this.completed.set(false);
+    this.selectedAnswers.set({});
+    this.checkedAnswers.set({});
+    await this.catalog.load();
+    if (request !== this.lessonRequest || this.route.snapshot.paramMap.get('id') !== id) return;
+    const lesson = this.catalog.find(id);
+    if (lesson) {
+      this.lesson.set(lesson);
+      this.setStepFromQuery(this.route.snapshot.queryParamMap.get('step'));
+    } else this.notFound.set(true);
+  }
+
+  private setStepFromQuery(value: string | null): void {
+    const requested = Number(value);
+    const index = Number.isInteger(requested) && requested > 0 ? requested - 1 : 0;
+    const lastIndex = this.steps().length - 1;
+    this.stepIndex.set(lastIndex < 0 ? index : Math.min(index, lastIndex));
+  }
+
+  private navigateToStep(index: number): void {
+    this.stepIndex.set(index);
+    void this.router.navigate([], {
+      relativeTo: this.route, queryParams: { step: index + 1 }, replaceUrl: true,
+    });
+  }
+
+  markStudied(): void {
+    const id = this.lesson()?.id;
+    if (!id) return;
+    if (!this.store.recordLessonReview(id, true)) {
+      this.error.set(this.store.error() || this.transloco.translate('reviewLesson.saveError'));
+      return;
+    }
+    this.completed.set(true);
+  }
+
+  selectAnswer(blockIndex: number, optionIndex: number): void {
+    const block = this.lesson()?.blocks[blockIndex];
+    if (block?.type === 'exercise' && this.isAnswerCorrect(blockIndex, block.correctIndex)) return;
+    this.selectedAnswers.update(answers => ({ ...answers, [blockIndex]: optionIndex }));
+    this.checkedAnswers.update(answers => {
+      const updated = { ...answers };
+      delete updated[blockIndex];
+      return updated;
+    });
+  }
+
+  checkAnswer(blockIndex: number): void {
+    const answer = this.selectedAnswers()[blockIndex];
+    if (answer !== undefined) this.checkedAnswers.update(answers => ({ ...answers, [blockIndex]: answer }));
+  }
+
+  isAnswerCorrect(blockIndex: number, correctIndex: number): boolean {
+    return this.checkedAnswers()[blockIndex] === correctIndex;
+  }
+
+  answerClass(blockIndex: number, optionIndex: number, correctIndex: number): string {
+    const selected = this.selectedAnswers()[blockIndex] === optionIndex;
+    const checked = this.checkedAnswers()[blockIndex];
+    if (!selected) return 'border-[var(--border)] bg-[var(--review-surface)] hover:border-[#bca3df]';
+    if (checked === undefined) return 'border-[var(--purple)] bg-[var(--review-selected-background)]';
+    return checked === correctIndex
+      ? 'border-[var(--review-correct-border)] bg-[var(--review-correct-background)]'
+      : 'border-[var(--review-wrong-border)] bg-[var(--review-wrong-background)]';
+  }
+
+  previousStep(): void {
+    this.navigateToStep(Math.max(0, this.stepIndex() - 1));
+  }
+
+  nextStep(): void {
+    if (!this.canAdvance()) return;
+    if (this.atLastStep()) this.markStudied();
+    else this.navigateToStep(this.stepIndex() + 1);
+  }
+
+  chartBars = (block: Extract<ReviewBlock, { type: 'chart' }>): ReviewChartBar[] =>
+    reviewChartBars(block);
+}

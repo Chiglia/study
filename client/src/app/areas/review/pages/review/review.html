@@ -1,15 +1,149 @@
 <ng-container *transloco="let t">
-  <section class="overview mb-[35px] rounded-xl border border-[var(--border)] bg-white p-6 max-md:p-[18px]">
-    <span class="eyebrow">{{ t('review.eyebrow') }}</span>
-    <h1 class="my-3.5 text-[clamp(26px,2.5vw,36px)] font-bold tracking-[-1px]">{{ t('review.title') }}</h1>
-    <p class="m-0 text-[13px] leading-[1.8] text-[var(--muted)]">{{ t('review.description') }}</p>
-  </section>
-  <section class="welcome-card rounded-[17px] border border-[#e6dcf6] bg-[#f0eafa] px-7 py-[65px] text-center max-md:px-5 max-md:py-[35px]">
-    <span class="welcome-icon inline-grid h-[75px] w-[75px] place-items-center rounded-[20px] bg-white/60 text-[var(--purple)]">
-      <i class="pi pi-book text-[30px]" aria-hidden="true"></i>
-    </span>
-    <h2 class="mb-[15px] mt-6 text-[29px] font-[650] tracking-[-0.5px] max-md:text-[25px]">{{ t('review.emptyTitle') }}</h2>
-    <p class="mx-auto max-w-[560px] text-sm leading-[1.9] text-[#91819f]">{{ t('review.emptyDescription') }}</p>
-    <a pButton routerLink="/test" class="mt-6" [label]="t('app.goToTests')" icon="pi pi-arrow-right" iconPos="right"></a>
-  </section>
+  <div class="mx-auto max-w-[1180px]">
+    <header class="relative mb-7 overflow-hidden rounded-[26px] bg-gradient-to-br from-[#4d337c] via-[#392452] to-[#271d38] px-8 py-9 text-white shadow-sm max-sm:px-5 max-sm:py-7">
+      <div class="pointer-events-none absolute -right-10 -top-20 size-72 rounded-full border-[38px] border-white/[0.04]"></div>
+      <div class="relative max-w-[700px]">
+        <span class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-[10px] font-bold tracking-[1.4px] text-[#e2d5ff]">
+          <i class="pi pi-compass" aria-hidden="true"></i>{{ t('reviewStudio.guidedEyebrow') }}
+        </span>
+        <h1 class="mb-3 mt-4 text-[clamp(28px,4vw,42px)] font-bold leading-tight tracking-[-1.3px]">{{ t('reviewStudio.guidedTitle') }}</h1>
+        <p class="m-0 max-w-[620px] text-sm leading-6 text-white/75">{{ t('reviewStudio.guidedDescription') }}</p>
+        <div class="mt-5 flex flex-wrap gap-2 text-xs font-medium text-white/85">
+          <span class="rounded-lg border border-white/15 bg-white/[0.07] px-3 py-2">{{ t('reviewStudio.subjectCount', {count: subjects().length}) }}</span>
+          <span class="rounded-lg border border-white/15 bg-white/[0.07] px-3 py-2">{{ t('reviewStudio.lessonCount', {count: catalog().length}) }}</span>
+        </div>
+      </div>
+    </header>
+
+    @if (dueCount()) {
+      <section class="mb-7 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--review-question-border)] bg-[var(--review-header-background)] px-5 py-4">
+        <div class="flex items-start gap-3">
+          <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-[var(--review-surface)] text-[var(--purple)] shadow-sm"><i class="pi pi-refresh" aria-hidden="true"></i></span>
+          <div>
+            <h2 class="m-0 text-sm font-bold">{{ dueCount() === 1 ? t('reviewStudio.oneDueTitle') : t('reviewStudio.dueTitle', {count: dueCount()}) }}</h2>
+            <p class="mb-0 mt-1 text-xs text-[var(--muted)]">{{ t('reviewStudio.dueDescription') }}</p>
+          </div>
+        </div>
+        <button type="button" class="rounded-lg bg-[var(--purple)] px-4 py-2.5 text-xs font-semibold text-white" (click)="startReview()">
+          <i class="pi pi-play mr-1.5" aria-hidden="true"></i>{{ t('reviewStudio.resume') }}
+        </button>
+      </section>
+    }
+
+    @if (store.error()) {
+      <p class="mb-5 rounded-lg border border-[var(--review-danger-border)] bg-[var(--review-danger-background)] px-4 py-3 text-sm text-[var(--review-danger-color)]" role="alert">{{ t(store.error()) }}</p>
+    }
+
+    @if (catalogLoading()) {
+      <p class="rounded-xl border border-[var(--border)] bg-[var(--review-surface)] px-5 py-8 text-center text-sm text-[var(--muted)]" role="status">{{ t('reviewStudio.catalogLoading') }}</p>
+    } @else if (catalogError()) {
+      <section class="rounded-xl border border-[var(--review-danger-border)] bg-[var(--review-danger-background)] px-5 py-8 text-center">
+        <p class="mb-4 text-sm text-[var(--review-danger-color)]" role="alert">{{ t('reviewStudio.catalogError') }}</p>
+        <button type="button" class="rounded-lg border border-[var(--review-danger-border)] px-4 py-2 text-sm font-semibold text-[var(--review-danger-color)]" (click)="loadCatalog()">
+          <i class="pi pi-refresh mr-1.5" aria-hidden="true"></i>{{ t('reviewStudio.retry') }}
+        </button>
+      </section>
+    } @else {
+      @if (selectedSubject(); as activeSubject) {
+        <section class="mb-9" aria-labelledby="selected-subject-title">
+          <button type="button" class="mb-5 inline-flex items-center gap-2 text-sm font-semibold text-[var(--muted)] hover:text-[var(--purple)]" (click)="selectedSubject.set(null)">
+            <i class="pi pi-arrow-left" aria-hidden="true"></i>{{ t('reviewStudio.backToSubjects') }}
+          </button>
+          <div class="mb-5 flex items-center gap-4">
+            <span class="grid size-14 place-items-center rounded-2xl bg-[var(--review-active-background)] text-2xl text-[var(--review-active-color)]">
+              <i [class]="subjectIcon(activeSubject)" aria-hidden="true"></i>
+            </span>
+            <div>
+              <span class="text-[10px] font-bold tracking-[1.3px] text-[var(--purple)]">{{ t('reviewStudio.topicsEyebrow') }}</span>
+              <h2 id="selected-subject-title" class="mb-0 mt-1 text-2xl font-bold">{{ activeSubject }}</h2>
+            </div>
+          </div>
+          <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,290px),1fr))] gap-4">
+            @for (lesson of selectedLessons(); track lesson.id) {
+              <article class="flex min-h-[220px] flex-col rounded-2xl border border-[var(--border)] bg-[var(--review-surface)] p-5 transition hover:-translate-y-0.5 hover:border-[#c5b1e4] hover:shadow-md">
+                <span class="mb-3 w-fit rounded-full bg-[var(--review-active-background)] px-2.5 py-1 text-[10px] font-semibold text-[var(--review-active-color)]">{{ lesson.topic }}</span>
+                <h3 class="mb-2 mt-0 text-lg font-bold">{{ lesson.title }}</h3>
+                <p class="mb-5 flex-1 text-xs leading-5 text-[var(--muted)]">{{ lessonPreview(lesson) }}</p>
+                <button type="button" class="flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--purple)] px-4 py-3 text-sm font-semibold text-white transition hover:brightness-110" (click)="startLesson(lesson)">
+                  <i class="pi pi-play" aria-hidden="true"></i>{{ t('reviewStudio.startLesson') }}
+                </button>
+              </article>
+            }
+          </div>
+        </section>
+      } @else {
+        <section class="mb-9" aria-labelledby="subjects-title">
+          <div class="mb-5">
+            <span class="text-[10px] font-bold tracking-[1.3px] text-[var(--purple)]">{{ t('reviewStudio.subjectsEyebrow') }}</span>
+            <h2 id="subjects-title" class="mb-1 mt-1 text-2xl font-bold">{{ t('reviewStudio.subjectsTitle') }}</h2>
+            <p class="m-0 text-sm text-[var(--muted)]">{{ t('reviewStudio.subjectsDescription') }}</p>
+          </div>
+          <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,220px),1fr))] gap-4">
+            @for (subject of subjects(); track subject.name) {
+              <button type="button" class="group flex min-h-[150px] items-start gap-4 rounded-2xl border border-[var(--border)] bg-[var(--review-surface)] p-5 text-left transition hover:-translate-y-0.5 hover:border-[#c5b1e4] hover:shadow-md focus-visible:outline-2 focus-visible:outline-[var(--purple)]"
+                (click)="selectedSubject.set(subject.name)" [attr.aria-label]="t('reviewStudio.openSubject', {name: subject.name})">
+                <span class="grid size-12 shrink-0 place-items-center rounded-xl bg-[var(--review-active-background)] text-xl text-[var(--review-active-color)]">
+                  <i [class]="subjectIcon(subject.name)" aria-hidden="true"></i>
+                </span>
+                <span class="min-w-0 pt-1">
+                  <span class="block text-base font-bold">{{ subject.name }}</span>
+                  <span class="mt-1 block text-xs text-[var(--muted)]">
+                    {{ subject.lessons.length === 1 ? t('reviewStudio.oneSubjectLesson') : t('reviewStudio.subjectLessonCount', {count: subject.lessons.length}) }}
+                  </span>
+                  <span class="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[var(--purple)]">{{ t('reviewStudio.explore') }} <i class="pi pi-arrow-right text-[10px] transition group-hover:translate-x-1" aria-hidden="true"></i></span>
+                </span>
+              </button>
+            }
+          </div>
+        </section>
+      }
+    }
+
+    <section class="rounded-2xl border border-[var(--border)] bg-[var(--review-surface)] p-5 sm:p-7" aria-labelledby="personal-materials-title">
+      <header class="mb-5 flex flex-wrap items-center justify-between gap-4">
+        <div class="max-w-[620px]">
+          <span class="text-[10px] font-bold tracking-[1.3px] text-[var(--muted)]">{{ t('reviewStudio.personalEyebrow') }}</span>
+          <h2 id="personal-materials-title" class="mb-1 mt-1 text-xl font-bold">{{ t('reviewStudio.personalTitle') }}</h2>
+          <p class="m-0 text-xs leading-5 text-[var(--muted)]">{{ t('reviewStudio.personalDescription') }}</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <a routerLink="/review/new" class="rounded-lg border border-[var(--border)] px-4 py-2.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--purple)] hover:text-[var(--purple)]">
+            <i class="pi pi-plus mr-1.5" aria-hidden="true"></i>{{ t('reviewStudio.createDocument') }}
+          </a>
+          <app-review-import />
+        </div>
+      </header>
+
+      @if (store.documents().length) {
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <h3 class="m-0 text-sm font-semibold">{{ t('reviewStudio.libraryTitle') }} <span class="ml-1 text-xs font-normal text-[var(--muted)]">({{ store.documents().length }})</span></h3>
+          <label class="relative w-full sm:max-w-[270px]">
+            <i class="pi pi-search absolute left-3 top-1/2 -translate-y-1/2 text-xs text-[var(--muted)]" aria-hidden="true"></i>
+            <input pInputText type="search" class="w-full pl-9" [ngModel]="search()" (ngModelChange)="search.set($event)"
+              [placeholder]="t('reviewStudio.searchPlaceholder')" [attr.aria-label]="t('reviewStudio.searchLabel')">
+          </label>
+        </div>
+        <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-3">
+          @for (document of filteredDocuments(); track document.id) {
+            <a class="rounded-xl border border-[var(--border)] p-4 transition hover:border-[#bca3df] hover:shadow-sm" [routerLink]="['/review', document.id]">
+              <span class="mb-2 inline-flex items-center gap-1.5 rounded-full bg-[var(--review-active-background)] px-2.5 py-1 text-[10px] font-semibold text-[var(--review-active-color)]">
+                <i class="pi pi-file-edit" aria-hidden="true"></i>{{ t('reviewStudio.documentLabel') }}
+              </span>
+              <span class="block truncate text-sm font-semibold">{{ document.title }}</span>
+              <span class="mt-1 block truncate text-xs text-[var(--muted)]">{{ document.subject }}</span>
+              <span class="mt-3 block min-h-8 text-xs leading-4 text-[var(--muted)]">{{ preview(document) }}</span>
+              <span class="mt-3 flex items-center justify-between border-t border-[var(--border)] pt-3 text-[10px] text-[var(--muted)]">
+                <span>{{ t('reviewStudio.documentBlocks', {count: document.blocks.length}) }} · {{ isDue(document) ? t('reviewStudio.due') : t('reviewStudio.saved') }}</span>
+                <i class="pi pi-arrow-right text-[var(--purple)]" aria-hidden="true"></i>
+              </span>
+            </a>
+          } @empty {
+            <p class="col-span-full rounded-lg bg-[var(--review-hover-background)] px-4 py-6 text-center text-sm text-[var(--muted)]">{{ t('reviewStudio.noResults') }}</p>
+          }
+        </div>
+      } @else {
+        <p class="mb-0 rounded-xl bg-[var(--review-hover-background)] px-4 py-5 text-sm text-[var(--muted)]">{{ t('reviewStudio.emptyMaterialsDescription') }}</p>
+      }
+    </section>
+  </div>
 </ng-container>

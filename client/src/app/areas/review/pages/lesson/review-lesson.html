@@ -1,0 +1,137 @@
+<ng-container *transloco="let t">
+  @if (notFound()) {
+    <section class="mx-auto max-w-[650px] rounded-2xl border border-[var(--border)] bg-[var(--review-surface)] p-8 text-center">
+      <i class="pi pi-book mb-3 text-3xl text-[var(--muted)]" aria-hidden="true"></i>
+      <h1 class="mb-2 mt-0 text-2xl font-bold">{{ t('reviewLesson.notFoundTitle') }}</h1>
+      <p class="mb-5 text-sm text-[var(--muted)]">{{ t('reviewLesson.notFoundDescription') }}</p>
+      <a routerLink="/review" class="rounded-lg bg-[var(--purple)] px-4 py-2.5 text-sm font-semibold text-white">{{ t('reviewLesson.back') }}</a>
+    </section>
+  } @else if (lesson(); as current) {
+    @if (currentStep(); as step) {
+      <main class="mx-auto max-w-[900px] pb-10">
+        <header class="mb-5 flex flex-wrap items-center justify-between gap-3">
+          <a routerLink="/review" class="inline-flex items-center gap-2 text-sm font-medium text-[var(--muted)] hover:text-[var(--purple)]">
+            <i class="pi pi-arrow-left" aria-hidden="true"></i>{{ t('reviewLesson.back') }}
+          </a>
+        </header>
+
+        @if (error()) { <p class="mb-4 rounded-lg border border-[var(--review-danger-border)] bg-[var(--review-danger-background)] px-4 py-3 text-sm text-[var(--review-danger-color)]" role="alert">{{ error() }}</p> }
+
+        <article class="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--review-surface)] shadow-sm">
+          <div class="border-b border-[var(--border)] bg-gradient-to-br from-[var(--review-header-background)] to-[var(--review-surface)] px-8 py-8 max-sm:px-5">
+            <span class="inline-flex items-center gap-2 rounded-full bg-[var(--review-active-background)] px-3 py-1.5 text-[10px] font-bold tracking-wide text-[var(--review-active-color)]">
+              <i class="pi pi-book" aria-hidden="true"></i>{{ t('reviewLesson.lessonLabel') }} · {{ current.subject }}
+            </span>
+            <h1 class="mb-0 mt-4 text-[clamp(28px,4vw,38px)] font-bold leading-tight tracking-[-1px]">{{ current.title }}</h1>
+          </div>
+
+          <div class="border-b border-[var(--border)] px-8 py-5 max-sm:px-5" [attr.aria-label]="t('reviewLesson.progress')">
+            <div class="mb-2 flex items-center justify-between gap-3 text-xs font-semibold text-[var(--muted)]">
+              <span>{{ t('reviewLesson.stepCounter', {current: stepIndex() + 1, total: steps().length}) }}</span>
+              <span>{{ stepProgress() }}%</span>
+            </div>
+            <div class="h-2 overflow-hidden rounded-full bg-[var(--review-hover-background)]" role="progressbar"
+              [attr.aria-valuenow]="stepIndex() + 1" [attr.aria-valuemin]="1" [attr.aria-valuemax]="steps().length"
+              [attr.aria-label]="t('reviewLesson.progress')">
+              <div class="h-full rounded-full bg-[var(--purple)] transition-all duration-300" [style.width.%]="stepProgress()"></div>
+            </div>
+          </div>
+
+          <section class="grid gap-6 px-8 py-8 max-sm:px-5" aria-live="polite">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-[1.3px] text-[var(--purple)]">{{ t('reviewLesson.conceptStep', {number: stepIndex() + 1}) }}</span>
+              <h2 class="mb-0 mt-2 text-2xl font-bold text-[var(--ink)]">{{ step.title }}</h2>
+            </div>
+            @for (item of step.blocks; track item.index) {
+              @if (item.block.type === 'paragraph') {
+                <p class="m-0 text-[15px] leading-7 text-[var(--ink)]">{{ item.block.text }}</p>
+              } @else if (item.block.type === 'image') {
+                <figure class="m-0">
+                  <img [src]="item.block.src" [alt]="item.block.alt" class="mx-auto max-h-[560px] max-w-full rounded-xl object-contain">
+                  <figcaption class="mt-2 text-center text-xs text-[var(--muted)]">{{ item.block.alt }}</figcaption>
+                </figure>
+              } @else if (item.block.type === 'mindmap') {
+                <section class="rounded-xl bg-[var(--review-hover-background)] p-5 text-center" [attr.aria-label]="t('reviewLesson.conceptMap')">
+                  <h3 class="mx-auto mb-4 mt-0 w-fit rounded-lg bg-[var(--purple)] px-5 py-3 text-sm font-bold text-white">{{ item.block.central }}</h3>
+                  <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                    @for (concept of item.block.concepts; track $index) {
+                      <span class="rounded-lg border border-[var(--border)] bg-[var(--review-surface)] px-3 py-3 text-xs font-medium">{{ concept }}</span>
+                    }
+                  </div>
+                </section>
+              } @else if (item.block.type === 'chart') {
+                <figure class="m-0 rounded-xl bg-[var(--review-hover-background)] p-5">
+                  <figcaption class="mb-3 text-center text-sm font-semibold">{{ item.block.title }}</figcaption>
+                  <svg viewBox="0 0 520 225" class="mx-auto h-auto w-full max-w-[680px]" role="img" [attr.aria-label]="item.block.title">
+                    <line x1="16" y1="176" x2="504" y2="176" stroke="var(--border)" stroke-width="2"></line>
+                    @for (bar of chartBars(item.block); track $index) {
+                      <rect [attr.x]="bar.x" [attr.y]="bar.y" [attr.width]="bar.width" [attr.height]="bar.height" rx="4" fill="#7954ca"></rect>
+                      <text [attr.x]="bar.x + bar.width / 2" [attr.y]="bar.y - 7" text-anchor="middle" fill="var(--ink)" font-size="11">{{ bar.value }}</text>
+                      <text [attr.x]="bar.x + bar.width / 2" y="198" text-anchor="middle" fill="var(--muted)" font-size="10">{{ bar.label }}</text>
+                    }
+                  </svg>
+                </figure>
+              } @else {
+                <section class="rounded-2xl border border-[var(--review-question-border)] bg-[var(--review-question-background)] p-5" [attr.aria-labelledby]="'exercise-question-' + item.index">
+                  <span class="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[1.2px] text-[var(--purple)]">
+                    <i class="pi pi-question-circle" aria-hidden="true"></i>{{ t('reviewLesson.exerciseLabel') }}
+                  </span>
+                  <h3 [id]="'exercise-question-' + item.index" class="mb-4 mt-2 text-base font-bold">{{ item.block.question }}</h3>
+                  <div class="grid gap-2" role="group" [attr.aria-label]="t('reviewLesson.chooseAnswer')">
+                    @for (option of item.block.options; track $index; let optionIndex = $index) {
+                      <button type="button" class="flex items-center gap-3 rounded-xl border px-4 py-3 text-left text-sm transition"
+                        [class]="answerClass(item.index, optionIndex, item.block.correctIndex)"
+                        [attr.aria-pressed]="selectedAnswers()[item.index] === optionIndex"
+                        [disabled]="isAnswerCorrect(item.index, item.block.correctIndex)"
+                        (click)="selectAnswer(item.index, optionIndex)">
+                        <span class="grid size-7 shrink-0 place-items-center rounded-full bg-[var(--review-option-number-background)] text-xs font-bold text-[var(--review-active-color)]">{{ optionIndex + 1 }}</span>
+                        <span>{{ option }}</span>
+                      </button>
+                    }
+                  </div>
+                  <div class="mt-4 flex flex-wrap items-center gap-3">
+                    <button type="button" class="rounded-lg bg-[var(--purple)] px-4 py-2.5 text-xs font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
+                      [disabled]="selectedAnswers()[item.index] === undefined || checkedAnswers()[item.index] === selectedAnswers()[item.index]"
+                      (click)="checkAnswer(item.index)">
+                      {{ checkedAnswers()[item.index] !== undefined && !isAnswerCorrect(item.index, item.block.correctIndex) ? t('reviewLesson.tryAgain') : t('reviewLesson.checkAnswer') }}
+                    </button>
+                    @if (checkedAnswers()[item.index] !== undefined) {
+                      @if (isAnswerCorrect(item.index, item.block.correctIndex)) {
+                        <p class="m-0 text-sm font-medium text-[var(--review-correct-color)]" role="status">{{ t('reviewLesson.correctAnswer') }} {{ item.block.explanation }}</p>
+                      } @else {
+                        <p class="m-0 text-sm font-medium text-[var(--review-wrong-color)]" role="alert">{{ t('reviewLesson.wrongAnswer') }}</p>
+                      }
+                    }
+                  </div>
+                </section>
+              }
+            }
+          </section>
+        </article>
+
+        <nav class="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border)] bg-[var(--review-surface)] p-4" [attr.aria-label]="t('reviewLesson.stepNavigation')">
+          <button type="button" class="rounded-lg border border-[var(--border)] px-4 py-2.5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-40"
+            [disabled]="stepIndex() === 0" (click)="previousStep()">
+            <i class="pi pi-arrow-left mr-1.5" aria-hidden="true"></i>{{ t('reviewLesson.previousStep') }}
+          </button>
+          <span class="text-xs text-[var(--muted)]">{{ t('reviewLesson.stepCounter', {current: stepIndex() + 1, total: steps().length}) }}</span>
+          @if (completed() && atLastStep()) {
+            <a routerLink="/review" class="rounded-lg bg-[var(--purple)] px-4 py-2.5 text-sm font-semibold text-white">{{ t('reviewLesson.returnToPaths') }}</a>
+          } @else {
+            <button type="button" class="rounded-lg bg-[var(--purple)] px-4 py-2.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40"
+              [disabled]="!canAdvance() || store.blocked()" (click)="nextStep()">
+              {{ atLastStep() ? t('reviewLesson.completePath') : t('reviewLesson.nextStep') }}
+              <i [class]="atLastStep() ? 'pi pi-check ml-1.5' : 'pi pi-arrow-right ml-1.5'" aria-hidden="true"></i>
+            </button>
+          }
+          @if (!canAdvance()) {
+            <p class="basis-full m-0 text-right text-xs text-[var(--muted)]" role="status">{{ t('reviewLesson.solveToContinue') }}</p>
+          }
+        </nav>
+        @if (completed() && atLastStep()) {
+          <p class="mt-3 text-center text-sm font-semibold text-[var(--review-correct-color)]" role="status">{{ t('reviewLesson.completedTitle') }}</p>
+        }
+      </main>
+    }
+  }
+</ng-container>

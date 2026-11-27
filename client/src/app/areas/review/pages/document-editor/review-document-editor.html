@@ -1,0 +1,141 @@
+<ng-container *transloco="let t">
+  @if (notFound()) {
+    <section class="mx-auto max-w-[650px] rounded-xl border border-[var(--border)] bg-[var(--review-surface)] p-8 text-center">
+      <i class="pi pi-file-excel mb-3 text-3xl text-[var(--muted)]" aria-hidden="true"></i>
+      <h1 class="mb-2 mt-0 text-2xl font-bold">{{ t('reviewEditor.notFoundTitle') }}</h1>
+      <p class="mb-5 text-sm text-[var(--muted)]">{{ t('reviewEditor.notFoundDescription') }}</p>
+      <a routerLink="/review" class="rounded-lg bg-[var(--purple)] px-4 py-2.5 text-sm font-semibold text-white">{{ t('reviewEditor.back') }}</a>
+    </section>
+  } @else {
+    <header class="mb-5 flex flex-wrap items-center justify-between gap-3">
+      <a routerLink="/review" class="inline-flex items-center gap-2 text-sm font-medium text-[var(--muted)] hover:text-[var(--purple)]">
+        <i class="pi pi-arrow-left" aria-hidden="true"></i>{{ t('reviewEditor.back') }}
+      </a>
+      <div class="flex flex-wrap items-center gap-2">
+        @if (status()) { <span class="mr-2 text-xs text-[var(--review-success-color)]" role="status">{{ status() }}</span> }
+        <button type="button" class="rounded-lg border border-[var(--border)] px-4 py-2.5 text-sm" [disabled]="!valid() || store.blocked()" (click)="save()">
+          <i class="pi pi-save mr-1.5" aria-hidden="true"></i>{{ t('reviewEditor.save') }}
+        </button>
+      </div>
+    </header>
+
+    @if (store.error()) { <p class="mb-4 rounded-lg border border-[var(--review-danger-border)] bg-[var(--review-danger-background)] px-4 py-3 text-sm text-[var(--review-danger-color)]" role="alert">{{ t(store.error()) }}</p> }
+    @if (error()) { <p class="mb-4 rounded-lg border border-[var(--review-danger-border)] bg-[var(--review-danger-background)] px-4 py-3 text-sm text-[var(--review-danger-color)]" role="alert">{{ error() }}</p> }
+
+    <main class="mx-auto max-w-[900px] pb-10">
+      <article class="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--review-surface)] text-[var(--ink)] shadow-sm">
+        <div class="border-b border-[var(--border)] px-8 py-8 max-sm:px-5">
+          <label class="sr-only" for="document-title">{{ t('reviewEditor.title') }}</label>
+          <input id="document-title" [ngModel]="title()" (ngModelChange)="title.set($event); markChanged()" maxlength="100"
+            [placeholder]="t('reviewEditor.titlePlaceholder')" class="mb-4 w-full border-0 bg-transparent text-3xl font-bold outline-none placeholder:text-[var(--muted)] max-sm:text-2xl">
+          <label class="mb-2 block text-[10px] font-bold uppercase tracking-[1.4px] text-[var(--purple)]" for="document-subject">{{ t('reviewEditor.subject') }}</label>
+          <input id="document-subject" [ngModel]="subject()" (ngModelChange)="subject.set($event); markChanged()" maxlength="60"
+            [placeholder]="t('reviewEditor.subjectPlaceholder')" class="w-full border-0 bg-transparent text-sm outline-none placeholder:text-[var(--muted)]">
+        </div>
+
+        <div class="sticky top-0 z-10 flex flex-wrap items-center gap-1 border-b border-[var(--border)] bg-[var(--review-hover-background)] px-5 py-3 max-sm:px-3" [attr.aria-label]="t('reviewEditor.insertToolbar')">
+          <button type="button" class="rounded-md px-3 py-2 text-xs font-medium hover:bg-[var(--review-active-background)]" (click)="addBlock('heading')"><i class="pi pi-heading mr-1.5" aria-hidden="true"></i>{{ t('reviewEditor.heading') }}</button>
+          <button type="button" class="rounded-md px-3 py-2 text-xs font-medium hover:bg-[var(--review-active-background)]" (click)="addBlock('paragraph')"><i class="pi pi-align-left mr-1.5" aria-hidden="true"></i>{{ t('reviewEditor.text') }}</button>
+          <button type="button" class="rounded-md px-3 py-2 text-xs font-medium hover:bg-[var(--review-active-background)]" (click)="addBlock('mindmap')"><i class="pi pi-sitemap mr-1.5" aria-hidden="true"></i>{{ t('reviewEditor.mindmap') }}</button>
+          <button type="button" class="rounded-md px-3 py-2 text-xs font-medium hover:bg-[var(--review-active-background)]" (click)="addBlock('chart')"><i class="pi pi-chart-bar mr-1.5" aria-hidden="true"></i>{{ t('reviewEditor.chart') }}</button>
+          <label class="cursor-pointer rounded-md px-3 py-2 text-xs font-medium hover:bg-[var(--review-active-background)] focus-within:ring-2 focus-within:ring-[#7954ca]">
+            <i class="pi pi-image mr-1.5" aria-hidden="true"></i>{{ t('reviewEditor.image') }}
+            <input #imagePicker type="file" class="sr-only" accept="image/png,image/jpeg,image/webp,image/gif" (change)="addImage($event)">
+          </label>
+        </div>
+
+        <div class="grid gap-5 px-8 py-8 max-sm:px-4">
+          @for (block of blocks(); track $index; let i = $index) {
+            <section class="group relative rounded-lg border border-transparent p-3 transition hover:border-[var(--border)]">
+              <div class="mb-2 flex items-center justify-between">
+                <span class="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-wide text-[var(--muted)]">
+                  <i [class]="'pi ' + (block.type === 'paragraph' ? 'pi-align-left' : block.type === 'heading' ? 'pi-heading' : block.type === 'image' ? 'pi-image' : block.type === 'mindmap' ? 'pi-sitemap' : block.type === 'exercise' ? 'pi-question-circle' : 'pi-chart-bar')" aria-hidden="true"></i>
+                  {{ t('reviewEditor.block.' + block.type) }}
+                </span>
+                <div class="flex gap-1 opacity-70 group-hover:opacity-100">
+                  <button type="button" class="grid size-7 place-items-center rounded text-[var(--muted)] hover:bg-[var(--review-active-background)] disabled:opacity-30" [disabled]="i === 0" [attr.aria-label]="t('reviewEditor.moveUp')" (click)="moveBlock(i, -1)"><i class="pi pi-arrow-up text-[10px]" aria-hidden="true"></i></button>
+                  <button type="button" class="grid size-7 place-items-center rounded text-[var(--muted)] hover:bg-[var(--review-active-background)] disabled:opacity-30" [disabled]="i === blocks().length - 1" [attr.aria-label]="t('reviewEditor.moveDown')" (click)="moveBlock(i, 1)"><i class="pi pi-arrow-down text-[10px]" aria-hidden="true"></i></button>
+                  <button type="button" class="grid size-7 place-items-center rounded text-[var(--review-danger-color)] hover:bg-[var(--review-danger-background)] disabled:opacity-30" [disabled]="blocks().length <= 1" [attr.aria-label]="t('reviewEditor.removeBlock')" (click)="removeBlock(i)"><i class="pi pi-trash text-[10px]" aria-hidden="true"></i></button>
+                </div>
+              </div>
+
+              @if (block.type === 'paragraph') {
+                <textarea [value]="block.text" (input)="updateText(i, $event)" rows="7" [attr.aria-label]="t('reviewEditor.textBlock')"
+                  [placeholder]="t('reviewEditor.textPlaceholder')" class="w-full resize-y border-0 bg-transparent text-[15px] leading-7 outline-none placeholder:text-[var(--muted)]"></textarea>
+              } @else if (block.type === 'heading') {
+                <input [value]="block.text" (input)="updateText(i, $event)" maxlength="500" [attr.aria-label]="t('reviewEditor.headingBlock')"
+                  [placeholder]="t('reviewEditor.headingPlaceholder')" class="w-full border-0 bg-transparent text-2xl font-semibold outline-none placeholder:text-[var(--muted)]">
+              } @else if (block.type === 'image') {
+                <img [src]="block.src" [alt]="block.alt" class="mx-auto max-h-[560px] max-w-full rounded-lg object-contain">
+                <input [value]="block.alt" (input)="updateImageAlt(i, $event)" maxlength="300" [attr.aria-label]="t('reviewEditor.imageDescription')"
+                  class="mt-3 w-full border-0 bg-transparent text-center text-xs text-[var(--muted)] outline-none">
+              } @else if (block.type === 'mindmap') {
+                <input [value]="block.central" (input)="updateCentral(i, $event)" maxlength="500" [attr.aria-label]="t('reviewEditor.centralIdea')"
+                  [placeholder]="t('reviewEditor.centralPlaceholder')" class="mb-3 w-full rounded-lg border border-[var(--border)] bg-[var(--review-hover-background)] px-3 py-2.5 text-sm font-semibold outline-none">
+                <textarea [value]="block.concepts.join('\n')" (input)="updateConcepts(i, $event)" rows="4" [attr.aria-label]="t('reviewEditor.concepts')"
+                  [placeholder]="t('reviewEditor.conceptsPlaceholder')" class="w-full rounded-lg border border-[var(--border)] bg-[var(--review-surface)] px-3 py-2.5 text-sm leading-6 outline-none"></textarea>
+                <div class="mt-4 rounded-lg bg-[var(--review-hover-background)] p-4 text-center">
+                  <div class="mx-auto max-w-[380px] rounded-lg bg-[#7954ca] px-4 py-3 text-sm font-semibold text-white">{{ block.central || t('reviewEditor.centralIdea') }}</div>
+                  <i class="pi pi-arrow-down my-3 block text-[#7954ca]" aria-hidden="true"></i>
+                  <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                    @for (concept of block.concepts; track $index) { <span class="rounded-md border border-[var(--border)] bg-[var(--review-surface)] px-2 py-2 text-xs">{{ concept }}</span> }
+                  </div>
+                </div>
+              } @else if (block.type === 'exercise') {
+                <div class="rounded-lg border border-[var(--review-question-border)] bg-[var(--review-question-background)] p-4">
+                  <p class="mb-3 mt-0 text-sm font-semibold">{{ block.question }}</p>
+                  <ol class="mb-0 mt-0 grid gap-2 pl-5 text-sm">
+                    @for (option of block.options; track $index) { <li>{{ option }}</li> }
+                  </ol>
+                  <p class="mb-0 mt-3 text-xs text-[var(--muted)]">{{ t('reviewEditor.exerciseReadOnly') }}</p>
+                </div>
+              } @else {
+                <input [value]="block.title" (input)="updateChartTitle(i, $event)" maxlength="500" [attr.aria-label]="t('reviewEditor.chartTitle')"
+                  [placeholder]="t('reviewEditor.chartPlaceholder')" class="mb-3 w-full rounded-lg border border-[var(--border)] bg-[var(--review-surface)] px-3 py-2.5 text-sm font-semibold outline-none">
+                <textarea [value]="pointsText(block)" (input)="updatePoints(i, $event)" rows="4" [attr.aria-label]="t('reviewEditor.chartData')"
+                  [placeholder]="t('reviewEditor.chartDataPlaceholder')" class="w-full rounded-lg border border-[var(--border)] bg-[var(--review-surface)] px-3 py-2.5 text-sm leading-6 outline-none"></textarea>
+                <svg viewBox="0 0 520 225" class="mt-3 h-auto w-full" role="img" [attr.aria-label]="block.title">
+                  <title>{{ block.title }}</title>
+                  <line x1="16" y1="176" x2="504" y2="176" stroke="var(--border)" stroke-width="2"></line>
+                  @for (bar of chartBars(block); track $index) {
+                    <rect [attr.x]="bar.x" [attr.y]="bar.y" [attr.width]="bar.width" [attr.height]="bar.height" rx="4" fill="#7954ca"></rect>
+                    <text [attr.x]="bar.x + bar.width / 2" [attr.y]="bar.y - 7" text-anchor="middle" fill="var(--ink)" font-size="11">{{ bar.value }}</text>
+                    <text [attr.x]="bar.x + bar.width / 2" y="198" text-anchor="middle" fill="var(--muted)" font-size="10">{{ bar.label }}</text>
+                  }
+                </svg>
+              }
+            </section>
+          }
+        </div>
+      </article>
+
+      @if (documentId()) {
+        <section class="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[var(--border)] bg-[var(--review-surface)] p-5">
+          <div>
+            <h2 class="mb-1 mt-0 text-base font-semibold">{{ t('reviewEditor.studyTitle') }}</h2>
+            <p class="m-0 text-xs text-[var(--muted)]">{{ t('reviewEditor.studyDescription') }}</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="rounded-lg border border-[var(--border)] px-3 py-2.5 text-xs" [disabled]="!valid() || store.blocked()" (click)="markStudied(false)">{{ t('reviewEditor.reviewSoon') }}</button>
+            <button type="button" class="rounded-lg bg-[var(--purple)] px-3 py-2.5 text-xs font-semibold text-white" [disabled]="!valid() || store.blocked()" (click)="markStudied(true)">{{ t('reviewEditor.markStudied') }}</button>
+            <button type="button" class="rounded-lg border border-[var(--review-danger-border)] px-3 py-2.5 text-xs text-[var(--review-danger-color)] hover:bg-[var(--review-danger-background)]" (click)="confirmDelete.set(true)">{{ t('reviewEditor.deleteDocument') }}</button>
+          </div>
+        </section>
+      }
+    </main>
+  }
+
+  @if (confirmDelete()) {
+    <div class="fixed inset-0 z-50 grid place-items-center bg-black/45 p-4" (click)="confirmDelete.set(false)">
+      <section appModalFocus class="w-full max-w-[380px] rounded-xl bg-[var(--review-surface)] p-6 text-[var(--ink)] shadow-xl"
+        role="alertdialog" aria-modal="true" aria-labelledby="delete-document-title" (click)="$event.stopPropagation()" (keydown.escape)="confirmDelete.set(false)">
+        <h2 id="delete-document-title" class="mb-2 mt-0 text-lg font-bold">{{ t('reviewEditor.confirmDeleteTitle') }}</h2>
+        <p class="mb-5 text-sm text-[var(--muted)]">{{ t('reviewEditor.confirmDeleteText') }}</p>
+        <div class="flex justify-end gap-2">
+          <button type="button" class="rounded-lg border border-[var(--border)] px-3 py-2 text-sm" (click)="confirmDelete.set(false)">{{ t('reviewEditor.cancel') }}</button>
+          <button type="button" class="rounded-lg bg-[var(--review-danger-color)] px-3 py-2 text-sm font-semibold text-white" (click)="deleteDocument()">{{ t('reviewEditor.deleteDocument') }}</button>
+        </div>
+      </section>
+    </div>
+  }
+</ng-container>

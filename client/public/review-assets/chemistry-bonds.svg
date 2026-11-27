@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="title description">
+  <title id="title">Confronto tra legame ionico e covalente</title>
+  <desc id="description">Nel modello ionico il sodio trasferisce un elettrone al cloro; nel modello covalente due atomi di idrogeno condividono una coppia elettronica.</desc>
+  <rect width="720" height="360" rx="24" fill="#f7f3ff"/>
+  <text x="42" y="46" fill="#392452" font-family="Arial, sans-serif" font-size="24" font-weight="700">Due modi di coinvolgere gli elettroni</text>
+  <rect x="34" y="76" width="310" height="242" rx="18" fill="#fff" stroke="#d9c9ee" stroke-width="2"/>
+  <text x="58" y="112" fill="#392452" font-family="Arial, sans-serif" font-size="20" font-weight="700">Legame ionico · NaCl</text>
+  <circle cx="108" cy="190" r="40" fill="#e8ddf5" stroke="#7954ca" stroke-width="3"/>
+  <circle cx="265" cy="190" r="40" fill="#f8e2d5" stroke="#d97745" stroke-width="3"/>
+  <text x="108" y="198" text-anchor="middle" fill="#392452" font-family="Arial, sans-serif" font-size="21" font-weight="700">Na</text>
+  <text x="265" y="198" text-anchor="middle" fill="#392452" font-family="Arial, sans-serif" font-size="21" font-weight="700">Cl</text>
+  <circle cx="142" cy="155" r="9" fill="#7954ca"/>
+  <path d="M157 151H214" stroke="#7954ca" stroke-width="4"/>
+  <path d="M214 151l-12-8v16z" fill="#7954ca"/>
+  <circle cx="235" cy="155" r="9" fill="#7954ca"/>
+  <text x="56" y="267" fill="#59456f" font-family="Arial, sans-serif" font-size="16">Trasferimento → ioni Na⁺ e Cl⁻</text>
+  <rect x="376" y="76" width="310" height="242" rx="18" fill="#fff" stroke="#d9c9ee" stroke-width="2"/>
+  <text x="399" y="112" fill="#392452" font-family="Arial, sans-serif" font-size="20" font-weight="700">Legame covalente · H₂</text>
+  <circle cx="478" cy="190" r="40" fill="#e8ddf5" stroke="#7954ca" stroke-width="3"/>
+  <circle cx="584" cy="190" r="40" fill="#e8ddf5" stroke="#7954ca" stroke-width="3"/>
+  <text x="478" y="198" text-anchor="middle" fill="#392452" font-family="Arial, sans-serif" font-size="22" font-weight="700">H</text>
+  <text x="584" y="198" text-anchor="middle" fill="#392452" font-family="Arial, sans-serif" font-size="22" font-weight="700">H</text>
+  <circle cx="521" cy="181" r="8" fill="#7954ca"/>
+  <circle cx="541" cy="199" r="8" fill="#7954ca"/>
+  <text x="399" y="267" fill="#59456f" font-family="Arial, sans-serif" font-size="16">Condivisione di una coppia elettronica</text>
+</svg>

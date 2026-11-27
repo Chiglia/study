@@ -4,7 +4,7 @@ import { testRoute } from './areas/test/services/test-route';
 export const routes: Routes = [
     {
         path: '',
-        redirectTo: 'review',
+        redirectTo: 'test',
         pathMatch: 'full',
     },
     {
@@ -12,6 +12,9 @@ export const routes: Routes = [
         loadComponent: () => import('./areas/review/layout/review-layout').then(m => m.ReviewLayout),
         children: [
             { path: '', loadComponent: () => import('./areas/review/pages/review/review').then(m => m.Review) },
+            { path: 'new', loadComponent: () => import('./areas/review/pages/document-editor/review-document-editor').then(m => m.ReviewDocumentEditor) },
+            { path: 'lesson/:id', loadComponent: () => import('./areas/review/pages/lesson/review-lesson').then(m => m.ReviewLesson) },
+            { path: ':id', loadComponent: () => import('./areas/review/pages/document-editor/review-document-editor').then(m => m.ReviewDocumentEditor) },
         ],
     },
     {

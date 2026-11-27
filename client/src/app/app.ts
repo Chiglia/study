@@ -36,6 +36,8 @@ export class App {
     if (/^\/test\/[^/]+$/.test(url)) return 'titles.questions';
     if (url === '/test') return 'titles.dashboard';
     if (url === '/review') return 'titles.review';
+    if (/^\/review\/lesson\/[^/]+$/.test(url)) return 'titles.reviewLesson';
+    if (/^\/review\/(?:new|[^/]+)$/.test(url)) return 'titles.reviewEditor';
     return 'titles.notFound';
   }
 }

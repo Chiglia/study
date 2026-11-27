@@ -1,0 +1,48 @@
+<ng-container *transloco="let t">
+  <button pButton severity="secondary" outlined (click)="show()" [disabled]="store.blocked()" [attr.aria-label]="t('reviewImport.open')">
+    <i class="pi pi-upload" aria-hidden="true"></i>{{ t('reviewImport.button') }}
+  </button>
+  @if (message()) { <span class="max-w-[200px] text-xs text-green-700" role="status">{{ message() }}</span> }
+  @if (open()) {
+    <div class="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-black/45 p-4" (click)="close()">
+      <section appModalFocus class="relative my-auto max-h-[92vh] w-full max-w-[620px] overflow-y-auto rounded-2xl bg-[var(--review-surface)] p-6 text-[var(--ink)] shadow-2xl max-sm:p-5"
+        role="dialog" aria-modal="true" aria-labelledby="review-import-title" (click)="$event.stopPropagation()" (keydown.escape)="close()">
+        <button type="button" class="absolute right-6 top-6 grid size-9 place-items-center rounded-lg border border-[var(--border)] bg-[var(--review-surface)]"
+          [attr.aria-label]="t('reviewImport.close')" (click)="close()"><i class="pi pi-times" aria-hidden="true"></i></button>
+        <span class="text-[10px] font-bold tracking-[1.4px] text-[var(--purple)]">{{ t('reviewImport.eyebrow') }}</span>
+        <h2 id="review-import-title" class="mb-1 mt-2 text-2xl font-bold">{{ t('reviewImport.title') }}</h2>
+        <div class="mb-5 mt-5 flex border-b border-[var(--border)]" role="tablist" [attr.aria-label]="t('reviewImport.source')"
+          (keydown)="navigateTabs($event)">
+          <button id="review-import-file-tab" class="flex-1 border-b-2 px-2 py-3 text-sm font-semibold"
+            [class]="source() === 'file' ? 'border-[var(--purple)] text-[var(--purple)]' : 'border-transparent text-[var(--muted)]'"
+            role="tab" aria-controls="review-import-panel" [attr.aria-selected]="source() === 'file'"
+            [tabIndex]="source() === 'file' ? 0 : -1" [disabled]="loading()" (click)="source.set('file')">
+            <i class="pi pi-file mr-1.5" aria-hidden="true"></i>{{ t('reviewImport.fromFile') }}
+          </button>
+          <button id="review-import-catalog-tab" class="flex-1 border-b-2 px-2 py-3 text-sm font-semibold"
+            [class]="source() === 'catalog' ? 'border-[var(--purple)] text-[var(--purple)]' : 'border-transparent text-[var(--muted)]'"
+            role="tab" aria-controls="review-import-panel" [attr.aria-selected]="source() === 'catalog'"
+            [tabIndex]="source() === 'catalog' ? 0 : -1" [disabled]="loading()" (click)="source.set('catalog')">
+            <i class="pi pi-search mr-1.5" aria-hidden="true"></i>{{ t('reviewImport.fromCatalog') }}
+          </button>
+        </div>
+        <div id="review-import-panel" role="tabpanel" [attr.aria-labelledby]="'review-import-' + source() + '-tab'">
+          @if (source() === 'file') {
+            <p class="text-sm leading-6 text-[var(--muted)]">{{ t('reviewImport.fileDescription') }}</p>
+            <a class="text-sm font-semibold text-[var(--purple)] hover:underline" [href]="templateHref" download>{{ t('reviewImport.template') }}</a>
+            <label for="review-file" class="mb-2 mt-5 block text-xs font-semibold">{{ t('reviewImport.fileLabel') }}</label>
+            <input id="review-file" type="file" accept=".json,application/json" (change)="importFile($event)" [disabled]="loading()">
+            @if (loading()) { <p class="text-sm text-[var(--muted)]" role="status">{{ t('reviewImport.loadingFile') }}</p> }
+            @if (error()) { <p class="mt-3 text-sm text-red-600" role="alert">{{ error() }}</p> }
+          } @else {
+            <p class="text-sm leading-6 text-[var(--muted)]">{{ t('reviewImport.catalogDescription') }}</p>
+            <app-review-catalog />
+          }
+        </div>
+        <div class="mt-6 flex justify-end">
+          <button pButton severity="secondary" outlined (click)="close()">{{ t('reviewImport.close') }}</button>
+        </div>
+      </section>
+    </div>
+  }
+</ng-container>
