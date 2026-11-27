@@ -1,1 +1,0 @@
-function i(o,t){let e=[];for(let[n,s]of t.entries())s.type==="heading"?e.push({title:s.text,blocks:[]}):(e.length||e.push({title:o,blocks:[]}),e[e.length-1].blocks.push({index:n,block:s}));return e.length?e:[{title:o,blocks:[]}]}export{i as a};
