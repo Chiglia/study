@@ -340,6 +340,22 @@
     "nameRequired": "Enter a name for the quiz.",
     "storageWarning": "Local space is almost full: you can save about {{count}} more quizzes with {{questions}} questions. Delete a quiz before adding more."
   },
+  "merge": {
+    "action": "Merge quizzes",
+    "title": "Merge quizzes",
+    "description": "Choose quizzes to merge with “{{name}}” into a new quiz containing all their questions.",
+    "name": "New quiz name",
+    "choose": "Quizzes to merge",
+    "empty": "There are no other quizzes to merge.",
+    "selectRequired": "Select at least one other quiz.",
+    "continue": "Continue",
+    "confirmTitle": "Confirm merge?",
+    "confirmDescription": "A new quiz named “{{name}}” will be created with all the selected quizzes’ questions.",
+    "resultsNotice": "Results and quizzes in progress are not copied to the new quiz.",
+    "deleteSources": "Delete the original quizzes after merging",
+    "deleteWarning": "The original quizzes, including their sessions and results, will be permanently deleted.",
+    "back": "Back"
+  },
   "import": {
     "import": "Import",
     "importTest": "Import quiz",
@@ -441,6 +457,9 @@
     "duplicateTestName": "A quiz with this name already exists.",
     "testMissing": "The selected quiz does not exist.",
     "testNotFound": "The quiz does not exist.",
+    "mergeTestsRequired": "Select at least two different quizzes.",
+    "duplicateTestId": "Quiz identifier already exists.",
+    "duplicateQuestionId": "Question identifier already exists.",
     "testNameLength": "Enter a name between 1 and 100 characters.",
     "questionRequired": "Add at least one question to get started.",
     "pageSize": "Choose all questions or a number from 1 to {{max}}.",
