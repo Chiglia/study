@@ -5,6 +5,7 @@ import { CatalogTest, importCatalogTest, prepareCatalogTest } from './test-catal
 import { TranslocoService } from '@jsverse/transloco';
 import { translateError } from './translate-error';
 import { estimateStorage } from './storage-capacity';
+import { mergeTests } from './merge-tests';
 import {
   activeCollection, deleteCollection, emptyLibrary, parseLibrary,
   recentCollections, saveCollection, selectCollection, updateCollection,
@@ -122,6 +123,10 @@ export class QuizStore {
 
   deleteTest(id: string): boolean {
     return this.changeLibrary(() => deleteCollection(this.data(), id));
+  }
+
+  mergeTests(ids: string[], name: string, deleteSources: boolean): boolean {
+    return this.changeLibrary(() => mergeTests(this.data(), ids, name, deleteSources));
   }
 
   private changeLibrary(change: () => QuizLibrary): boolean {

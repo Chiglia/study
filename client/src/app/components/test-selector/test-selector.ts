@@ -7,10 +7,11 @@ import { TestImport } from '../test-import/test-import';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { QUESTIONS_PER_ESTIMATED_TEST } from '../../areas/test/services/storage-capacity';
 import { ButtonModule } from 'primeng/button';
+import { TestMerge } from '../test-merge/test-merge';
 
 @Component({
   selector: 'app-test-selector',
-  imports: [FormsModule, ModalFocus, TestImport, TranslocoDirective, ButtonModule],
+  imports: [FormsModule, ModalFocus, TestImport, TestMerge, TranslocoDirective, ButtonModule],
   templateUrl: './test-selector.html',
   styleUrl: './test-selector.css',
 })
@@ -20,6 +21,7 @@ export class TestSelector {
   private readonly router = inject(Router);
   readonly variant = input<'create' | 'manage'>('create');
   readonly mode = signal<'create' | 'rename' | 'delete' | null>(null);
+  readonly merging = signal(false);
   name = '';
   targetId = '';
   validation = '';

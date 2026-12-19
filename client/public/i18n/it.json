@@ -340,6 +340,22 @@
     "nameRequired": "Inserisci un nome per il test.",
     "storageWarning": "Spazio locale quasi esaurito: puoi salvare circa {{count}} ulteriori test da {{questions}} domande. Elimina un test prima di aggiungerne altri."
   },
+  "merge": {
+    "action": "Unisci test",
+    "title": "Unisci più test",
+    "description": "Scegli quali test unire a “{{name}}” per creare un nuovo test con tutte le loro domande.",
+    "name": "Nome del nuovo test",
+    "choose": "Test da unire",
+    "empty": "Non ci sono altri test da unire.",
+    "selectRequired": "Seleziona almeno un altro test.",
+    "continue": "Continua",
+    "confirmTitle": "Confermare l’unione?",
+    "confirmDescription": "Verrà creato il nuovo test “{{name}}” con tutte le domande dei test selezionati.",
+    "resultsNotice": "Risultati e sessioni in corso non vengono copiati nel nuovo test.",
+    "deleteSources": "Elimina i test originali dopo l’unione",
+    "deleteWarning": "I test originali, comprese le loro sessioni e i loro risultati, saranno eliminati definitivamente.",
+    "back": "Indietro"
+  },
   "import": {
     "import": "Importa",
     "importTest": "Importa test",
@@ -441,6 +457,9 @@
     "duplicateTestName": "Esiste già un test con questo nome.",
     "testMissing": "Il test selezionato non esiste.",
     "testNotFound": "Il test non esiste.",
+    "mergeTestsRequired": "Seleziona almeno due test diversi.",
+    "duplicateTestId": "Identificativo del test già presente.",
+    "duplicateQuestionId": "Identificativo della domanda già presente.",
     "testNameLength": "Inserisci un nome da 1 a 100 caratteri.",
     "questionRequired": "Aggiungi almeno una domanda per iniziare.",
     "pageSize": "Scegli tutte le domande o un numero da 1 a {{max}}.",

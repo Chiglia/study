@@ -9,6 +9,9 @@
       <button class="management-action" (click)="open('rename')" [disabled]="store.blocked()">
         <i class="pi pi-pencil" aria-hidden="true"></i> {{ t('selector.rename') }}
       </button>
+      <button class="management-action" (click)="merging.set(true)" [disabled]="store.blocked()">
+        <i class="pi pi-clone" aria-hidden="true"></i> {{ t('merge.action') }}
+      </button>
       <button
         class="management-action delete-action"
         [attr.aria-label]="t('selector.deleteSelected')"
@@ -19,6 +22,9 @@
       </button>
     }
   </div>
+  @if (merging() && store.active(); as active) {
+    <app-test-merge [sourceId]="active.id" [sourceName]="active.name" (closed)="merging.set(false)" />
+  }
   @if (mode(); as mode) {
     <div class="modal-backdrop" (click)="this.mode.set(null)">
       <section

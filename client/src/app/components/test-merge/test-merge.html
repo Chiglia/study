@@ -1,0 +1,66 @@
+<ng-container *transloco="let t">
+  @if (stage() === 'select') {
+    <div class="modal-backdrop" (click)="closed.emit()">
+      <section class="dialog max-w-[510px]" appModalFocus role="dialog" aria-modal="true"
+        aria-labelledby="merge-select-title" (click)="$event.stopPropagation()" (keydown.escape)="closed.emit()">
+        <button class="icon-button dialog-close" [attr.aria-label]="t('selector.close')" (click)="closed.emit()">
+          <i class="pi pi-times"></i>
+        </button>
+        <span class="eyebrow">{{ t('selector.eyebrow') }}</span>
+        <h2 id="merge-select-title">{{ t('merge.title') }}</h2>
+        <p class="muted">{{ t('merge.description', { name: store.active()?.name }) }}</p>
+        <form (ngSubmit)="confirm()" class="mt-5">
+          <label for="merged-test-name" class="mb-2 block text-xs font-semibold">{{ t('merge.name') }}</label>
+          <input id="merged-test-name" name="mergedName" [(ngModel)]="name" maxlength="100"
+            class="w-full" [placeholder]="t('selector.namePlaceholder')" autofocus />
+          <fieldset class="mt-5">
+            <legend class="mb-2 text-xs font-semibold">{{ t('merge.choose') }}</legend>
+            @for (test of available(); track test.id) {
+              <label class="flex cursor-pointer items-center gap-2 py-2 text-sm">
+                <input type="checkbox" class="accent-[var(--purple)]" [ngModel]="selectedIds().includes(test.id)"
+                  [ngModelOptions]="{ standalone: true }" (ngModelChange)="toggle(test.id, $event)" />
+                <span class="break-words">{{ test.name }}</span>
+              </label>
+            } @empty {
+              <p class="muted">{{ t('merge.empty') }}</p>
+            }
+          </fieldset>
+          @if (validation) {
+            <p class="form-error" role="alert">{{ t(validation) }}</p>
+          }
+          <div class="dialog-actions">
+            <button pButton type="button" severity="secondary" outlined (click)="closed.emit()">{{ t('selector.cancel') }}</button>
+            <button pButton type="submit" [disabled]="!available().length">{{ t('merge.continue') }}</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  } @else {
+    <div class="modal-backdrop" (click)="closed.emit()">
+      <section class="dialog max-w-[510px]" appModalFocus role="dialog" aria-modal="true"
+        aria-labelledby="merge-confirm-title" (click)="$event.stopPropagation()" (keydown.escape)="closed.emit()">
+        <button class="icon-button dialog-close" [attr.aria-label]="t('selector.close')" (click)="closed.emit()">
+          <i class="pi pi-times"></i>
+        </button>
+        <span class="eyebrow">{{ t('selector.eyebrow') }}</span>
+        <h2 id="merge-confirm-title">{{ t('merge.confirmTitle') }}</h2>
+        <p class="muted">{{ t('merge.confirmDescription', { name: name }) }}</p>
+        <p class="muted">{{ t('merge.resultsNotice') }}</p>
+        <label class="mt-5 flex cursor-pointer items-start gap-2 text-sm">
+          <input type="checkbox" class="mt-1 accent-[var(--purple)]" [(ngModel)]="deleteSources" />
+          <span>{{ t('merge.deleteSources') }}</span>
+        </label>
+        @if (deleteSources) {
+          <p class="muted">{{ t('merge.deleteWarning') }}</p>
+        }
+        @if (store.error()) {
+          <p class="form-error" role="alert">{{ store.error() }}</p>
+        }
+        <div class="dialog-actions">
+          <button pButton severity="secondary" outlined autofocus (click)="stage.set('select')">{{ t('merge.back') }}</button>
+          <button pButton (click)="merge()" [disabled]="store.blocked()">{{ t('merge.action') }}</button>
+        </div>
+      </section>
+    </div>
+  }
+</ng-container>

@@ -84,12 +84,12 @@ export function updateCollection(library: QuizLibrary, patch: Partial<Pick<QuizC
 export function saveCollection(library: QuizLibrary, id: string, name: string, modifiedAt = Date.now()): QuizLibrary {
   const trimmed = name.trim();
   if (!trimmed || trimmed.length > 100) throw new Error('Inserisci un nome da 1 a 100 caratteri.');
-  if (library.collections.some(item => item.id !== id
+  const existing = library.collections.find(item => item.id === id);
+  if (existing?.name.toLocaleLowerCase() !== trimmed.toLocaleLowerCase() && library.collections.some(item => item.id !== id
     && item.name.toLocaleLowerCase() === trimmed.toLocaleLowerCase())) {
     throw new Error('Esiste già un test con questo nome.');
   }
-  const exists = library.collections.some(item => item.id === id);
-  const collections = exists
+  const collections = existing
     ? library.collections.map(item => item.id === id ? { ...item, name: trimmed, modifiedAt } : item)
     : [...library.collections, newCollection(id, trimmed, modifiedAt)];
   return { ...library, activeId: id, collections };
