@@ -17,6 +17,56 @@
 
         @if (error()) { <p class="mb-4 rounded-lg border border-[var(--review-danger-border)] bg-[var(--review-danger-background)] px-4 py-3 text-sm text-[var(--review-danger-color)]" role="alert">{{ error() }}</p> }
 
+        <div>
+        @if (completed()) {
+          <section class="relative overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--review-surface)] px-6 py-14 text-center shadow-sm sm:px-12 sm:py-20">
+            <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+              @for (firework of [0, 1, 2, 3]; track firework) {
+                <svg viewBox="0 0 200 200" class="absolute size-56 -translate-x-1/2 -translate-y-1/2 opacity-0 motion-safe:animate-[lesson-firework_1.1s_ease-out_both] sm:size-64"
+                  [style.left.%]="[50, 20, 80, 50][firework]" [style.top.%]="[25, 38, 35, 65][firework]"
+                  [style.animation-delay.ms]="firework * 250" [style.rotate.deg]="firework * 12">
+                  <g fill="none" stroke-linecap="round" stroke-width="5">
+                    <path d="M100 18v22 M100 160v22 M18 100h22 M160 100h22" stroke="#fbbf24"></path>
+                    <path d="M42 42l16 16 M142 142l16 16 M158 42l-16 16 M58 142l-16 16" stroke="#f472b6"></path>
+                    <path d="M69 25l8 20 M123 155l8 20 M25 131l20-8 M155 77l20-8" stroke="#a78bfa"></path>
+                    <path d="M131 25l-8 20 M77 155l-8 20 M25 69l20 8 M155 123l20 8" stroke="#34d399"></path>
+                  </g>
+                </svg>
+              }
+              @for (piece of [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]; track piece) {
+                <span class="absolute left-1/2 top-[25%] h-3 w-1.5 rounded-sm opacity-0 motion-safe:animate-[lesson-confetti_2s_ease-out_both]"
+                  [class]="['bg-amber-400', 'bg-pink-400', 'bg-violet-400', 'bg-emerald-400'][piece % 4]"
+                  [style.--confetti-x]="(piece - 8.5) * 28 + 'px'" [style.--confetti-y]="190 + (piece % 4) * 24 + 'px'"
+                  [style.animation-delay.ms]="(piece % 3) * 100"></span>
+              }
+              <div class="absolute inset-0 motion-safe:animate-[lesson-stars_0.4s_ease-out_2s_both]">
+                <span class="absolute left-[12%] top-[15%] text-2xl text-amber-400">✦</span>
+                <span class="absolute right-[14%] top-[20%] text-3xl text-pink-400">✧</span>
+                <span class="absolute bottom-[20%] left-[18%] text-3xl text-violet-400">✧</span>
+                <span class="absolute bottom-[15%] right-[18%] text-2xl text-emerald-400">✦</span>
+              </div>
+            </div>
+            <div class="relative mx-auto max-w-lg">
+              <div class="mx-auto mb-6 grid size-24 place-items-center rounded-full bg-[var(--review-active-background)] text-[var(--purple)]" aria-hidden="true">
+                <i class="pi pi-trophy text-5xl"></i>
+              </div>
+              <div role="status">
+                <p class="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-[var(--purple)]">{{ t('reviewLesson.completionDoneLabel') }}</p>
+                <h1 class="m-0 text-3xl font-bold text-[var(--ink)] sm:text-4xl">{{ t('reviewLesson.completedTitle') }}</h1>
+                <p class="mx-auto mt-4 max-w-md text-base leading-7 text-[var(--muted)]">
+                  {{ t(current.testId ? 'reviewLesson.completedTestPrompt' : 'reviewLesson.completedNoTestPrompt') }}
+                </p>
+              </div>
+              @if (current.testId) {
+                <button type="button" class="mt-7 inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-xl bg-[var(--purple)] px-5 py-3 text-sm font-semibold text-white transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-[var(--purple)] disabled:cursor-not-allowed disabled:opacity-50"
+                  [disabled]="launchingTest()" (click)="startTopicTest()">
+                  {{ launchingTest() ? t('reviewLesson.startingTest') : t('reviewLesson.startTopicTest', {topic: current.topic}) }}
+                  <i [class]="launchingTest() ? 'pi pi-spin pi-spinner' : 'pi pi-arrow-right'" aria-hidden="true"></i>
+                </button>
+              }
+            </div>
+          </section>
+        } @else {
         <article class="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--review-surface)] shadow-sm">
           <div class="relative border-b border-[var(--border)] bg-gradient-to-br from-[var(--review-header-background)] to-[var(--review-surface)] px-8 py-8 max-sm:px-5">
             <span class="absolute right-8 top-8 grid size-10 place-items-center rounded-full bg-[var(--review-active-background)] text-[var(--review-active-color)] max-sm:right-5 max-sm:top-5"
@@ -108,39 +158,34 @@
           </section>
         </article>
 
-        <nav class="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border)] bg-[var(--review-surface)] p-4" [attr.aria-label]="t('reviewLesson.stepNavigation')">
+        <nav class="mt-5 grid grid-cols-2 items-center gap-3 rounded-2xl border border-[var(--border)] bg-[var(--review-surface)] p-4 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]" [attr.aria-label]="t('reviewLesson.stepNavigation')">
           @if (stepIndex() > 0) {
-            <button type="button" class="rounded-lg border border-[var(--border)] px-4 py-2.5 text-sm font-semibold"
+            <button type="button" class="col-start-1 row-start-2 max-w-full justify-self-start rounded-lg border border-[var(--border)] px-4 py-2.5 text-sm font-semibold sm:row-start-1"
               (click)="previousStep()">
               <i class="pi pi-arrow-left mr-1.5" aria-hidden="true"></i>{{ t('reviewLesson.previousStep') }}
             </button>
           }
-          <span class="text-xs text-[var(--muted)]">{{ t('reviewLesson.stepCounter', {current: stepIndex() + 1, total: steps().length}) }}</span>
-          @if (completed() && atLastStep()) {
-            <div class="flex flex-wrap gap-2">
-              @if (current.testId) {
-                <button type="button" class="rounded-lg bg-[var(--purple)] px-4 py-2.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
-                  [disabled]="launchingTest()" (click)="startTopicTest()">
-                  {{ launchingTest() ? t('reviewLesson.startingTest') : t('reviewLesson.startTopicTest', {topic: current.topic}) }}
-                  <i [class]="launchingTest() ? 'pi pi-spin pi-spinner ml-1.5' : 'pi pi-arrow-right ml-1.5'" aria-hidden="true"></i>
-                </button>
-              }
-              <a routerLink="/review" class="rounded-lg border border-[var(--border)] px-4 py-2.5 text-sm font-semibold">{{ t('reviewLesson.returnToPaths') }}</a>
-            </div>
-          } @else {
-            <button type="button" class="rounded-lg bg-[var(--purple)] px-4 py-2.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40"
-              [disabled]="!canAdvance() || store.blocked()" (click)="nextStep()">
-              {{ atLastStep() ? t('reviewLesson.completePath') : t('reviewLesson.nextStep') }}
-              <i [class]="atLastStep() ? 'pi pi-check ml-1.5' : 'pi pi-arrow-right ml-1.5'" aria-hidden="true"></i>
-            </button>
-          }
+          <span class="col-span-2 row-start-1 text-center text-xs text-[var(--muted)] sm:col-span-1 sm:col-start-2">{{ t('reviewLesson.stepCounter', {current: stepIndex() + 1, total: steps().length}) }}</span>
+          <div class="col-start-2 row-start-2 flex min-w-0 flex-wrap items-center justify-end gap-2 sm:col-start-3 sm:row-start-1">
+            @if (!atLastStep()) {
+              <button type="button" class="max-w-full rounded-lg bg-[var(--purple)] px-4 py-2.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40"
+                [disabled]="!canAdvance() || store.blocked()" (click)="nextStep()">
+                {{ t('reviewLesson.nextStep') }} <i class="pi pi-arrow-right ml-1.5" aria-hidden="true"></i>
+              </button>
+            }
+            @if (atLastStep()) {
+              <button type="button" class="inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-xl bg-[var(--purple)] px-5 py-3 text-sm font-semibold text-white transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-[var(--purple)] disabled:cursor-not-allowed disabled:opacity-50"
+                [disabled]="!canAdvance() || store.blocked()" (click)="nextStep()">
+                {{ t('reviewLesson.completePath') }} <i class="pi pi-arrow-right" aria-hidden="true"></i>
+              </button>
+            }
+          </div>
           @if (!canAdvance()) {
-            <p class="basis-full m-0 text-right text-xs text-[var(--muted)]" role="status">{{ t('reviewLesson.solveToContinue') }}</p>
+            <p class="col-span-full m-0 text-right text-xs text-[var(--muted)]" role="status">{{ t('reviewLesson.solveToContinue') }}</p>
           }
         </nav>
-        @if (completed() && atLastStep()) {
-          <p class="mt-3 text-center text-sm font-semibold text-[var(--review-correct-color)]" role="status">{{ t('reviewLesson.completedTitle') }}</p>
         }
+        </div>
       </main>
     }
   }

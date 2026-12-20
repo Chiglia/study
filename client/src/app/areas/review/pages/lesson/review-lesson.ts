@@ -4,6 +4,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { ReviewBlock } from '../../services/review.models';
 import { ReviewStore } from '../../services/review-store';
+import { ReviewSessionStore } from '../../services/review-session.store';
 import { ReviewPreset } from '../../services/review-import';
 import { ReviewCatalogService } from '../../services/review-catalog.service';
 import { reviewSubjectIcon } from '../../services/review-subject.utils';
@@ -19,6 +20,7 @@ import { parseCatalog } from '../../../test/services/test-catalog';
 })
 export class ReviewLesson {
   readonly store = inject(ReviewStore);
+  private readonly sessionStore = inject(ReviewSessionStore);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly transloco = inject(TranslocoService);
@@ -83,20 +85,37 @@ export class ReviewLesson {
     if (request !== this.lessonRequest || this.route.snapshot.paramMap.get('id') !== id) return;
     const lesson = this.catalog.find(id);
     if (lesson) {
+      if (!this.sessionStore.start(id)) {
+        this.error.set(this.transloco.translate(this.sessionStore.error()));
+      }
       this.lesson.set(lesson);
       this.setStepFromQuery(this.route.snapshot.queryParamMap.get('step'));
     } else this.notFound.set(true);
   }
 
   private setStepFromQuery(value: string | null): void {
+    const lessonId = this.lesson()?.id;
+    if (this.completed()) {
+      this.completed.set(false);
+      if (lessonId && !this.sessionStore.start(lessonId)) this.error.set(this.transloco.translate(this.sessionStore.error()));
+    }
     const requested = Number(value);
-    const index = Number.isInteger(requested) && requested > 0 ? requested - 1 : 0;
+    const session = this.sessionStore.activeSession();
+    const savedStep = value === null && session?.lessonId === lessonId ? session?.stepIndex ?? 0 : 0;
+    const index = value === null ? savedStep : Number.isInteger(requested) && requested > 0 ? requested - 1 : 0;
     const lastIndex = this.steps().length - 1;
     this.stepIndex.set(lastIndex < 0 ? index : Math.min(index, lastIndex));
+    if (lessonId && !this.sessionStore.updateStep(lessonId, this.stepIndex())) {
+      this.error.set(this.transloco.translate(this.sessionStore.error()));
+    }
   }
 
   private navigateToStep(index: number): void {
     this.stepIndex.set(index);
+    const lessonId = this.lesson()?.id;
+    if (lessonId && !this.sessionStore.updateStep(lessonId, index)) {
+      this.error.set(this.transloco.translate(this.sessionStore.error()));
+    }
     void this.router.navigate([], {
       relativeTo: this.route, queryParams: { step: index + 1 }, replaceUrl: true,
     });
@@ -105,16 +124,17 @@ export class ReviewLesson {
   markStudied(): void {
     const id = this.lesson()?.id;
     if (!id) return;
-    if (!this.store.recordLessonReview(id, true)) {
-      this.error.set(this.store.error() || this.transloco.translate('reviewLesson.saveError'));
+    if (!this.sessionStore.complete(id)) {
+      this.error.set(this.transloco.translate(this.sessionStore.error() || 'reviewLesson.saveError'));
       return;
     }
+    this.error.set('');
     this.completed.set(true);
   }
 
   async startTopicTest(): Promise<void> {
     const lesson = this.lesson();
-    if (!lesson?.testId || !this.completed() || !this.atLastStep() || this.launchingTest()) return;
+    if (!lesson?.testId || !this.completed() || this.launchingTest()) return;
     this.launchingTest.set(true);
     this.error.set('');
     try {
@@ -156,7 +176,6 @@ export class ReviewLesson {
   isAnswerCorrect(blockIndex: number, correctIndex: number): boolean {
     return this.checkedAnswers()[blockIndex] === correctIndex;
   }
-
   answerClass(blockIndex: number, optionIndex: number, correctIndex: number): string {
     const selected = this.selectedAnswers()[blockIndex] === optionIndex;
     const checked = this.checkedAnswers()[blockIndex];
@@ -166,7 +185,6 @@ export class ReviewLesson {
       ? 'border-[var(--review-correct-border)] bg-[var(--review-correct-background)]'
       : 'border-[var(--review-wrong-border)] bg-[var(--review-wrong-background)]';
   }
-
   previousStep(): void {
     this.navigateToStep(Math.max(0, this.stepIndex() - 1));
   }

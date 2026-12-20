@@ -1,33 +1,57 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { TranslocoDirective } from '@jsverse/transloco';
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { FormsModule } from '@angular/forms';
 import { InputTextModule } from 'primeng/inputtext';
-import { interval } from 'rxjs';
 import { ReviewBlock, ReviewDocument } from '../../services/review.models';
 import { ReviewStore } from '../../services/review-store';
+import { ReviewSessionStore } from '../../services/review-session.store';
 import { ReviewImport } from '../../components/review-import/review-import';
 import { ReviewPreset } from '../../services/review-import';
 import { ReviewCatalogService } from '../../services/review-catalog.service';
 import { reviewSubjectIcon } from '../../services/review-subject.utils';
+import { ModalFocus } from '../../../../services/modal-focus';
 
 @Component({
   selector: 'app-review',
-  imports: [FormsModule, RouterLink, TranslocoDirective, InputTextModule, ReviewImport],
+  imports: [FormsModule, RouterLink, TranslocoDirective, InputTextModule, ReviewImport, ModalFocus],
   templateUrl: './review.html',
 })
 export class Review {
   readonly store = inject(ReviewStore);
+  readonly sessionStore = inject(ReviewSessionStore);
   private readonly catalogStore = inject(ReviewCatalogService);
   private readonly router = inject(Router);
-  private readonly clock = toSignal(interval(30000), { initialValue: 0 });
+  private readonly transloco = inject(TranslocoService);
+  readonly language = toSignal(this.transloco.langChanges$, {
+    initialValue: this.transloco.getActiveLang(),
+  });
   readonly search = signal('');
   readonly catalog = this.catalogStore.lessons;
   readonly catalogLoading = this.catalogStore.loading;
   readonly catalogError = this.catalogStore.error;
   readonly subjectIcon = reviewSubjectIcon;
   readonly selectedSubject = signal<string | null>(null);
+  readonly showDiscardConfirmation = signal(false);
+  readonly incompleteLessonTitle = computed(() => {
+    const id = this.sessionStore.activeSession()?.lessonId;
+    return this.catalog().find(lesson => lesson.id === id)?.title ?? '';
+  });
+  readonly incompletePrompt = computed(() => {
+    const title = this.incompleteLessonTitle();
+    return this.language() === 'it'
+      ? title ? `Hai lasciato a metà "${title}". Vuoi finirla?` : 'Hai lasciato una lezione a metà. Vuoi finirla?'
+      : title ? `You left "${title}" unfinished. Would you like to finish it?` : 'You left a lesson unfinished. Would you like to finish it?';
+  });
+  readonly continueLessonLabel = computed(() => this.language() === 'it' ? 'Continua la lezione' : 'Continue lesson');
+  readonly discardLessonLabel = computed(() => this.language() === 'it' ? 'Elimina sessione' : 'Discard session');
+  readonly discardConfirmationTitle = computed(() => this.language() === 'it'
+    ? 'Eliminare la sessione?' : 'Discard this session?');
+  readonly discardConfirmationMessage = computed(() => this.language() === 'it'
+    ? 'Il progresso della lezione incompleta verrà eliminato.'
+    : 'Progress on this unfinished lesson will be deleted.');
+  readonly cancelLabel = computed(() => this.language() === 'it' ? 'Annulla' : 'Cancel');
   readonly subjects = computed(() => {
     const groups = new Map<string, ReviewPreset[]>();
     for (const lesson of this.catalog()) {
@@ -37,11 +61,6 @@ export class Review {
   });
   readonly selectedLessons = computed(() =>
     this.subjects().find(subject => subject.name === this.selectedSubject())?.lessons ?? []);
-  readonly dueCount = computed(() => {
-    this.clock();
-    return this.store.documents().filter(document => document.dueAt <= Date.now()).length
-      + this.catalog().filter(lesson => this.store.isLessonDue(lesson.id)).length;
-  });
   readonly filteredDocuments = computed(() => {
     const query = this.search().trim().toLocaleLowerCase();
     return this.store.documents()
@@ -62,16 +81,17 @@ export class Review {
     void this.router.navigate(['/review/lesson', lesson.id]);
   }
 
-  startReview(): void {
-    const document = this.store.documents().filter(item => item.dueAt <= Date.now())
-      .sort((a, b) => a.dueAt - b.dueAt)[0];
-    if (document) {
-      void this.router.navigate(['/review', document.id]);
-      return;
+  continueIncompleteLesson(): void {
+    const session = this.sessionStore.activeSession();
+    if (session) {
+      void this.router.navigate(['/review/lesson', session.lessonId], {
+        queryParams: { step: session.stepIndex + 1 },
+      });
     }
-    const lesson = this.catalog().filter(item => this.store.isLessonDue(item.id))
-      .sort((a, b) => (this.store.lessonDueAt(a.id) ?? 0) - (this.store.lessonDueAt(b.id) ?? 0))[0];
-    if (lesson) void this.router.navigate(['/review/lesson', lesson.id]);
+  }
+
+  discardIncompleteLesson(): void {
+    if (this.sessionStore.discard()) this.showDiscardConfirmation.set(false);
   }
 
   isDue(document: ReviewDocument): boolean {

@@ -131,7 +131,7 @@ test('carica tutte le lezioni con titoli e contenuti nella lingua selezionata', 
     const translated = english[index];
     assert.equal(translated.id, lesson.id);
     assert.notEqual(translated.subject, lesson.subject);
-    assert.notEqual(translated.topic, lesson.topic);
+    if (!['HTML', 'JavaScript', 'Python'].includes(lesson.topic)) assert.notEqual(translated.topic, lesson.topic);
     assert.notEqual(translated.title, lesson.title);
     assert.equal(translated.blocks.length, lesson.blocks.length);
     assert.deepEqual(translated.blocks.map(block => block.type), lesson.blocks.map(block => block.type));
@@ -162,4 +162,10 @@ test('mantiene le icone delle materie coerenti tra italiano e inglese', () => {
   assert.equal(reviewSubjectIcon('Physics'), 'pi pi-bolt');
   assert.equal(reviewSubjectIcon('Chimica'), 'pi pi-sparkles');
   assert.equal(reviewSubjectIcon('Chemistry'), 'pi pi-sparkles');
+  assert.equal(reviewSubjectIcon('Informatica'), 'pi pi-code');
+  assert.equal(reviewSubjectIcon('Computer Science'), 'pi pi-code');
+  assert.equal(reviewSubjectIcon('Biologia'), 'pi pi-sitemap');
+  assert.equal(reviewSubjectIcon('Biology'), 'pi pi-sitemap');
+  assert.equal(reviewSubjectIcon('Geografia'), 'pi pi-globe');
+  assert.equal(reviewSubjectIcon('Geography'), 'pi pi-globe');
 });

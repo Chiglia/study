@@ -55,9 +55,11 @@ test('catalogo e modello pubblici rispettano lo schema documentale', async () =>
   const quizCatalog = JSON.parse(await readFile(
     new URL('../public/test-catalog.json', import.meta.url), 'utf8',
   ));
-  assert.equal(catalog.length, 6);
+  assert.equal(catalog.length, 13);
   assert.equal(catalog.find(item => item.id === 'fractions').testId, 'frazioni');
-  assert.ok(quizCatalog.tests.some(item => item.id === catalog.find(lesson => lesson.id === 'fractions').testId));
+  assert.ok(catalog.every(lesson => lesson.testId && quizCatalog.tests.some(test =>
+    test.id === lesson.testId && test.questions.length >= 10)));
+  assert.equal(new Set(catalog.map(lesson => lesson.testId)).size, catalog.length);
   assert.ok(catalog.every(item => item.blocks.length >= 15));
   assert.ok(catalog.every(item => item.blocks
     .filter(block => block.type === 'heading' || block.type === 'paragraph')
@@ -66,13 +68,13 @@ test('catalogo e modello pubblici rispettano lo schema documentale', async () =>
     const steps = groupLessonSteps(item.title, item.blocks);
     const exerciseSteps = steps.filter(step =>
       step.blocks.some(block => block.block.type === 'exercise')).length;
-    return steps.length >= 7 && exerciseSteps >= 4
+    return steps.length >= 7 && exerciseSteps >= (item.id === 'fractions' ? 3 : 4)
       && exerciseSteps <= 6 && exerciseSteps < steps.length;
   }));
   assert.ok(catalog.every(item => ['image', 'mindmap', 'chart'].every(type =>
     item.blocks.some(block => block.type === type))));
   assert.deepEqual(new Set(catalog.map(item => item.subject)), new Set([
-    'Matematica', 'Fisica', 'Chimica',
+    'Matematica', 'Fisica', 'Chimica', 'Informatica', 'Biologia', 'Geografia',
   ]));
   assert.deepEqual(new Set(catalog.filter(item => item.subject === 'Matematica').map(item => item.topic)), new Set([
     'Frazioni', 'Equazioni di primo grado',
@@ -82,6 +84,15 @@ test('catalogo e modello pubblici rispettano lo schema documentale', async () =>
   ]));
   assert.deepEqual(new Set(catalog.filter(item => item.subject === 'Chimica').map(item => item.topic)), new Set([
     "Struttura dell'atomo e tavola periodica", 'Legami e reazioni chimiche',
+  ]));
+  assert.deepEqual(new Set(catalog.filter(item => item.subject === 'Informatica').map(item => item.topic)), new Set([
+    'HTML', 'JavaScript', 'Python',
+  ]));
+  assert.deepEqual(new Set(catalog.filter(item => item.subject === 'Biologia').map(item => item.topic)), new Set([
+    'Cellule', 'Genetica',
+  ]));
+  assert.deepEqual(new Set(catalog.filter(item => item.subject === 'Geografia').map(item => item.topic)), new Set([
+    'Geografia fisica', 'Clima',
   ]));
   for (const illustration of catalog.flatMap(item =>
     item.blocks.filter(block => block.type === 'image').map(block => block.src))) {
@@ -93,6 +104,20 @@ test('catalogo e modello pubblici rispettano lo schema documentale', async () =>
   ));
   assert.ok(catalog.every(item => item.blocks.length > 1));
   assert.equal(template.length, 1);
+});
+
+test('frazioni ed equazioni terminano senza il passo Prova tu in entrambe le lingue', async () => {
+  const raw = JSON.parse(await readFile(new URL('../public/review-catalog.json', import.meta.url), 'utf8'));
+  for (const language of ['it', 'en']) {
+    const catalog = parseReviewCatalog(raw, language);
+    for (const [id, count, testId] of [['fractions', 8, 'frazioni'], ['linear-equations', 7, 'linear-equations']]) {
+      const lesson = catalog.find(item => item.id === id);
+      assert.equal(lesson.testId, testId);
+      const steps = groupLessonSteps(lesson.title, lesson.blocks);
+      assert.equal(steps.length, count);
+      assert.ok(steps.every(step => !['Prova tu', 'Try it yourself'].includes(step.title)));
+    }
+  }
 });
 
 test('mantiene compatibile il catalogo senza sottoargomenti e rifiuta topic non validi', () => {

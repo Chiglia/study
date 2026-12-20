@@ -330,6 +330,198 @@
       ]
     },
     {
+      "id": "geography-physical",
+      "name": "Geografia fisica",
+      "questions": [
+        { "id": "physical-1", "text": "Che cosa studia la geografia fisica?", "options": ["Confini politici", "Elementi naturali e processi della Terra", "Solo le lingue", "Solo le città"], "correct": 1, "category": "Scienze" },
+        { "id": "physical-2", "text": "Da quale linea si misura la latitudine?", "options": ["Equatore", "Meridiano di Greenwich", "Tropico del Cancro", "Livello del mare"], "correct": 0, "category": "Scienze" },
+        { "id": "physical-3", "text": "Che cosa indica la longitudine?", "options": ["L'altezza del terreno", "La distanza da un fiume", "La posizione angolare a est o ovest di Greenwich", "La distanza dall'Equatore verso nord"], "correct": 2, "category": "Scienze" },
+        { "id": "physical-4", "text": "Che cosa spiega la legenda di una carta?", "options": ["La data della prossima pioggia", "La profondità di ogni oceano", "La popolazione futura", "Il significato di simboli e colori"], "correct": 3, "category": "Scienze" },
+        { "id": "physical-5", "text": "Rispetto a che cosa si misura l'altitudine?", "options": ["Al livello medio del mare", "Al polo nord", "Alla città più vicina", "All'Equatore"], "correct": 0, "category": "Scienze" },
+        { "id": "physical-6", "text": "Quale processo contribuisce alla formazione di catene montuose?", "options": ["La lettura delle carte", "Il movimento delle placche litosferiche", "La rotazione delle lancette", "Il cambio dei confini"], "correct": 1, "category": "Scienze" },
+        { "id": "physical-7", "text": "Che cosa può fare l'acqua corrente ai sedimenti?", "options": ["Soltanto crearli dal nulla", "Impedire ogni erosione", "Trasportarli e depositarli", "Trasformarli sempre in ghiaccio"], "correct": 2, "category": "Scienze" },
+        { "id": "physical-8", "text": "Che cos'è il bacino idrografico di un fiume?", "options": ["Il solo punto della sorgente", "Il territorio le cui acque defluiscono verso il fiume", "Il letto di un oceano", "Una diga"], "correct": 1, "category": "Scienze" },
+        { "id": "physical-9", "text": "Come può formarsi un delta presso la foce di un fiume?", "options": ["Per deposito di sedimenti", "Per la scomparsa della gravità", "Per la misurazione della longitudine", "Per la rotazione della bussola"], "correct": 0, "category": "Scienze" },
+        { "id": "physical-10", "text": "Quando un'alluvione rappresenta un rischio per le persone?", "options": ["Solo se avviene di notte", "Solo se non è indicata sulle carte", "Mai, se è naturale", "Quando interessa persone o luoghi esposti e vulnerabili"], "correct": 3, "category": "Scienze" }
+      ]
+    },
+    {
+      "id": "geography-climate",
+      "name": "Clima",
+      "questions": [
+        { "id": "climate-1", "text": "Quale frase distingue il tempo atmosferico dal clima?", "options": ["Il clima cambia ogni minuto", "Il tempo descrive condizioni momentanee; il clima considera periodi lunghi", "Sono sempre sinonimi", "Il tempo riguarda solo le stagioni"], "correct": 1, "category": "Scienze" },
+        { "id": "climate-2", "text": "Quale periodo si usa normalmente come minimo per le medie climatiche?", "options": ["Un giorno", "Una settimana", "Almeno 30 anni", "Un'ora"], "correct": 2, "category": "Scienze" },
+        { "id": "climate-3", "text": "In quale unità si esprimono spesso le precipitazioni?", "options": ["Millimetri", "Chilogrammi", "Volt", "Secondi"], "correct": 0, "category": "Scienze" },
+        { "id": "climate-4", "text": "Quale fattore influenza l'angolo dei raggi solari sulla superficie terrestre?", "options": ["Il nome della località", "Il colore della carta", "La lingua parlata", "La latitudine"], "correct": 3, "category": "Scienze" },
+        { "id": "climate-5", "text": "Come varia generalmente la temperatura salendo nella parte bassa dell'atmosfera?", "options": ["Aumenta sempre", "Tende a diminuire", "Rimane identica ovunque", "Diventa sempre zero"], "correct": 1, "category": "Scienze" },
+        { "id": "climate-6", "text": "Quale effetto può avere il mare sulle temperature costiere?", "options": ["Rende impossibili i venti", "Elimina ogni stagione", "Attenua gli sbalzi termici", "Porta sempre la temperatura a zero"], "correct": 2, "category": "Scienze" },
+        { "id": "climate-7", "text": "Che cosa può accadere quando aria umida sale lungo una montagna?", "options": ["Si raffredda e può favorire precipitazioni", "Si trasforma sempre in roccia", "Impedisce la formazione di nuvole", "La montagna scompare"], "correct": 0, "category": "Scienze" },
+        { "id": "climate-8", "text": "Quale caratteristica è tipica del clima mediterraneo?", "options": ["Assenza di piogge tutto l'anno", "Inverni sempre più secchi delle estati", "Temperature identiche in ogni stagione", "Estati generalmente più secche degli inverni"], "correct": 3, "category": "Scienze" },
+        { "id": "climate-9", "text": "Quale attività aumenta la concentrazione di gas serra?", "options": ["Leggere un termometro", "Bruciare combustibili fossili", "Misurare la pioggia", "Osservare le nuvole"], "correct": 1, "category": "Scienze" },
+        { "id": "climate-10", "text": "Quale misura è un esempio di adattamento climatico?", "options": ["Preparare un piano per le ondate di calore", "Definire l'Equatore", "Ignorare le alluvioni", "Cambiare la legenda di una carta"], "correct": 0, "category": "Scienze" }
+      ]
+    },
+    {
+      "id": "biology-cells",
+      "name": "Cellule",
+      "questions": [
+        { "id": "cells-1", "text": "Qual è l'unità strutturale e funzionale fondamentale degli organismi viventi?", "options": ["L'organo", "La cellula", "Il tessuto", "L'ecosistema"], "correct": 1, "category": "Scienze" },
+        { "id": "cells-2", "text": "Quale struttura è presente sia nelle cellule procariotiche sia in quelle eucariotiche?", "options": ["Nucleo delimitato da membrana", "Cloroplasto", "Membrana plasmatica", "Mitocondrio"], "correct": 2, "category": "Scienze" },
+        { "id": "cells-3", "text": "Dove si trova il DNA nelle cellule procariotiche?", "options": ["In una regione del citoplasma", "Sempre in un nucleo", "Solo nei mitocondri", "Fuori dalla cellula"], "correct": 0, "category": "Scienze" },
+        { "id": "cells-4", "text": "Che cosa regola la membrana plasmatica?", "options": ["Solo il colore della cellula", "Il numero di organi", "La posizione dei pianeti", "Il passaggio di sostanze"], "correct": 3, "category": "Scienze" },
+        { "id": "cells-5", "text": "Che cosa descrive l'osmosi?", "options": ["La divisione del nucleo", "Il movimento dell'acqua attraverso una membrana selettivamente permeabile", "La produzione di luce", "Il trasporto di ossa"], "correct": 1, "category": "Scienze" },
+        { "id": "cells-6", "text": "Quale struttura assembla le proteine?", "options": ["Ribosoma", "Parete cellulare", "Cromosoma", "Vacuolo"], "correct": 0, "category": "Scienze" },
+        { "id": "cells-7", "text": "A quale processo partecipano i mitocondri?", "options": ["Alla definizione dei confini", "Alla fotosintesi in ogni cellula", "Alla respirazione cellulare", "Alla formazione degli oceani"], "correct": 2, "category": "Scienze" },
+        { "id": "cells-8", "text": "Quale struttura è presente nelle cellule vegetali fotosintetiche?", "options": ["Solo un nucleo privo di DNA", "Un cloroplasto", "Nessuna membrana", "Un tessuto completo"], "correct": 1, "category": "Scienze" },
+        { "id": "cells-9", "text": "Che cosa produce normalmente la mitosi?", "options": ["Due cellule figlie con lo stesso numero di cromosomi della cellula iniziale", "Quattro gameti in ogni caso", "Un organo completo", "Una cellula senza DNA"], "correct": 0, "category": "Scienze" },
+        { "id": "cells-10", "text": "Quanti cromosomi contiene normalmente un gamete umano?", "options": ["46", "92", "2", "23"], "correct": 3, "category": "Scienze" }
+      ]
+    },
+    {
+      "id": "biology-genetics",
+      "name": "Genetica",
+      "questions": [
+        { "id": "genetics-1", "text": "Quale molecola contiene l'informazione genetica cellulare?", "options": ["Acqua", "DNA", "Ossigeno", "Glucosio"], "correct": 1, "category": "Scienze" },
+        { "id": "genetics-2", "text": "Come si chiamano le varianti di uno stesso gene?", "options": ["Tessuti", "Organi", "Alleli", "Nutrienti"], "correct": 2, "category": "Scienze" },
+        { "id": "genetics-3", "text": "Quante coppie di cromosomi hanno normalmente la maggior parte delle cellule umane?", "options": ["23", "46", "2", "92"], "correct": 0, "category": "Scienze" },
+        { "id": "genetics-4", "text": "Che cosa indica il genotipo nel modello studiato?", "options": ["Solo l'ambiente", "Il numero di organi", "La temperatura corporea", "La combinazione di alleli considerata"], "correct": 3, "category": "Scienze" },
+        { "id": "genetics-5", "text": "Quale genotipo è eterozigote?", "options": ["AA", "Aa", "aa", "A"], "correct": 1, "category": "Scienze" },
+        { "id": "genetics-6", "text": "Nel modello semplice con A dominante, quale genotipo manifesta il carattere recessivo?", "options": ["AA", "Aa", "aa", "Tutti necessariamente"], "correct": 2, "category": "Scienze" },
+        { "id": "genetics-7", "text": "Che cosa significa che un allele è dominante in un modello semplice?", "options": ["Determina il fenotipo considerato anche in eterozigosi", "È sempre più comune", "È sempre vantaggioso", "È presente solo nei gameti"], "correct": 0, "category": "Scienze" },
+        { "id": "genetics-8", "text": "Che cosa produce la meiosi rispetto alla cellula diploide di partenza?", "options": ["Cellule con il doppio dei cromosomi", "Sempre cellule senza DNA", "Solo cellule identiche fra loro", "Cellule con metà del numero di cromosomi"], "correct": 3, "category": "Scienze" },
+        { "id": "genetics-9", "text": "Nell'incrocio Aa × Aa, con gameti equiprobabili, qual è la probabilità di aa per un figlio?", "options": ["1/2", "1/4", "3/4", "1"], "correct": 1, "category": "Scienze" },
+        { "id": "genetics-10", "text": "Quale affermazione sulle mutazioni è corretta?", "options": ["Il loro effetto dipende dalla variazione e dal contesto", "Sono sempre dannose", "Sono tutte ereditarie", "Non modificano mai il DNA"], "correct": 0, "category": "Scienze" }
+      ]
+    },
+    {
+      "id": "html",
+      "name": "HTML",
+      "questions": [
+        { "id": "html-1", "text": "Qual è il ruolo principale di HTML?", "options": ["Gestire database", "Descrivere struttura e significato dei contenuti", "Definire solo i colori", "Sostituire il browser"], "correct": 1, "category": "Tecnologia" },
+        { "id": "html-2", "text": "Quale elemento rappresenta un paragrafo?", "options": ["p", "img", "head", "title"], "correct": 0, "category": "Tecnologia" },
+        { "id": "html-3", "text": "Quale dichiarazione introduce un documento HTML moderno?", "options": ["<body>", "<title>", "<!doctype html>", "<img>"], "correct": 2, "category": "Tecnologia" },
+        { "id": "html-4", "text": "Dove si trova normalmente il titolo mostrato nella scheda del browser?", "options": ["In un elemento img", "In un attributo alt", "In un elenco li", "Nell'elemento title dentro head"], "correct": 3, "category": "Tecnologia" },
+        { "id": "html-5", "text": "Quale elemento identifica il contenuto principale della pagina?", "options": ["main", "head", "title", "img"], "correct": 0, "category": "Tecnologia" },
+        { "id": "html-6", "text": "Quale attributo indica la destinazione di un collegamento?", "options": ["src", "href", "alt", "lang"], "correct": 1, "category": "Tecnologia" },
+        { "id": "html-7", "text": "Qual è lo scopo dell'attributo alt di un'immagine informativa?", "options": ["Indicare la lingua della pagina", "Impostare un colore", "Fornire un'alternativa testuale", "Creare un collegamento"], "correct": 2, "category": "Tecnologia" },
+        { "id": "html-8", "text": "Come si associa esplicitamente una label a un input?", "options": ["Con lo stesso colore", "Usando solo il placeholder", "Con un'immagine vicina", "Facendo corrispondere for della label e id dell'input"], "correct": 3, "category": "Tecnologia" },
+        { "id": "html-9", "text": "Quale elemento contiene una lista non ordinata?", "options": ["ol", "ul", "p", "head"], "correct": 1, "category": "Tecnologia" },
+        { "id": "html-10", "text": "Che cosa indica l'attributo lang sull'elemento html?", "options": ["La lingua principale del documento", "La larghezza dello schermo", "Il numero di immagini", "La destinazione di un link"], "correct": 0, "category": "Tecnologia" }
+      ]
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript",
+      "questions": [
+        { "id": "javascript-1", "text": "Che cosa può fare JavaScript in una pagina Web?", "options": ["Reagire agli eventi e aggiornare la pagina", "Definire solo il colore del testo", "Sostituire sempre il server", "Garantire che ogni dato sia valido"], "correct": 0, "category": "Tecnologia" },
+        { "id": "javascript-2", "text": "Quale dichiarazione consente di riassegnare una variabile?", "options": ["const", "let", "return", "if"], "correct": 1, "category": "Tecnologia" },
+        { "id": "javascript-3", "text": "Che cosa impedisce const per una variabile?", "options": ["Usarla in una funzione", "Leggerne il valore", "Riassegnarla", "Modificare sempre le proprietà dell'oggetto"], "correct": 2, "category": "Tecnologia" },
+        { "id": "javascript-4", "text": "Quale operatore confronta i valori senza conversione implicita?", "options": ["=", "+", "++", "==="], "correct": 3, "category": "Tecnologia" },
+        { "id": "javascript-5", "text": "Che cosa produce l'espressione 2 + 3 con due numeri?", "options": ["5", "23", "true", "undefined"], "correct": 0, "category": "Tecnologia" },
+        { "id": "javascript-6", "text": "Qual è l'indice del primo elemento di un array?", "options": ["1", "0", "-1", "2"], "correct": 1, "category": "Tecnologia" },
+        { "id": "javascript-7", "text": "Che cosa fa return in una funzione?", "options": ["Definisce un elemento HTML", "Aggiunge una proprietà al DOM", "Restituisce un risultato al chiamante", "Avvia sempre un ciclo infinito"], "correct": 2, "category": "Tecnologia" },
+        { "id": "javascript-8", "text": "Che cos'è il DOM?", "options": ["Un tipo di database", "Un operatore matematico", "Un foglio di stile", "Una rappresentazione del documento accessibile tramite codice"], "correct": 3, "category": "Tecnologia" },
+        { "id": "javascript-9", "text": "A che cosa serve addEventListener('click', funzione)?", "options": ["A registrare una funzione per l'evento click", "A cancellare sempre la pagina", "A creare un database", "A convertire una stringa in numero"], "correct": 0, "category": "Tecnologia" },
+        { "id": "javascript-10", "text": "Quale proprietà inserisce testo senza interpretarlo come HTML?", "options": ["href", "textContent", "src", "lang"], "correct": 1, "category": "Tecnologia" }
+      ]
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "questions": [
+        { "id": "python-1", "text": "Che cosa fa print('Ciao') in Python?", "options": ["Mostra il testo Ciao", "Crea automaticamente un file", "Interrompe il programma", "Converte Ciao in un numero"], "correct": 0, "category": "Tecnologia" },
+        { "id": "python-2", "text": "Quale operatore confronta due valori in Python?", "options": ["=", "==", ":", "def"], "correct": 1, "category": "Tecnologia" },
+        { "id": "python-3", "text": "Quale tipo rappresenta una stringa di testo?", "options": ["int", "bool", "str", "float"], "correct": 2, "category": "Tecnologia" },
+        { "id": "python-4", "text": "Quale valore legge normalmente input()?", "options": ["Sempre un intero", "Sempre un booleano", "Una lista automatica", "Una riga di testo"], "correct": 3, "category": "Tecnologia" },
+        { "id": "python-5", "text": "Che cosa determina l'indentazione dopo un if?", "options": ["Le istruzioni appartenenti al blocco", "Il colore del programma", "Il nome del file", "Il tipo del monitor"], "correct": 0, "category": "Tecnologia" },
+        { "id": "python-6", "text": "Quali valori produce range(3)?", "options": ["1, 2 e 3", "0, 1 e 2", "Solo 3", "0, 1, 2 e 3"], "correct": 1, "category": "Tecnologia" },
+        { "id": "python-7", "text": "Qual è l'indice del primo elemento di una lista?", "options": ["1", "-1", "0", "Dipende dal valore"], "correct": 2, "category": "Tecnologia" },
+        { "id": "python-8", "text": "Quale parola chiave introduce la definizione di una funzione?", "options": ["if", "for", "print", "def"], "correct": 3, "category": "Tecnologia" },
+        { "id": "python-9", "text": "Che cosa restituisce len([3, 5, 7])?", "options": ["3", "7", "15", "0"], "correct": 0, "category": "Tecnologia" },
+        { "id": "python-10", "text": "Quali risultati si ottengono raddoppiando ogni elemento di [1, 2, 3]?", "options": ["1, 2 e 3", "2, 4 e 6", "3, 4 e 5", "2, 3 e 4"], "correct": 1, "category": "Tecnologia" }
+      ]
+    },
+    {
+      "id": "linear-equations",
+      "name": "Equazioni di primo grado",
+      "questions": [
+        { "id": "equations-1", "text": "Che cosa significa risolvere un'equazione?", "options": ["Trovare i valori che rendono vera l'uguaglianza", "Sommare sempre i due membri", "Eliminare tutti i numeri", "Disegnare una figura"], "correct": 0, "category": "Scienze" },
+        { "id": "equations-2", "text": "Quale operazione mantiene l'uguaglianza?", "options": ["Aggiungere 2 solo a sinistra", "Sottrarre 2 da entrambi i membri", "Moltiplicare solo il secondo membro", "Cancellare un termine a caso"], "correct": 1, "category": "Scienze" },
+        { "id": "equations-3", "text": "Quale valore risolve x + 5 = 12?", "options": ["5", "17", "7", "12"], "correct": 2, "category": "Scienze" },
+        { "id": "equations-4", "text": "Quale valore risolve 4x = 20?", "options": ["4", "16", "24", "5"], "correct": 3, "category": "Scienze" },
+        { "id": "equations-5", "text": "Quale operazione applichi a entrambi i membri di 3x + 2 = 11 per ottenere 3x = 9?", "options": ["Sottrai 2", "Aggiungi 2", "Moltiplica per 2", "Dividi per 2"], "correct": 0, "category": "Scienze" },
+        { "id": "equations-6", "text": "Qual è la soluzione di 5x - 4 = 2x + 8?", "options": ["x = 2", "x = 4", "x = 3", "x = 12"], "correct": 1, "category": "Scienze" },
+        { "id": "equations-7", "text": "Come si sviluppa 2(x + 3)?", "options": ["2x + 3", "x + 6", "2x + 6", "2x + 5"], "correct": 2, "category": "Scienze" },
+        { "id": "equations-8", "text": "Se semplificando un'equazione ottieni 0 = 5, quante soluzioni ha?", "options": ["Una", "Due", "Infinite", "Nessuna"], "correct": 3, "category": "Scienze" },
+        { "id": "equations-9", "text": "Come si verifica una soluzione proposta?", "options": ["Sostituendola nell'equazione originale", "Cambiando i coefficienti", "Sommando i due membri", "Eliminando l'incognita senza sostituirla"], "correct": 0, "category": "Scienze" },
+        { "id": "equations-10", "text": "Quale valore risolve 4x + 3 = 19?", "options": ["3", "4", "5", "16"], "correct": 1, "category": "Scienze" }
+      ]
+    },
+    {
+      "id": "uniform-motion",
+      "name": "Moto rettilineo uniforme",
+      "questions": [
+        { "id": "motion-1", "text": "Che forma ha la traiettoria nel moto rettilineo uniforme?", "options": ["Una linea retta", "Sempre una circonferenza", "Una spirale", "Una parabola obbligatoria"], "correct": 0, "category": "Scienze" },
+        { "id": "motion-2", "text": "Che cosa resta costante nel moto rettilineo uniforme?", "options": ["La posizione", "La velocità", "La distanza percorsa", "Il tempo"], "correct": 1, "category": "Scienze" },
+        { "id": "motion-3", "text": "Quale formula esprime la velocità media su un intervallo?", "options": ["Tempo diviso spostamento", "Posizione iniziale per tempo", "Spostamento diviso intervallo di tempo", "Accelerazione per massa"], "correct": 2, "category": "Scienze" },
+        { "id": "motion-4", "text": "Qual è la legge oraria del moto rettilineo uniforme con posizione iniziale x₀?", "options": ["x = x₀ + vt", "x = vt²", "x = v/t", "x = x₀/t"], "correct": 0, "category": "Scienze" },
+        { "id": "motion-5", "text": "Un corpo parte da x₀ = 10 m con v = 2 m/s. Dove si trova dopo 5 s?", "options": ["10 m", "12 m", "15 m", "20 m"], "correct": 3, "category": "Scienze" },
+        { "id": "motion-6", "text": "Che cosa rappresenta la pendenza del grafico posizione-tempo nel moto uniforme?", "options": ["La massa", "La velocità", "La forza", "La temperatura"], "correct": 1, "category": "Scienze" },
+        { "id": "motion-7", "text": "Che cosa indica una velocità negativa su un asse orientato?", "options": ["Che il tempo scorre indietro", "Che il corpo è necessariamente fermo", "Che il moto avviene nel verso negativo dell'asse", "Che la massa è negativa"], "correct": 2, "category": "Scienze" },
+        { "id": "motion-8", "text": "Quanto vale 72 km/h in m/s?", "options": ["20 m/s", "72 m/s", "7,2 m/s", "200 m/s"], "correct": 0, "category": "Scienze" },
+        { "id": "motion-9", "text": "Quando due corpi si incontrano su uno stesso asse?", "options": ["Quando hanno necessariamente velocità uguali", "Quando il tempo è zero", "Quando le masse sono uguali", "Quando occupano la stessa posizione nello stesso istante"], "correct": 3, "category": "Scienze" },
+        { "id": "motion-10", "text": "Quanta distanza percorre un corpo a 3 m/s in 4 s, senza cambiare verso?", "options": ["7 m", "12 m", "1 m", "0,75 m"], "correct": 1, "category": "Scienze" }
+      ]
+    },
+    {
+      "id": "newtons-laws",
+      "name": "Leggi di Newton",
+      "questions": [
+        { "id": "newton-1", "text": "Qual è l'unità di misura della forza nel Sistema Internazionale?", "options": ["Newton", "Metro", "Secondo", "Chilogrammo"], "correct": 0, "category": "Scienze" },
+        { "id": "newton-2", "text": "Che cosa afferma il principio d'inerzia in un sistema di riferimento inerziale?", "options": ["Ogni corpo fermo deve accelerare", "Con forza risultante nulla la velocità resta costante", "La massa dipende dalla velocità", "Ogni forza causa sempre movimento circolare"], "correct": 1, "category": "Scienze" },
+        { "id": "newton-3", "text": "Quale relazione esprime la seconda legge di Newton per massa costante?", "options": ["F = m/v", "F = v/t", "F risultante = m × a", "F = m + a"], "correct": 2, "category": "Scienze" },
+        { "id": "newton-4", "text": "Qual è l'accelerazione di una massa di 2 kg soggetta a una forza risultante di 6 N?", "options": ["12 m/s²", "8 m/s²", "0,33 m/s²", "3 m/s²"], "correct": 3, "category": "Scienze" },
+        { "id": "newton-5", "text": "Su quali corpi agiscono le forze di azione e reazione?", "options": ["Su corpi diversi", "Sempre sullo stesso corpo", "Solo sulla Terra", "Solo sui corpi fermi"], "correct": 0, "category": "Scienze" },
+        { "id": "newton-6", "text": "Qual è la direzione della forza peso vicino alla superficie terrestre?", "options": ["Sempre orizzontale", "Verso il centro della Terra", "Sempre verso l'alto", "Opposta alla gravità"], "correct": 1, "category": "Scienze" },
+        { "id": "newton-7", "text": "Che cosa rappresenta la forza normale di una superficie?", "options": ["La massa del corpo", "La velocità del corpo", "Una forza di contatto perpendicolare alla superficie", "Sempre una forza diretta verso il basso"], "correct": 2, "category": "Scienze" },
+        { "id": "newton-8", "text": "In quale direzione agisce l'attrito rispetto alla superficie di contatto?", "options": ["Sempre perpendicolare alla superficie", "Sempre verticalmente", "Solo verso est", "Parallelamente alla superficie, opponendosi allo scorrimento o alla sua tendenza"], "correct": 3, "category": "Scienze" },
+        { "id": "newton-9", "text": "A che cosa serve un diagramma delle forze?", "options": ["A rappresentare le forze che agiscono sul corpo scelto", "A mostrare soltanto la traiettoria", "A cambiare la massa", "A eliminare l'attrito"], "correct": 0, "category": "Scienze" },
+        { "id": "newton-10", "text": "Se due forze opposte di 10 N e 4 N agiscono su un corpo, quanto vale la risultante?", "options": ["14 N", "6 N nel verso della forza di 10 N", "0 N", "40 N"], "correct": 1, "category": "Scienze" }
+      ]
+    },
+    {
+      "id": "atomic-structure-periodic-table",
+      "name": "Struttura dell'atomo e tavola periodica",
+      "questions": [
+        { "id": "atom-1", "text": "Quali particelle si trovano nel nucleo atomico?", "options": ["Protoni e neutroni", "Solo elettroni", "Elettroni e fotoni", "Solo molecole"], "correct": 0, "category": "Scienze" },
+        { "id": "atom-2", "text": "Quale particella ha carica elettrica negativa?", "options": ["Protone", "Elettrone", "Neutrone", "Nucleo"], "correct": 1, "category": "Scienze" },
+        { "id": "atom-3", "text": "Che cosa indica il numero atomico?", "options": ["Il numero di neutroni", "La somma di elettroni e neutroni", "Il numero di protoni", "Il numero di livelli occupati"], "correct": 2, "category": "Scienze" },
+        { "id": "atom-4", "text": "Che cosa indica il numero di massa di un atomo?", "options": ["Protoni più neutroni", "Solo elettroni", "Solo protoni", "Protoni meno neutroni"], "correct": 0, "category": "Scienze" },
+        { "id": "atom-5", "text": "Come differiscono due isotopi dello stesso elemento?", "options": ["Per il numero di protoni", "Per il simbolo chimico", "Per il numero atomico", "Per il numero di neutroni"], "correct": 3, "category": "Scienze" },
+        { "id": "atom-6", "text": "Che cosa diventa un atomo neutro se perde un elettrone?", "options": ["Uno ione negativo", "Uno ione positivo", "Un isotopo diverso per forza", "Un neutrone"], "correct": 1, "category": "Scienze" },
+        { "id": "atom-7", "text": "Quanti elettroni possiede un atomo neutro con 8 protoni?", "options": ["4", "16", "8", "0"], "correct": 2, "category": "Scienze" },
+        { "id": "atom-8", "text": "Come si chiamano le righe orizzontali della tavola periodica?", "options": ["Periodi", "Gruppi", "Molecole", "Isotopi"], "correct": 0, "category": "Scienze" },
+        { "id": "atom-9", "text": "Come si chiamano le colonne verticali della tavola periodica?", "options": ["Periodi", "Nuclei", "Livelli", "Gruppi"], "correct": 3, "category": "Scienze" },
+        { "id": "atom-10", "text": "Quali elettroni partecipano spesso alla formazione dei legami?", "options": ["I protoni", "Gli elettroni più esterni", "I neutroni del nucleo", "Solo gli elettroni più interni"], "correct": 1, "category": "Scienze" }
+      ]
+    },
+    {
+      "id": "chemical-bonds-reactions",
+      "name": "Legami e reazioni chimiche",
+      "questions": [
+        { "id": "bonds-1", "text": "Che cosa caratterizza il modello del legame ionico?", "options": ["L'attrazione tra ioni di carica opposta", "La fusione dei nuclei", "La condivisione obbligatoria di neutroni", "L'assenza di cariche"], "correct": 0, "category": "Scienze" },
+        { "id": "bonds-2", "text": "Che cosa avviene in un legame covalente?", "options": ["Si distruggono protoni", "Si condividono una o più coppie di elettroni", "Si formano sempre ioni separati", "Si eliminano tutti gli elettroni"], "correct": 1, "category": "Scienze" },
+        { "id": "bonds-3", "text": "Quale modello aiuta a spiegare la conducibilità dei metalli?", "options": ["L'assenza di elettroni", "Nuclei liberi nel vuoto", "Elettroni delocalizzati nel reticolo", "Sole molecole d'acqua"], "correct": 2, "category": "Scienze" },
+        { "id": "bonds-4", "text": "Quali sono le sostanze iniziali di una reazione?", "options": ["I reagenti", "I prodotti", "I coefficienti", "Gli indici"], "correct": 0, "category": "Scienze" },
+        { "id": "bonds-5", "text": "Che cosa accade agli atomi in una reazione chimica?", "options": ["Sono sempre creati", "Sono sempre distrutti", "Diventano tutti elettroni", "Si riordinano e si conservano"], "correct": 3, "category": "Scienze" },
+        { "id": "bonds-6", "text": "Che cosa si modifica per bilanciare un'equazione chimica?", "options": ["Gli indici nelle formule", "I coefficienti davanti alle formule", "I simboli degli elementi", "Le cariche dei protoni"], "correct": 1, "category": "Scienze" },
+        { "id": "bonds-7", "text": "Quale equazione è bilanciata per la formazione dell'acqua?", "options": ["H₂ + O₂ → H₂O", "H₂ + 2O₂ → H₂O", "2H₂ + O₂ → 2H₂O", "2H₂ + O₂ → H₂O"], "correct": 2, "category": "Scienze" },
+        { "id": "bonds-8", "text": "Quale rapporto tra Mg²⁺ e Cl⁻ produce un composto neutro?", "options": ["Uno ione Mg²⁺ e due ioni Cl⁻", "Uno ione di ciascuno", "Due ioni Mg²⁺ e uno Cl⁻", "Due ioni di ciascuno"], "correct": 0, "category": "Scienze" },
+        { "id": "bonds-9", "text": "Come si definisce una reazione che nel complesso libera calore?", "options": ["Isotopica", "Neutra", "Endotermica", "Esotermica"], "correct": 3, "category": "Scienze" },
+        { "id": "bonds-10", "text": "Che cosa accade in una reazione di decomposizione?", "options": ["Gli atomi scompaiono", "Un composto si separa in sostanze più semplici", "Più reagenti formano necessariamente un solo prodotto", "Le formule non cambiano mai"], "correct": 1, "category": "Scienze" }
+      ]
+    },
+    {
       "id": "frazioni",
       "name": "Frazioni",
       "questions": [

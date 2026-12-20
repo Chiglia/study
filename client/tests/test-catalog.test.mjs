@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { importCatalogTest, parseCatalog, prepareCatalogTest } from '../src/app/areas/test/services/test-catalog.ts';
 import { parseUserTest } from '../src/app/areas/test/services/test-file.ts';
+import { parseReviewCatalog } from '../src/app/areas/review/services/review-import.ts';
 import {
   activeCollection,
   emptyLibrary,
@@ -99,7 +100,7 @@ test('catalogo rifiuta schema errato, domande vuote, risposte non valide e id du
 test('il JSON pubblico contiene test validi e importabili', async () => {
   const raw = await readFile(new URL('../public/test-catalog.json', import.meta.url), 'utf8');
   const catalog = parseCatalog(JSON.parse(raw));
-  assert.equal(catalog.length, 5);
+  assert.equal(catalog.length, 17);
   for (const preset of catalog) {
     assert.ok(preset.questions.length >= 10, `${preset.name}: servono almeno 10 domande`);
   }
@@ -108,6 +109,23 @@ test('il JSON pubblico contiene test validi e importabili', async () => {
   for (const preset of catalog) library = importCatalogTest(library, preset, createId);
   assert.equal(library.collections.length, catalog.length);
   assert.deepEqual(parseLibrary(JSON.stringify(library)), library);
+});
+
+test('ogni lezione avvia un test dedicato nelle due lingue', async () => {
+  const review = JSON.parse(await readFile(new URL('../public/review-catalog.json', import.meta.url), 'utf8'));
+  const tests = parseCatalog(JSON.parse(await readFile(new URL('../public/test-catalog.json', import.meta.url), 'utf8')));
+  const italian = parseReviewCatalog(review, 'it');
+  const english = parseReviewCatalog(review, 'en');
+  assert.deepEqual(english.map(item => item.testId), italian.map(item => item.testId));
+  for (const lesson of italian) {
+    const preset = tests.find(item => item.id === lesson.testId);
+    assert.ok(preset, `Test mancante per ${lesson.id}`);
+    const library = prepareCatalogTest(emptyLibrary(), preset, createId);
+    const collection = activeCollection(library);
+    assert.equal(collection.catalogId, lesson.testId);
+    assert.equal(collection.session.questions.length, 10);
+    assert.equal(collection.session.queue.length, 10);
+  }
 });
 
 test('importa un file personale senza id e valida le domande', () => {
