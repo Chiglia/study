@@ -120,8 +120,8 @@
             @for (subject of subjects(); track subject.name) {
               <button type="button" class="group relative flex min-h-[150px] items-start gap-4 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--review-surface)] p-5 text-left transition hover:-translate-y-0.5 hover:border-[#c5b1e4] hover:shadow-md focus-visible:outline-2 focus-visible:outline-[var(--purple)]"
                 (click)="selectedSubjectId.set(subject.lessons[0].id)" [attr.aria-label]="t('reviewStudio.openSubject', {name: subject.name})">
-                <img [src]="subjectArtwork(subject.name)" alt="" aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-0 h-full w-[48%] opacity-80 [.my-app-dark_&]:opacity-35">
-                <span aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--review-surface)_40%,transparent_100%)]"></span>
+                <img [src]="subjectArtwork(subject.name)" alt="" aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-0 aspect-[6/5] h-full w-auto max-w-none opacity-80 [.my-app-dark_&]:opacity-100 [.my-app-dark_&]:[filter:invert(1)_hue-rotate(180deg)_brightness(1.5)]">
+                <span aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--review-surface)_60%,transparent_100%)]"></span>
                 <span class="relative grid size-12 shrink-0 place-items-center rounded-full border border-[var(--review-active-color)] bg-[var(--review-active-background)] text-xl text-[var(--review-active-color)]">
                   <i [class]="subjectIcon(subject.name)" aria-hidden="true"></i>
                 </span>
