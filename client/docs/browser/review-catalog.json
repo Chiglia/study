@@ -3,6 +3,7 @@
   "documents": [
     {
       "id": "geography-physical",
+      "subjectId": "geography",
       "testId": "geography-physical",
       "subject": "Geografia",
       "topic": "Geografia fisica",
@@ -69,6 +70,7 @@
     },
     {
       "id": "geography-climate",
+      "subjectId": "geography",
       "testId": "geography-climate",
       "subject": "Geografia",
       "topic": "Clima",
@@ -133,6 +135,7 @@
     },
     {
       "id": "biology-cells",
+      "subjectId": "biology",
       "testId": "biology-cells",
       "subject": "Biologia",
       "topic": "Cellule",
@@ -197,6 +200,7 @@
     },
     {
       "id": "biology-genetics",
+      "subjectId": "biology",
       "testId": "biology-genetics",
       "subject": "Biologia",
       "topic": "Genetica",
@@ -261,6 +265,7 @@
     },
     {
       "id": "html",
+      "subjectId": "computer-science",
       "testId": "html",
       "subject": "Informatica",
       "topic": "HTML",
@@ -325,6 +330,7 @@
     },
     {
       "id": "javascript",
+      "subjectId": "computer-science",
       "testId": "javascript",
       "subject": "Informatica",
       "topic": "JavaScript",
@@ -389,6 +395,7 @@
     },
     {
       "id": "python",
+      "subjectId": "computer-science",
       "testId": "python",
       "subject": "Informatica",
       "topic": "Python",
@@ -453,6 +460,7 @@
     },
     {
       "id": "sets",
+      "subjectId": "mathematics",
       "testId": "sets",
       "subject": "Matematica",
       "topic": "Insiemi",
@@ -531,6 +539,7 @@
     },
     {
       "id": "fractions",
+      "subjectId": "mathematics",
       "testId": "frazioni",
       "subject": "Matematica",
       "topic": "Frazioni",
@@ -609,6 +618,7 @@
     },
     {
       "id": "linear-equations",
+      "subjectId": "mathematics",
       "testId": "linear-equations",
       "subject": "Matematica",
       "topic": "Equazioni di primo grado",
@@ -677,6 +687,7 @@
     },
     {
       "id": "uniform-motion",
+      "subjectId": "physics",
       "testId": "uniform-motion",
       "subject": "Fisica",
       "topic": "Moto rettilineo uniforme",
@@ -749,6 +760,7 @@
     },
     {
       "id": "newtons-laws",
+      "subjectId": "physics",
       "testId": "newtons-laws",
       "subject": "Fisica",
       "topic": "Leggi di Newton",
@@ -825,6 +837,7 @@
     },
     {
       "id": "atomic-structure-periodic-table",
+      "subjectId": "chemistry",
       "testId": "atomic-structure-periodic-table",
       "subject": "Chimica",
       "topic": "Struttura dell'atomo e tavola periodica",
@@ -909,6 +922,7 @@
     },
     {
       "id": "chemical-bonds-reactions",
+      "subjectId": "chemistry",
       "testId": "chemical-bonds-reactions",
       "subject": "Chimica",
       "topic": "Legami e reazioni chimiche",
