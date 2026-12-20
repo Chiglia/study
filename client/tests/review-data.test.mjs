@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { parseReviewDocument, parseReviewDocumentDraft, scheduleReview } from '../src/app/areas/review/services/review.models.ts';
 import { parseReviewCatalog } from '../src/app/areas/review/services/review-import.ts';
 import { parseReviewLibrary } from '../src/app/areas/review/services/review-library.ts';
-import { reviewSubjectIcon } from '../src/app/areas/review/services/review-subject.utils.ts';
+import { reviewSubjectArtwork, reviewSubjectIcon } from '../src/app/areas/review/services/review-subject.utils.ts';
 import { parseReviewPoints, reviewChartBars } from '../src/app/areas/review/pages/document-editor/review-document-editor.utils.ts';
 import { groupLessonSteps } from '../src/app/areas/review/pages/lesson/review-lesson.utils.ts';
 
@@ -26,6 +27,20 @@ const legacyCard = {
   prompt: 'Cos’è la cellula?', answer: 'L’unità fondamentale della vita.',
   createdAt: 100, dueAt: 200, reviews: 2, intervalDays: 1,
 };
+
+test('associa illustrazioni ai macro argomenti nelle due lingue e usa un fallback', () => {
+  for (const [italian, english] of [
+    ['Geografia', 'Geography'], ['Biologia', 'Biology'], ['Informatica', 'Computer Science'],
+    ['Matematica', 'Mathematics'], ['Fisica', 'Physics'], ['Chimica', 'Chemistry'],
+  ]) {
+    const artwork = reviewSubjectArtwork(italian);
+    assert.equal(reviewSubjectArtwork(english), artwork);
+    assert.ok(existsSync(new URL(`../public/${artwork}`, import.meta.url)), artwork);
+  }
+  const fallback = reviewSubjectArtwork('Argomento sconosciuto');
+  assert.equal(fallback, 'review-assets/subject-general.svg');
+  assert.ok(existsSync(new URL(`../public/${fallback}`, import.meta.url)));
+});
 
 test('valida documenti composti da blocchi e rifiuta contenuti non validi', () => {
   assert.deepEqual(parseReviewDocument(document), { ...document, blocks: draft.blocks });

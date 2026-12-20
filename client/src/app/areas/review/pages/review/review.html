@@ -118,12 +118,14 @@
           </div>
           <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,max(220px,calc((100%_-_2rem)/3))),1fr))] gap-4">
             @for (subject of subjects(); track subject.name) {
-              <button type="button" class="group flex min-h-[150px] items-start gap-4 rounded-2xl border border-[var(--border)] bg-[var(--review-surface)] p-5 text-left transition hover:-translate-y-0.5 hover:border-[#c5b1e4] hover:shadow-md focus-visible:outline-2 focus-visible:outline-[var(--purple)]"
+              <button type="button" class="group relative flex min-h-[150px] items-start gap-4 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--review-surface)] p-5 text-left transition hover:-translate-y-0.5 hover:border-[#c5b1e4] hover:shadow-md focus-visible:outline-2 focus-visible:outline-[var(--purple)]"
                 (click)="selectedSubjectId.set(subject.lessons[0].id)" [attr.aria-label]="t('reviewStudio.openSubject', {name: subject.name})">
-                <span class="grid size-12 shrink-0 place-items-center rounded-full border border-[var(--review-active-color)] bg-[var(--review-active-background)] text-xl text-[var(--review-active-color)]">
+                <img [src]="subjectArtwork(subject.name)" alt="" aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-0 h-full w-[48%] opacity-80 [.my-app-dark_&]:opacity-35">
+                <span aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--review-surface)_40%,transparent_100%)]"></span>
+                <span class="relative grid size-12 shrink-0 place-items-center rounded-full border border-[var(--review-active-color)] bg-[var(--review-active-background)] text-xl text-[var(--review-active-color)]">
                   <i [class]="subjectIcon(subject.name)" aria-hidden="true"></i>
                 </span>
-                <span class="min-w-0 pt-1">
+                <span class="relative min-w-0 pt-1">
                   <span class="block text-base font-bold">{{ subject.name }}</span>
                   <span class="mt-1 block text-xs text-[var(--muted)]">
                     {{ subject.lessons.length === 1 ? t('reviewStudio.oneSubjectLesson') : t('reviewStudio.subjectLessonCount', {count: subject.lessons.length}) }}

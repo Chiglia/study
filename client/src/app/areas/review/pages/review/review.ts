@@ -11,7 +11,7 @@ import { ReviewImport } from '../../components/review-import/review-import';
 import { ReviewLessonCards } from '../../components/review-lesson-cards/review-lesson-cards';
 import { ReviewPreset } from '../../services/review-import';
 import { ReviewCatalogService } from '../../services/review-catalog.service';
-import { reviewSubjectIcon } from '../../services/review-subject.utils';
+import { reviewSubjectArtwork, reviewSubjectIcon } from '../../services/review-subject.utils';
 import { findReviewLessons, reviewBlockText } from '../../services/review-search.utils';
 import { ModalFocus } from '../../../../services/modal-focus';
 
@@ -35,6 +35,7 @@ export class Review {
   readonly catalogLoading = this.catalogStore.loading;
   readonly catalogError = this.catalogStore.error;
   readonly subjectIcon = reviewSubjectIcon;
+  readonly subjectArtwork = reviewSubjectArtwork;
   readonly selectedSubjectId = signal<string | null>(null);
   readonly selectedSubject = computed(() =>
     this.catalog().find(lesson => lesson.id === this.selectedSubjectId())?.subject ?? null);

@@ -10,3 +10,15 @@ export function reviewSubjectIcon(subject: string): string {
   if (normalized.includes('astronom')) return 'pi pi-star';
   return 'pi pi-lightbulb';
 }
+
+export function reviewSubjectArtwork(subject: string): string {
+  const artwork: Record<string, string> = {
+    'pi pi-globe': 'geography',
+    'pi pi-sitemap': 'biology',
+    'pi pi-code': 'computer-science',
+    'pi pi-calculator': 'mathematics',
+    'pi pi-bolt': 'physics',
+    'pi pi-sparkles': 'chemistry',
+  };
+  return `review-assets/subject-${artwork[reviewSubjectIcon(subject)] ?? 'general'}.svg`;
+}
