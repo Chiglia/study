@@ -2,6 +2,8 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TranslocoDirective } from '@jsverse/transloco';
+import { FormsModule } from '@angular/forms';
+import { InputTextModule } from 'primeng/inputtext';
 import { filter } from 'rxjs';
 import { ThemeLanguageControls } from '../../../components/theme-language-controls/theme-language-controls';
 import { AppBrand } from '../../../components/app-brand/app-brand';
@@ -10,16 +12,19 @@ import { ReviewCatalogService } from '../services/review-catalog.service';
 import { ReviewPreset } from '../services/review-import';
 import { reviewSubjectIcon } from '../services/review-subject.utils';
 import { groupLessonSteps } from '../pages/lesson/review-lesson.utils';
+import { findReviewLessons } from '../services/review-search.utils';
 
 @Component({
   selector: 'app-review-layout',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, TranslocoDirective, ThemeLanguageControls, AppBrand, AppFooter],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, TranslocoDirective, FormsModule, InputTextModule, ThemeLanguageControls, AppBrand, AppFooter],
   templateUrl: './review-layout.html',
   styleUrl: './review-layout.css',
 })
 export class ReviewLayout {
   readonly mobileNavOpen = signal(false);
   readonly catalog = inject(ReviewCatalogService);
+  readonly sidebarSearch = signal('');
+  readonly sidebarResults = computed(() => findReviewLessons(this.catalog.searchIndex(), this.sidebarSearch()));
   readonly subjectIcon = reviewSubjectIcon;
   readonly expandedSubject = signal<string | null>(null);
   readonly expandedLesson = signal<string | null>(null);

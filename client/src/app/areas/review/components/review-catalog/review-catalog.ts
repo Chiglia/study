@@ -73,6 +73,8 @@ export class ReviewCatalog {
           return `${block.title} ${block.points.map(point => point.label).join(' ')}`;
         case 'exercise':
           return `${block.question} ${block.options.join(' ')}`;
+        case 'reflection':
+          return `${block.question} ${block.answer}`;
       }
     }).join(' ');
   }

@@ -9,13 +9,14 @@ import { ReviewPreset } from '../../services/review-import';
 import { ReviewCatalogService } from '../../services/review-catalog.service';
 import { reviewSubjectIcon } from '../../services/review-subject.utils';
 import { ReviewChartBar, reviewChartBars } from '../document-editor/review-document-editor.utils';
-import { groupLessonSteps } from './review-lesson.utils';
+import { groupLessonSteps, shuffleLessonAnswers } from './review-lesson.utils';
+import { ReviewLessonReflection } from './review-lesson-reflection';
 import { QuizStore } from '../../../test/services/quiz-store';
 import { parseCatalog } from '../../../test/services/test-catalog';
 
 @Component({
   selector: 'app-review-lesson',
-  imports: [RouterLink, TranslocoDirective],
+  imports: [RouterLink, TranslocoDirective, ReviewLessonReflection],
   templateUrl: './review-lesson.html',
 })
 export class ReviewLesson {
@@ -67,7 +68,7 @@ export class ReviewLesson {
       const id = this.route.snapshot.paramMap.get('id');
       const lesson = id ? this.catalog.find(id) : null;
       if (!lesson) return;
-      this.lesson.set(lesson);
+      this.lesson.set(shuffleLessonAnswers(lesson));
       this.selectedAnswers.set({});
       this.checkedAnswers.set({});
     });
@@ -88,7 +89,7 @@ export class ReviewLesson {
       if (!this.sessionStore.start(id)) {
         this.error.set(this.transloco.translate(this.sessionStore.error()));
       }
-      this.lesson.set(lesson);
+      this.lesson.set(shuffleLessonAnswers(lesson));
       this.setStepFromQuery(this.route.snapshot.queryParamMap.get('step'));
     } else this.notFound.set(true);
   }
@@ -194,7 +195,6 @@ export class ReviewLesson {
     if (this.atLastStep()) this.markStudied();
     else this.navigateToStep(this.stepIndex() + 1);
   }
-
   chartBars = (block: Extract<ReviewBlock, { type: 'chart' }>): ReviewChartBar[] =>
     reviewChartBars(block);
 }

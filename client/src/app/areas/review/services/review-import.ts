@@ -20,7 +20,7 @@ export function parseReviewFile(raw: string): ReviewDocumentDraft[] {
 
 export function parseReviewCatalog(value: unknown, language = 'it'): ReviewPreset[] {
   if (!isRecord(value) || value['version'] !== 2 || !Array.isArray(value['documents'])
-    || !value['documents'].length || value['documents'].length > 100) {
+    || !value['documents'].length || value['documents'].length > 1000) {
     throw new Error('Invalid review catalog');
   }
   const presets = value['documents'].map((item: unknown): ReviewPreset => {

@@ -8,14 +8,16 @@ import { ReviewBlock, ReviewDocument } from '../../services/review.models';
 import { ReviewStore } from '../../services/review-store';
 import { ReviewSessionStore } from '../../services/review-session.store';
 import { ReviewImport } from '../../components/review-import/review-import';
+import { ReviewLessonCards } from '../../components/review-lesson-cards/review-lesson-cards';
 import { ReviewPreset } from '../../services/review-import';
 import { ReviewCatalogService } from '../../services/review-catalog.service';
 import { reviewSubjectIcon } from '../../services/review-subject.utils';
+import { findReviewLessons, reviewBlockText } from '../../services/review-search.utils';
 import { ModalFocus } from '../../../../services/modal-focus';
 
 @Component({
   selector: 'app-review',
-  imports: [FormsModule, RouterLink, TranslocoDirective, InputTextModule, ReviewImport, ModalFocus],
+  imports: [FormsModule, RouterLink, TranslocoDirective, InputTextModule, ReviewImport, ReviewLessonCards, ModalFocus],
   templateUrl: './review.html',
 })
 export class Review {
@@ -28,11 +30,14 @@ export class Review {
     initialValue: this.transloco.getActiveLang(),
   });
   readonly search = signal('');
+  readonly lessonSearch = signal('');
   readonly catalog = this.catalogStore.lessons;
   readonly catalogLoading = this.catalogStore.loading;
   readonly catalogError = this.catalogStore.error;
   readonly subjectIcon = reviewSubjectIcon;
-  readonly selectedSubject = signal<string | null>(null);
+  readonly selectedSubjectId = signal<string | null>(null);
+  readonly selectedSubject = computed(() =>
+    this.catalog().find(lesson => lesson.id === this.selectedSubjectId())?.subject ?? null);
   readonly showDiscardConfirmation = signal(false);
   readonly incompleteLessonTitle = computed(() => {
     const id = this.sessionStore.activeSession()?.lessonId;
@@ -59,8 +64,8 @@ export class Review {
     }
     return [...groups].map(([name, lessons]) => ({ name, lessons }));
   });
-  readonly selectedLessons = computed(() =>
-    this.subjects().find(subject => subject.name === this.selectedSubject())?.lessons ?? []);
+  readonly filteredLessons = computed(() =>
+    findReviewLessons(this.catalogStore.searchIndex(), this.lessonSearch(), this.selectedSubject()));
   readonly filteredDocuments = computed(() => {
     const query = this.search().trim().toLocaleLowerCase();
     return this.store.documents()
@@ -104,28 +109,7 @@ export class Review {
     return text.length > 120 ? `${text.slice(0, 117)}…` : text;
   }
 
-  lessonPreview(lesson: ReviewPreset): string {
-    const text = lesson.blocks.map(block => this.blockText(block)).join(' ');
-    return text.length > 130 ? `${text.slice(0, 127)}…` : text;
-  }
-
   private textContent(blocks: ReviewBlock[]): string {
-    return blocks.map(block => this.blockText(block)).join(' ');
-  }
-
-  private blockText(block: ReviewBlock): string {
-    switch (block.type) {
-      case 'paragraph':
-      case 'heading':
-        return block.text;
-      case 'image':
-        return block.alt;
-      case 'mindmap':
-        return `${block.central} ${block.concepts.join(' ')}`;
-      case 'chart':
-        return `${block.title} ${block.points.map(point => point.label).join(' ')}`;
-      case 'exercise':
-        return `${block.question} ${block.options.join(' ')}`;
-    }
+    return blocks.map(reviewBlockText).join(' ');
   }
 }

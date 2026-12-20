@@ -28,6 +28,27 @@
           } @else if (catalog.error()) {
             <p class="px-2 text-[11px] leading-5 text-[var(--review-danger-color)]" role="alert">{{ t('reviewStudio.catalogError') }}</p>
           } @else {
+            <label for="sidebar-lesson-search" class="sr-only">{{ t('reviewStudio.searchLessons') }}</label>
+            <input pInputText id="sidebar-lesson-search" type="search" class="mb-3 w-full text-xs"
+              [placeholder]="t('reviewStudio.sidebarSearchPlaceholder')" [ngModel]="sidebarSearch()" (ngModelChange)="sidebarSearch.set($event)">
+            @if (sidebarSearch().trim()) {
+              <p class="mb-2 px-2 text-[11px] text-[var(--muted)]" role="status">
+                {{ sidebarResults().length === 1 ? t('reviewStudio.oneResult') : t('reviewStudio.resultCount', {count: sidebarResults().length}) }}
+              </p>
+              <ul class="m-0 grid list-none gap-1 p-0">
+                @for (lesson of sidebarResults().slice(0, 20); track lesson.id) {
+                  <li><a [routerLink]="['/review/lesson', lesson.id]" class="block rounded-lg px-2 py-2 text-xs hover:bg-[var(--review-hover-background)]">
+                    <span class="block font-semibold text-[var(--ink)]">{{ lesson.title }}</span>
+                    <span class="mt-1 block text-[10px] text-[var(--muted)]">{{ lesson.subject }} · {{ lesson.topic }}</span>
+                  </a></li>
+                } @empty {
+                  <li class="px-2 text-xs text-[var(--muted)]">{{ t('reviewStudio.noLessonResults') }}</li>
+                }
+              </ul>
+              @if (sidebarResults().length > 20) {
+                <p class="px-2 text-[11px] text-[var(--muted)]">{{ t('reviewStudio.refineSidebarSearch') }}</p>
+              }
+            } @else {
             <div class="grid gap-1">
               @for (subject of subjects(); track subject.name) {
                 <section>
@@ -66,6 +87,7 @@
                 </section>
               }
             </div>
+            }
           }
         </nav>
         <div class="mt-auto hidden border-t border-[var(--border)] pb-0.5 pt-[19px] text-center text-[9px] text-[#a6a4b2] min-[761px]:block">{{ t('app.sidebarFooter') }}</div>

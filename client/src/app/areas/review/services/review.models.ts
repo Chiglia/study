@@ -1,3 +1,5 @@
+import { parseReflection, type ReflectionBlock } from './review-reflection.ts';
+
 export interface ReviewPoint {
   label: string;
   value: number;
@@ -39,7 +41,7 @@ export interface ExerciseBlock {
   explanation: string;
 }
 
-export type ReviewBlock = ParagraphBlock | HeadingBlock | ImageBlock | MindMapBlock | ChartBlock | ExerciseBlock;
+export type ReviewBlock = ParagraphBlock | HeadingBlock | ImageBlock | MindMapBlock | ChartBlock | ExerciseBlock | ReflectionBlock;
 
 export interface ReviewDocumentDraft {
   title: string;
@@ -74,7 +76,8 @@ export function parseReviewDocumentDraft(value: unknown): ReviewDocumentDraft {
   const textSize = blocks.reduce((total, block) => total + (
     block.type === 'paragraph' || block.type === 'heading' ? block.text.length
       : block.type === 'exercise'
-        ? block.question.length + block.options.join('').length + block.explanation.length : 0), 0);
+        ? block.question.length + block.options.join('').length + block.explanation.length
+        : block.type === 'reflection' ? block.question.length + block.answer.length : 0), 0);
   if (imageSize > 2800000 || textSize > 250000) throw new Error('Review document is too large');
   return { title: value['title'].trim(), subject: value['subject'].trim(), blocks };
 }
@@ -112,6 +115,7 @@ export function scheduleReviewProgress(
 
 function parseBlock(value: unknown): ReviewBlock {
   if (!isRecord(value) || !isString(value['type'])) throw new Error('Invalid document block');
+  if (value['type'] === 'reflection') return parseReflection(value);
   if (value['type'] === 'paragraph' || value['type'] === 'heading') {
     if (!isString(value['text']) || value['text'].length > 100000) throw new Error('Invalid text block');
     return { type: value['type'], text: value['text'] };

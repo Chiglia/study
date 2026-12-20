@@ -1,4 +1,6 @@
 import type { ReviewBlock } from '../../services/review.models';
+import type { ReviewPreset } from '../../services/review-import';
+import { shuffle } from '../../../../services/array.utils.ts';
 
 export interface IndexedLessonBlock {
   index: number;
@@ -21,4 +23,19 @@ export function groupLessonSteps(title: string, blocks: ReviewBlock[]): ReviewLe
     }
   }
   return steps.length ? steps : [{ title, blocks: [] }];
+}
+
+export function shuffleLessonAnswers(lesson: ReviewPreset, random: () => number = Math.random): ReviewPreset {
+  return {
+    ...lesson,
+    blocks: lesson.blocks.map(block => {
+      if (block.type !== 'exercise') return block;
+      const order = shuffle(block.options.map((_, index) => index), random);
+      return {
+        ...block,
+        options: order.map(index => block.options[index]),
+        correctIndex: order.indexOf(block.correctIndex),
+      };
+    }),
+  };
 }

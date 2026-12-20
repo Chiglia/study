@@ -74,9 +74,23 @@
         </button>
       </section>
     } @else {
+      <div class="mb-6">
+        <label for="guided-lesson-search" class="mb-2 block text-sm font-semibold">
+          {{ selectedSubject() ? t('reviewStudio.searchInSubject', {name: selectedSubject()}) : t('reviewStudio.searchLessons') }}
+        </label>
+        <div class="flex flex-wrap gap-2">
+          <div class="min-w-0 flex-1">
+            <input pInputText id="guided-lesson-search" type="search" class="w-full"
+              [placeholder]="t('reviewStudio.searchLessonsPlaceholder')" [ngModel]="lessonSearch()" (ngModelChange)="lessonSearch.set($event)">
+          </div>
+          @if (lessonSearch()) {
+            <button type="button" class="rounded-lg border border-[var(--border)] px-4 py-2 text-sm font-semibold" (click)="lessonSearch.set('')">{{ t('reviewStudio.clearLessonSearch') }}</button>
+          }
+        </div>
+      </div>
       @if (selectedSubject(); as activeSubject) {
         <section class="mb-9" aria-labelledby="selected-subject-title">
-          <button type="button" class="mb-5 inline-flex items-center gap-2 text-sm font-semibold text-[var(--muted)] hover:text-[var(--purple)]" (click)="selectedSubject.set(null)">
+          <button type="button" class="mb-5 inline-flex items-center gap-2 text-sm font-semibold text-[var(--muted)] hover:text-[var(--purple)]" (click)="selectedSubjectId.set(null)">
             <i class="pi pi-arrow-left" aria-hidden="true"></i>{{ t('reviewStudio.backToSubjects') }}
           </button>
           <div class="mb-5 flex items-center gap-4">
@@ -88,18 +102,12 @@
               <h2 id="selected-subject-title" class="mb-0 mt-1 text-2xl font-bold">{{ activeSubject }}</h2>
             </div>
           </div>
-          <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,290px),1fr))] gap-4">
-            @for (lesson of selectedLessons(); track lesson.id) {
-              <article class="flex min-h-[220px] flex-col rounded-2xl border border-[var(--border)] bg-[var(--review-surface)] p-5 transition hover:-translate-y-0.5 hover:border-[#c5b1e4] hover:shadow-md">
-                <span class="mb-3 w-fit rounded-full bg-[var(--review-active-background)] px-2.5 py-1 text-[10px] font-semibold text-[var(--review-active-color)]">{{ lesson.topic }}</span>
-                <h3 class="mb-2 mt-0 text-lg font-bold">{{ lesson.title }}</h3>
-                <p class="mb-5 flex-1 text-xs leading-5 text-[var(--muted)]">{{ lessonPreview(lesson) }}</p>
-                <button type="button" class="flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--purple)] px-4 py-3 text-sm font-semibold text-white transition hover:brightness-110" (click)="startLesson(lesson)">
-                  <i class="pi pi-play" aria-hidden="true"></i>{{ t('reviewStudio.startLesson') }}
-                </button>
-              </article>
-            }
-          </div>
+          <app-review-lesson-cards [lessons]="filteredLessons()" (start)="startLesson($event)" />
+        </section>
+      } @else if (lessonSearch().trim()) {
+        <section class="mb-9" aria-labelledby="lesson-search-results">
+          <h2 id="lesson-search-results" class="mb-4 text-2xl font-bold">{{ t('reviewStudio.lessonResults') }}</h2>
+          <app-review-lesson-cards [lessons]="filteredLessons()" [showSubject]="true" (start)="startLesson($event)" />
         </section>
       } @else {
         <section class="mb-9" aria-labelledby="subjects-title">
@@ -111,7 +119,7 @@
           <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,max(220px,calc((100%_-_2rem)/3))),1fr))] gap-4">
             @for (subject of subjects(); track subject.name) {
               <button type="button" class="group flex min-h-[150px] items-start gap-4 rounded-2xl border border-[var(--border)] bg-[var(--review-surface)] p-5 text-left transition hover:-translate-y-0.5 hover:border-[#c5b1e4] hover:shadow-md focus-visible:outline-2 focus-visible:outline-[var(--purple)]"
-                (click)="selectedSubject.set(subject.name)" [attr.aria-label]="t('reviewStudio.openSubject', {name: subject.name})">
+                (click)="selectedSubjectId.set(subject.lessons[0].id)" [attr.aria-label]="t('reviewStudio.openSubject', {name: subject.name})">
                 <span class="grid size-12 shrink-0 place-items-center rounded-full border border-[var(--review-active-color)] bg-[var(--review-active-background)] text-xl text-[var(--review-active-color)]">
                   <i [class]="subjectIcon(subject.name)" aria-hidden="true"></i>
                 </span>

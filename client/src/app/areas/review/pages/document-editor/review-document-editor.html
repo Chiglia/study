@@ -81,6 +81,12 @@
                     @for (concept of block.concepts; track $index) { <span class="rounded-md border border-[var(--border)] bg-[var(--review-surface)] px-2 py-2 text-xs">{{ concept }}</span> }
                   </div>
                 </div>
+              } @else if (block.type === 'reflection') {
+                <div class="rounded-lg border border-[var(--review-question-border)] bg-[var(--review-question-background)] p-4">
+                  <p class="mb-3 mt-0 text-sm font-semibold">{{ block.question }}</p>
+                  <p class="m-0 text-sm">{{ block.answer }}</p>
+                  <p class="mb-0 mt-3 text-xs text-[var(--muted)]">{{ t('reviewEditor.exerciseReadOnly') }}</p>
+                </div>
               } @else if (block.type === 'exercise') {
                 <div class="rounded-lg border border-[var(--review-question-border)] bg-[var(--review-question-background)] p-4">
                   <p class="mb-3 mt-0 text-sm font-semibold">{{ block.question }}</p>

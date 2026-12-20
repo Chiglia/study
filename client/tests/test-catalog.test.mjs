@@ -100,7 +100,7 @@ test('catalogo rifiuta schema errato, domande vuote, risposte non valide e id du
 test('il JSON pubblico contiene test validi e importabili', async () => {
   const raw = await readFile(new URL('../public/test-catalog.json', import.meta.url), 'utf8');
   const catalog = parseCatalog(JSON.parse(raw));
-  assert.equal(catalog.length, 17);
+  assert.equal(catalog.length, 18);
   for (const preset of catalog) {
     assert.ok(preset.questions.length >= 10, `${preset.name}: servono almeno 10 domande`);
   }
@@ -125,6 +125,21 @@ test('ogni lezione avvia un test dedicato nelle due lingue', async () => {
     assert.equal(collection.catalogId, lesson.testId);
     assert.equal(collection.session.questions.length, 10);
     assert.equal(collection.session.queue.length, 10);
+  }
+});
+
+test('il test sugli insiemi verifica operazioni e cardinalità degli esempi', async () => {
+  const raw = JSON.parse(await readFile(new URL('../public/test-catalog.json', import.meta.url), 'utf8'));
+  const preset = parseCatalog(raw).find(item => item.id === 'sets');
+  const expected = new Map([
+    ['sets-5', 'Nessuno'], ['sets-6', '{3}'], ['sets-7', '{1, 2, 3, 4, 5}'],
+    ['sets-8', '{1, 2}'], ['sets-9', '{2, 4}'], ['sets-10', '5'],
+  ]);
+  assert.ok(preset);
+  for (const [id, answer] of expected) {
+    const question = preset.questions.find(item => item.id === id);
+    assert.ok(question, id);
+    assert.equal(question.options[question.correct], answer, id);
   }
 });
 

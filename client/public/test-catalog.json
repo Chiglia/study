@@ -522,6 +522,22 @@
       ]
     },
     {
+      "id": "sets",
+      "name": "Insiemi",
+      "questions": [
+        { "id": "sets-1", "text": "Se A = {1, 2, 3}, quale affermazione è vera?", "options": ["2 ∈ A", "4 ∈ A", "1 ∉ A", "3 ∉ A"], "correct": 0, "category": "Scienze" },
+        { "id": "sets-2", "text": "Quale insieme contiene gli stessi elementi di {1, 2, 3}?", "options": ["{1, 2}", "{3, 1, 2}", "{1, 2, 4}", "{1, 2, 3, 4}"], "correct": 1, "category": "Scienze" },
+        { "id": "sets-3", "text": "Se U = {1, 2, 3, 4, 5, 6}, quali sono gli elementi pari di U?", "options": ["{1, 3, 5}", "{2, 4}", "{2, 4, 6}", "{1, 2, 3}"], "correct": 2, "category": "Scienze" },
+        { "id": "sets-4", "text": "Quale insieme è un sottoinsieme di {1, 2, 3}?", "options": ["{2, 4}", "{4}", "{1, 3, 4}", "{1, 3}"], "correct": 3, "category": "Scienze" },
+        { "id": "sets-5", "text": "Quanti elementi contiene l'insieme vuoto ∅?", "options": ["Nessuno", "Uno", "Due", "Infiniti"], "correct": 0, "category": "Scienze" },
+        { "id": "sets-6", "text": "Se A = {1, 2, 3} e B = {3, 4, 5}, quanto vale A ∩ B?", "options": ["{1, 2}", "{3}", "{4, 5}", "{1, 2, 3, 4, 5}"], "correct": 1, "category": "Scienze" },
+        { "id": "sets-7", "text": "Se A = {1, 2, 3} e B = {3, 4, 5}, quanto vale A ∪ B?", "options": ["{3}", "{1, 2, 4, 5}", "{1, 2, 3, 4, 5}", "{1, 2, 3}"], "correct": 2, "category": "Scienze" },
+        { "id": "sets-8", "text": "Se A = {1, 2, 3} e B = {3, 4, 5}, quanto vale A \\ B?", "options": ["{3}", "{4, 5}", "{1, 2, 3, 4, 5}", "{1, 2}"], "correct": 3, "category": "Scienze" },
+        { "id": "sets-9", "text": "Se U = {1, 2, 3, 4} e A = {1, 3}, qual è il complementare U \\ A?", "options": ["{2, 4}", "{1, 3}", "{1, 2, 3, 4}", "∅"], "correct": 0, "category": "Scienze" },
+        { "id": "sets-10", "text": "Se |A| = 3, |B| = 3 e |A ∩ B| = 1, quanti elementi ha A ∪ B?", "options": ["4", "5", "6", "7"], "correct": 1, "category": "Scienze" }
+      ]
+    },
+    {
       "id": "frazioni",
       "name": "Frazioni",
       "questions": [

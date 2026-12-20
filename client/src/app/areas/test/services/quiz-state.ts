@@ -1,4 +1,5 @@
 import type { Question, QuizData, QuizSession } from './quiz.models';
+import { shuffle } from '../../../services/array.utils.ts';
 
 export const MAX_QUESTIONS_PER_PAGE = 20;
 
@@ -7,14 +8,6 @@ interface SessionOptions {
   randomizeAnswers?: boolean;
   questionsPerPage?: number | 'all';
   random?: () => number;
-}
-
-function shuffle<T>(items: T[], random: () => number): T[] {
-  for (let i = items.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1));
-    [items[i], items[j]] = [items[j], items[i]];
-  }
-  return items;
 }
 
 export function createSession(questions: Question[], options: SessionOptions = {}): QuizSession {

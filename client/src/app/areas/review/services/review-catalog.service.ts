@@ -1,10 +1,12 @@
-import { Injectable, signal } from '@angular/core';
+import { computed, Injectable, signal } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
 import { parseReviewCatalog, ReviewPreset } from './review-import';
+import { indexReviewLessons } from './review-search.utils';
 
 @Injectable({ providedIn: 'root' })
 export class ReviewCatalogService {
   readonly lessons = signal<ReviewPreset[]>([]);
+  readonly searchIndex = computed(() => indexReviewLessons(this.lessons()));
   readonly loading = signal(false);
   readonly error = signal(false);
   private loaded = false;

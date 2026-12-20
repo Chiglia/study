@@ -55,7 +55,7 @@ test('catalogo e modello pubblici rispettano lo schema documentale', async () =>
   const quizCatalog = JSON.parse(await readFile(
     new URL('../public/test-catalog.json', import.meta.url), 'utf8',
   ));
-  assert.equal(catalog.length, 13);
+  assert.equal(catalog.length, 14);
   assert.equal(catalog.find(item => item.id === 'fractions').testId, 'frazioni');
   assert.ok(catalog.every(lesson => lesson.testId && quizCatalog.tests.some(test =>
     test.id === lesson.testId && test.questions.length >= 10)));
@@ -66,10 +66,10 @@ test('catalogo e modello pubblici rispettano lo schema documentale', async () =>
     .reduce((length, block) => length + block.text.length, 0) >= 2000));
   assert.ok(catalog.every(item => {
     const steps = groupLessonSteps(item.title, item.blocks);
-    const exerciseSteps = steps.filter(step =>
-      step.blocks.some(block => block.block.type === 'exercise')).length;
-    return steps.length >= 7 && exerciseSteps >= (item.id === 'fractions' ? 3 : 4)
-      && exerciseSteps <= 6 && exerciseSteps < steps.length;
+    const activitySteps = steps.filter(step =>
+      step.blocks.some(({ block }) => block.type === 'exercise' || block.type === 'reflection')).length;
+    return steps.length >= 7 && activitySteps >= (item.id === 'fractions' ? 3 : 4)
+      && activitySteps <= 6 && activitySteps < steps.length;
   }));
   assert.ok(catalog.every(item => ['image', 'mindmap', 'chart'].every(type =>
     item.blocks.some(block => block.type === type))));
@@ -77,7 +77,7 @@ test('catalogo e modello pubblici rispettano lo schema documentale', async () =>
     'Matematica', 'Fisica', 'Chimica', 'Informatica', 'Biologia', 'Geografia',
   ]));
   assert.deepEqual(new Set(catalog.filter(item => item.subject === 'Matematica').map(item => item.topic)), new Set([
-    'Frazioni', 'Equazioni di primo grado',
+    'Insiemi', 'Frazioni', 'Equazioni di primo grado',
   ]));
   assert.deepEqual(new Set(catalog.filter(item => item.subject === 'Fisica').map(item => item.topic)), new Set([
     'Moto rettilineo uniforme', 'Leggi di Newton',
