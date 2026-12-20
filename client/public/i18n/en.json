@@ -79,7 +79,18 @@
     "openSubject": "Explore {{name}}",
     "explore": "Explore",
     "backToSubjects": "All subjects",
+    "subjectNotFoundTitle": "Subject not found",
+    "subjectNotFoundDescription": "The requested subject is not in the catalog.",
     "topicsEyebrow": "CHOOSE A TOPIC",
+    "subjectIntroductions": {
+      "geography": "From landscapes to climate, discover the forces that shape our planet and the connections that make it unique.",
+      "biology": "Step into the world of life, from cells to DNA, and discover how each small piece belongs to a bigger story.",
+      "computer-science": "Bring ideas to life with code and discover the logic behind the technology we use every day.",
+      "mathematics": "Explore patterns, numbers, and relationships: each concept is a new tool for understanding the world.",
+      "physics": "From motion to forces, discover the ideas that explain how the world around you works.",
+      "chemistry": "Explore atoms and bonds to discover how matter comes together, changes, and shapes everything around us.",
+      "general": "Follow your curiosity: choose a topic and discover a new idea, one step at a time."
+    },
     "startLesson": "Start lesson",
     "startNamedLesson": "Start lesson: {{name}}",
     "searchLessons": "Search lessons",

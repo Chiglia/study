@@ -3,6 +3,7 @@ import { parseReviewDocumentDraft } from './review.models.ts';
 
 export interface ReviewPreset extends ReviewDocumentDraft {
   id: string;
+  subjectId: string;
   topic: string;
   testId?: string;
 }
@@ -25,6 +26,8 @@ export function parseReviewCatalog(value: unknown, language = 'it'): ReviewPrese
   }
   const presets = value['documents'].map((item: unknown): ReviewPreset => {
     if (!isRecord(item) || typeof item['id'] !== 'string' || !item['id'].trim()
+      || item['subjectId'] !== undefined && (typeof item['subjectId'] !== 'string'
+        || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item['subjectId']))
       || item['topic'] !== undefined && (typeof item['topic'] !== 'string'
         || !item['topic'].trim() || item['topic'].length > 60)
       || item['testId'] !== undefined && (typeof item['testId'] !== 'string'
@@ -45,7 +48,8 @@ export function parseReviewCatalog(value: unknown, language = 'it'): ReviewPrese
     }
     const draft = parseReviewDocumentDraft(localizedItem);
     return {
-      ...draft, id: item['id'].trim(),
+      ...draft, id: item['id'].trim(), subjectId: typeof item['subjectId'] === 'string'
+        ? item['subjectId'] : legacySubjectId(item['subject']),
       topic: typeof localizedItem['topic'] === 'string' ? localizedItem['topic'].trim() : draft.title,
       ...(typeof item['testId'] === 'string' ? { testId: item['testId'].trim() } : {}),
     };
@@ -53,7 +57,19 @@ export function parseReviewCatalog(value: unknown, language = 'it'): ReviewPrese
   if (new Set(presets.map(item => item.id)).size !== presets.length) {
     throw new Error('Duplicate review preset id');
   }
+  const subjects = new Map<string, string>();
+  for (const preset of presets) {
+    const name = subjects.get(preset.subjectId);
+    if (name !== undefined && name !== preset.subject) throw new Error('Conflicting review subject id');
+    subjects.set(preset.subjectId, preset.subject);
+  }
   return presets;
+}
+
+function legacySubjectId(value: unknown): string {
+  if (typeof value !== 'string') throw new Error('Invalid review subject');
+  return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '') || 'general';
 }
 
 function parseDocuments(values: unknown[]): ReviewDocumentDraft[] {

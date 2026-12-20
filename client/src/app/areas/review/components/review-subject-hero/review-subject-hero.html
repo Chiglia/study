@@ -1,0 +1,15 @@
+<ng-container *transloco="let t">
+  <div class="relative mb-6 grid min-h-[190px] grid-cols-[minmax(0,1fr)_110px] overflow-hidden rounded-3xl text-white shadow-sm sm:grid-cols-[minmax(0,1fr)_minmax(190px,28%)]"
+    [style.background]="'linear-gradient(115deg, ' + theme().accent + ', ' + theme().shade + ')'">
+    <div class="relative z-10 py-6 pl-5 sm:py-8 sm:pl-8">
+      <span class="inline-flex max-w-full items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-[10px] font-bold tracking-[1.3px] text-white/90">
+        <i [class]="icon()" aria-hidden="true"></i>{{ t('reviewStudio.topicsEyebrow') }}
+      </span>
+      <h2 id="selected-subject-title" class="mb-2 mt-4 text-[clamp(25px,3vw,34px)] font-bold leading-tight [overflow-wrap:anywhere]">{{ subject() }}</h2>
+      <p class="mb-0 max-w-[570px] text-sm leading-6 text-white/85">{{ t('reviewStudio.subjectIntroductions.' + theme().key) }}</p>
+    </div>
+    <div aria-hidden="true" class="relative flex items-center justify-end overflow-hidden">
+      <img [src]="artwork()" alt="" class="aspect-[6/5] w-[135px] max-w-none shrink-0 opacity-90 [filter:invert(1)_hue-rotate(180deg)_brightness(1.5)] [mask-image:radial-gradient(ellipse_at_center,black_45%,transparent_75%)] sm:w-[260px] sm:[mask-image:none]">
+    </div>
+  </div>
+</ng-container>

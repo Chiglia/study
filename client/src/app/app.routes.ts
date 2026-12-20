@@ -14,6 +14,7 @@ export const routes: Routes = [
             { path: '', loadComponent: () => import('./areas/review/pages/review/review').then(m => m.Review) },
             { path: 'new', loadComponent: () => import('./areas/review/pages/document-editor/review-document-editor').then(m => m.ReviewDocumentEditor) },
             { path: 'lesson/:id', loadComponent: () => import('./areas/review/pages/lesson/review-lesson').then(m => m.ReviewLesson) },
+            { path: 'subject/:subjectId', loadComponent: () => import('./areas/review/pages/subject/review-subject').then(m => m.ReviewSubject) },
             { path: ':id', loadComponent: () => import('./areas/review/pages/document-editor/review-document-editor').then(m => m.ReviewDocumentEditor) },
         ],
     },

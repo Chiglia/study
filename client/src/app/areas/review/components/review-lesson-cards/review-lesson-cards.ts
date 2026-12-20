@@ -11,6 +11,7 @@ import { reviewBlockText } from '../../services/review-search.utils';
 export class ReviewLessonCards {
   readonly lessons = input.required<ReviewPreset[]>();
   readonly showSubject = input(false);
+  readonly accent = input<string | null>(null);
   readonly start = output<ReviewPreset>();
   readonly page = signal(0);
   readonly pageSize = 12;

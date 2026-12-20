@@ -79,7 +79,18 @@
     "openSubject": "Esplora {{name}}",
     "explore": "Esplora",
     "backToSubjects": "Tutte le materie",
+    "subjectNotFoundTitle": "Materia non trovata",
+    "subjectNotFoundDescription": "La materia richiesta non è presente nel catalogo.",
     "topicsEyebrow": "SCEGLI UN ARGOMENTO",
+    "subjectIntroductions": {
+      "geography": "Dai paesaggi al clima: scopri le forze che modellano il nostro pianeta e le connessioni che lo rendono unico.",
+      "biology": "Entra nel mondo della vita, dalle cellule al DNA, e scopri come ogni piccolo elemento fa parte di una storia più grande.",
+      "computer-science": "Dai forma alle idee con il codice e scopri la logica nascosta dietro le tecnologie che usiamo ogni giorno.",
+      "mathematics": "Esplora schemi, numeri e relazioni: ogni concetto è un nuovo strumento per comprendere il mondo.",
+      "physics": "Dal movimento alle forze, scopri le idee che spiegano come funziona il mondo intorno a te.",
+      "chemistry": "Esplora atomi e legami per scoprire come la materia si unisce, cambia e dà forma a tutto ciò che ci circonda.",
+      "general": "Segui la tua curiosità: scegli un argomento e scopri un'idea nuova, un passo alla volta."
+    },
     "startLesson": "Inizia la lezione",
     "startNamedLesson": "Inizia la lezione: {{name}}",
     "searchLessons": "Cerca lezioni",

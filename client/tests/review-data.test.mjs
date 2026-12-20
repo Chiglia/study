@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { parseReviewDocument, parseReviewDocumentDraft, scheduleReview } from '../src/app/areas/review/services/review.models.ts';
 import { parseReviewCatalog } from '../src/app/areas/review/services/review-import.ts';
 import { parseReviewLibrary } from '../src/app/areas/review/services/review-library.ts';
-import { reviewSubjectArtwork, reviewSubjectIcon } from '../src/app/areas/review/services/review-subject.utils.ts';
+import { reviewSubjectArtwork, reviewSubjectIcon, reviewSubjectTheme } from '../src/app/areas/review/services/review-subject.utils.ts';
 import { parseReviewPoints, reviewChartBars } from '../src/app/areas/review/pages/document-editor/review-document-editor.utils.ts';
 import { groupLessonSteps } from '../src/app/areas/review/pages/lesson/review-lesson.utils.ts';
 
@@ -40,6 +40,17 @@ test('associa illustrazioni ai macro argomenti nelle due lingue e usa un fallbac
   const fallback = reviewSubjectArtwork('Argomento sconosciuto');
   assert.equal(fallback, 'review-assets/subject-general.svg');
   assert.ok(existsSync(new URL(`../public/${fallback}`, import.meta.url)));
+});
+
+test('ogni materia dispone di un tema e di una presentazione localizzata', () => {
+  const subjects = ['Geografia', 'Biologia', 'Informatica', 'Matematica', 'Fisica', 'Chimica', 'Sconosciuta'];
+  const themes = subjects.map(reviewSubjectTheme);
+  assert.equal(new Set(themes.map(theme => theme.key)).size, subjects.length);
+  assert.equal(new Set(themes.map(theme => theme.accent)).size, subjects.length);
+  for (const language of ['it', 'en']) {
+    const translations = JSON.parse(readFileSync(new URL(`../public/i18n/${language}.json`, import.meta.url), 'utf8'));
+    for (const theme of themes) assert.ok(translations.reviewStudio.subjectIntroductions[theme.key]);
+  }
 });
 
 test('valida documenti composti da blocchi e rifiuta contenuti non validi', () => {

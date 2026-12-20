@@ -74,13 +74,16 @@
         </button>
       </section>
     } @else {
+      <div class="mb-5">
+        <span class="text-[10px] font-bold tracking-[1.3px] text-[var(--purple)]">{{ t('reviewStudio.subjectsEyebrow') }}</span>
+        <h2 id="subjects-title" class="mb-1 mt-1 text-2xl font-bold">{{ t('reviewStudio.subjectsTitle') }}</h2>
+        <p class="m-0 text-sm text-[var(--muted)]">{{ t('reviewStudio.subjectsDescription') }}</p>
+      </div>
       <div class="mb-6">
-        <label for="guided-lesson-search" class="mb-2 block text-sm font-semibold">
-          {{ selectedSubject() ? t('reviewStudio.searchInSubject', {name: selectedSubject()}) : t('reviewStudio.searchLessons') }}
-        </label>
         <div class="flex flex-wrap gap-2">
           <div class="min-w-0 flex-1">
             <input pInputText id="guided-lesson-search" type="search" class="w-full"
+              [attr.aria-label]="t('reviewStudio.searchLessons')"
               [placeholder]="t('reviewStudio.searchLessonsPlaceholder')" [ngModel]="lessonSearch()" (ngModelChange)="lessonSearch.set($event)">
           </div>
           @if (lessonSearch()) {
@@ -88,38 +91,17 @@
           }
         </div>
       </div>
-      @if (selectedSubject(); as activeSubject) {
-        <section class="mb-9" aria-labelledby="selected-subject-title">
-          <button type="button" class="mb-5 inline-flex items-center gap-2 text-sm font-semibold text-[var(--muted)] hover:text-[var(--purple)]" (click)="selectedSubjectId.set(null)">
-            <i class="pi pi-arrow-left" aria-hidden="true"></i>{{ t('reviewStudio.backToSubjects') }}
-          </button>
-          <div class="mb-5 flex items-center gap-4">
-            <span class="grid size-14 place-items-center rounded-full border border-[var(--review-active-color)] bg-[var(--review-active-background)] text-2xl text-[var(--review-active-color)]">
-              <i [class]="subjectIcon(activeSubject)" aria-hidden="true"></i>
-            </span>
-            <div>
-              <span class="text-[10px] font-bold tracking-[1.3px] text-[var(--purple)]">{{ t('reviewStudio.topicsEyebrow') }}</span>
-              <h2 id="selected-subject-title" class="mb-0 mt-1 text-2xl font-bold">{{ activeSubject }}</h2>
-            </div>
-          </div>
-          <app-review-lesson-cards [lessons]="filteredLessons()" (start)="startLesson($event)" />
-        </section>
-      } @else if (lessonSearch().trim()) {
+      @if (lessonSearch().trim()) {
         <section class="mb-9" aria-labelledby="lesson-search-results">
           <h2 id="lesson-search-results" class="mb-4 text-2xl font-bold">{{ t('reviewStudio.lessonResults') }}</h2>
           <app-review-lesson-cards [lessons]="filteredLessons()" [showSubject]="true" (start)="startLesson($event)" />
         </section>
       } @else {
         <section class="mb-9" aria-labelledby="subjects-title">
-          <div class="mb-5">
-            <span class="text-[10px] font-bold tracking-[1.3px] text-[var(--purple)]">{{ t('reviewStudio.subjectsEyebrow') }}</span>
-            <h2 id="subjects-title" class="mb-1 mt-1 text-2xl font-bold">{{ t('reviewStudio.subjectsTitle') }}</h2>
-            <p class="m-0 text-sm text-[var(--muted)]">{{ t('reviewStudio.subjectsDescription') }}</p>
-          </div>
           <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,max(220px,calc((100%_-_2rem)/3))),1fr))] gap-4">
-            @for (subject of subjects(); track subject.name) {
-              <button type="button" class="group relative flex min-h-[150px] items-start gap-4 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--review-surface)] p-5 text-left transition hover:-translate-y-0.5 hover:border-[#c5b1e4] hover:shadow-md focus-visible:outline-2 focus-visible:outline-[var(--purple)]"
-                (click)="selectedSubjectId.set(subject.lessons[0].id)" [attr.aria-label]="t('reviewStudio.openSubject', {name: subject.name})">
+            @for (subject of subjects(); track subject.id) {
+              <a class="group relative flex min-h-[150px] items-start gap-4 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--review-surface)] p-5 text-left text-[var(--ink)] no-underline transition hover:-translate-y-0.5 hover:border-[#c5b1e4] hover:shadow-md focus-visible:outline-2 focus-visible:outline-[var(--purple)]"
+                [routerLink]="['/review/subject', subject.id]" [attr.aria-label]="t('reviewStudio.openSubject', {name: subject.name})">
                 <img [src]="subjectArtwork(subject.name)" alt="" aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-0 aspect-[6/5] h-full w-auto max-w-none opacity-80 [.my-app-dark_&]:opacity-100 [.my-app-dark_&]:[filter:invert(1)_hue-rotate(180deg)_brightness(1.5)]">
                 <span aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--review-surface)_60%,transparent_100%)]"></span>
                 <span class="relative grid size-12 shrink-0 place-items-center rounded-full border border-[var(--review-active-color)] bg-[var(--review-active-background)] text-xl text-[var(--review-active-color)]">
@@ -132,7 +114,7 @@
                   </span>
                   <span class="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[var(--purple)]">{{ t('reviewStudio.explore') }} <i class="pi pi-arrow-right text-[10px] transition group-hover:translate-x-1" aria-hidden="true"></i></span>
                 </span>
-              </button>
+              </a>
             }
           </div>
         </section>

@@ -36,9 +36,6 @@ export class Review {
   readonly catalogError = this.catalogStore.error;
   readonly subjectIcon = reviewSubjectIcon;
   readonly subjectArtwork = reviewSubjectArtwork;
-  readonly selectedSubjectId = signal<string | null>(null);
-  readonly selectedSubject = computed(() =>
-    this.catalog().find(lesson => lesson.id === this.selectedSubjectId())?.subject ?? null);
   readonly showDiscardConfirmation = signal(false);
   readonly incompleteLessonTitle = computed(() => {
     const id = this.sessionStore.activeSession()?.lessonId;
@@ -59,14 +56,16 @@ export class Review {
     : 'Progress on this unfinished lesson will be deleted.');
   readonly cancelLabel = computed(() => this.language() === 'it' ? 'Annulla' : 'Cancel');
   readonly subjects = computed(() => {
-    const groups = new Map<string, ReviewPreset[]>();
+    const groups = new Map<string, { id: string; name: string; lessons: ReviewPreset[] }>();
     for (const lesson of this.catalog()) {
-      groups.set(lesson.subject, [...(groups.get(lesson.subject) ?? []), lesson]);
+      const group = groups.get(lesson.subjectId) ?? { id: lesson.subjectId, name: lesson.subject, lessons: [] };
+      group.lessons.push(lesson);
+      groups.set(lesson.subjectId, group);
     }
-    return [...groups].map(([name, lessons]) => ({ name, lessons }));
+    return [...groups.values()];
   });
   readonly filteredLessons = computed(() =>
-    findReviewLessons(this.catalogStore.searchIndex(), this.lessonSearch(), this.selectedSubject()));
+    findReviewLessons(this.catalogStore.searchIndex(), this.lessonSearch()));
   readonly filteredDocuments = computed(() => {
     const query = this.search().trim().toLocaleLowerCase();
     return this.store.documents()
