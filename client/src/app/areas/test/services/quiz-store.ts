@@ -6,6 +6,8 @@ import { TranslocoService } from '@jsverse/transloco';
 import { translateError } from './translate-error';
 import { estimateStorage } from './storage-capacity';
 import { mergeTests } from './merge-tests';
+import { ReviewCatalogService } from '../../review/services/review-catalog.service';
+import { normalizeCategories } from './quiz-categories';
 import {
   activeCollection, deleteCollection, emptyLibrary, parseLibrary,
   recentCollections, saveCollection, selectCollection, updateCollection,
@@ -14,10 +16,13 @@ import {
 @Injectable({ providedIn: 'root' })
 export class QuizStore {
   private readonly transloco = inject(TranslocoService);
+  private readonly reviewCatalog = inject(ReviewCatalogService);
   private readonly key = 'quizflow.data.v1';
   private readonly data = signal<QuizLibrary>(emptyLibrary());
   readonly error = signal('');
   readonly blocked = signal(false);
+  readonly categoriesLoading = this.reviewCatalog.loading;
+  readonly categoriesError = this.reviewCatalog.error;
   readonly collections = computed(() => this.data().collections);
   readonly active = computed(() => this.collections().length ? activeCollection(this.data()) : null);
   readonly recent = computed(() => recentCollections(this.collections()));
@@ -46,6 +51,15 @@ export class QuizStore {
       console.error('QuizFlow: lettura localStorage non riuscita', error);
       this.error.set(this.transloco.translate('errors.storageRead'));
       this.blocked.set(true);
+    }
+    void this.loadCategories();
+  }
+
+  async loadCategories(retry = false): Promise<void> {
+    await this.reviewCatalog.load(retry);
+    if (!this.categoriesError() && !this.blocked()) {
+      const normalized = normalizeCategories(this.data(), this.reviewCatalog.baseLessons());
+      if (normalized !== this.data()) this.persist(normalized);
     }
   }
 
@@ -157,6 +171,9 @@ export class QuizStore {
 
   private persist(data: QuizLibrary): boolean {
     if (this.blocked()) return false;
+    if (this.reviewCatalog.baseLessons().length) {
+      data = normalizeCategories(data, this.reviewCatalog.baseLessons());
+    }
     try {
       localStorage.setItem(this.key, JSON.stringify(data));
       this.data.set(data);

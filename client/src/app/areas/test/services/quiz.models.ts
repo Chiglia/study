@@ -1,5 +1,3 @@
-export const categories = ['Generale', 'Scienze', 'Storia', 'Tecnologia', 'Lingue', 'Altro'];
-
 export interface Question {
   id: string;
   text: string;

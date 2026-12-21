@@ -45,6 +45,8 @@ Il catalogo si trova in [public/test-catalog.json](public/test-catalog.json) ed 
 
 Ogni domanda contiene `id` univoco nel test, `text`, `category`, da 2 a 6 stringhe in `options` e `correct`, indice della risposta corretta a partire da zero. Sessioni e risultati non appartengono al catalogo: ogni importazione parte senza avanzamento. Il catalogo viene validato prima dell'importazione e una scrittura locale fallita non modifica la raccolta.
 
+La `category` usa il `subjectId` della materia nel catalogo di ripasso, oppure `Generale` per i test senza materia associata. Le categorie precedenti vengono aggiornate usando un collegamento univoco alla lezione; quelle non riconoscibili diventano `Generale`.
+
 ## Materie di ripasso
 
 Le lezioni in [public/review-catalog.json](public/review-catalog.json) condividono un `subjectId` stabile per ogni materia, indipendente dal nome tradotto. Usare lettere minuscole, numeri e trattini; l'identificativo determina l'URL `/review/subject/:subjectId`. I cataloghi precedenti senza `subjectId` ricavano un identificativo dal nome originale della materia.
@@ -52,6 +54,8 @@ Le lezioni in [public/review-catalog.json](public/review-catalog.json) condivido
 ## Importare un test personale
 
 Dalla dashboard (**Importa > Da file**), seleziona un JSON basato sul modello `public/test-template.json`. Ogni domanda richiede `text`, `category`, da 2 a 6 `options` e `correct` (indice da zero). Gli identificativi vengono generati automaticamente; i nomi già presenti ricevono un suffisso numerico.
+
+Per `category` usa `Generale`, un `subjectId` del catalogo di ripasso o il nome italiano della materia. Le categorie non riconosciute vengono importate come `Generale`.
 
 Puoi anche scaricare il modello [PDF di esempio](public/test-template.pdf) dalla finestra di importazione e usarlo come riferimento. Il PDF deve avere domande numerate e risposte contrassegnate `a.`, `b.`, `c.`, `d.`: la risposta corretta deve essere in grassetto. Il nome del file diventa il nome del test e le domande sono importate nell'ordine del documento, senza numeri o lettere iniziali, nella categoria Generale. Sono escluse le domande con meno di due risposte o senza una sola risposta in grassetto; prima di confermare viene mostrato il conteggio. Il PDF deve contenere testo selezionabile: i documenti composti solo da immagini non sono supportati.
 

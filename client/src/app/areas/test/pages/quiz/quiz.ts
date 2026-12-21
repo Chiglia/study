@@ -6,11 +6,11 @@ import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
 import { MessageModule } from 'primeng/message';
 import { ProgressBarModule } from 'primeng/progressbar';
-import { TagModule } from 'primeng/tag';
 import { QuizStore } from '../../services/quiz-store';
 import { pageSize } from '../../services/quiz-state';
-import { categories } from '../../services/quiz.models';
 import { ReviewCatalogService } from '../../../review/services/review-catalog.service';
+import { reviewSubjectIcon } from '../../../review/services/review-subject.utils';
+import { categoryName } from '../../services/quiz-categories';
 import { linkedLessonId } from './quiz-review.utils';
 
 @Component({
@@ -23,7 +23,6 @@ import { linkedLessonId } from './quiz-review.utils';
     CardModule,
     MessageModule,
     ProgressBarModule,
-    TagModule,
   ],
   templateUrl: './quiz.html',
   styleUrls: ['./quiz.css', './quiz-result.css'],
@@ -37,17 +36,16 @@ export class Quiz {
   private readonly wrongFeedbackIndexes = new Map<string, number>();
   private readonly wrongFeedbackCount = 6;
   private readonly resultMessageIndexes = new Map<string, number>();
-  readonly categories = categories;
+  readonly subjectIcon = reviewSubjectIcon;
+  subjectName(category: string): string {
+    return categoryName(category, this.reviewCatalog.lessons(), this.transloco.translate('categories.Generale'));
+  }
   readonly visibleQuestions = computed(() => {
     const session = this.store.session();
     if (!session) return [];
     return session.queue.slice(0, pageSize(session))
       .map(id => session.questions.find(question => question.id === id))
       .filter(question => question !== undefined);
-  });
-  readonly remaining = computed(() => {
-    const session = this.store.session();
-    return session ? session.questions.length - Object.keys(session.answers).length : 0;
   });
   readonly reviewEnd = signal<number | null>(null);
   readonly reviewableQuestions = computed(() => {

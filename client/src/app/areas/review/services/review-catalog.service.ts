@@ -6,6 +6,7 @@ import { indexReviewLessons } from './review-search.utils';
 @Injectable({ providedIn: 'root' })
 export class ReviewCatalogService {
   readonly lessons = signal<ReviewPreset[]>([]);
+  readonly baseLessons = signal<ReviewPreset[]>([]);
   readonly searchIndex = computed(() => indexReviewLessons(this.lessons()));
   readonly loading = signal(false);
   readonly error = signal(false);
@@ -43,6 +44,7 @@ export class ReviewCatalogService {
       if (!response.ok) throw new Error('Review catalog request failed');
       const catalogData: unknown = await response.json();
       const lessons = parseReviewCatalog(catalogData, this.transloco.getActiveLang());
+      this.baseLessons.set(parseReviewCatalog(catalogData, 'it'));
       this.catalogData = catalogData;
       this.lessons.set(lessons);
       this.loaded = true;

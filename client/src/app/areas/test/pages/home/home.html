@@ -1,4 +1,5 @@
 <ng-container *transloco="let t">
+  @if (store.categoriesError()) { <p class="mb-4 text-sm text-red-700" role="alert">{{ t('reviewStudio.catalogError') }} <button type="button" class="underline" (click)="store.loadCategories(true)">{{ t('reviewStudio.retry') }}</button></p> }
   <section class="relative mb-[29px] flex items-center justify-between gap-5 flex-wrap min-[1201px]:flex-nowrap max-md:mb-[23px]">
     <div class="min-w-0">
       <h1 class="m-0 break-words text-[clamp(24px,2.2vw,33px)] font-[750] tracking-[-1.1px] max-md:text-[26px]">
@@ -144,7 +145,7 @@
             <div class="min-w-0 flex-1 max-md:basis-[calc(100%-45px)]">
               <h3 class="mb-[7px] mt-0 break-words text-xs font-[550]">{{ question.text }}</h3>
             </div>
-            <p-tag styleClass="category-pill min-w-[75px] px-[9px] py-[5px] text-[9px] max-md:ml-10" severity="secondary" [value]="categories.includes(question.category) ? t('categories.' + question.category) : question.category" />
+            <p-tag styleClass="category-pill min-w-[75px] px-[9px] py-[5px] text-[9px] max-md:ml-10" severity="secondary" [value]="categoryLabel(question.category)" />
             <div class="row-actions flex w-[83px] justify-end gap-[5px] max-md:ml-auto">
               <button pButton [text]="true" severity="secondary" icon="pi pi-pencil" [attr.aria-label]="t('home.editQuestion', {text: question.text})" (click)="edit(question)" [disabled]="store.blocked()"></button>
               <button pButton [text]="true" severity="danger" class="delete-button" icon="pi pi-trash" [attr.aria-label]="t('home.deleteQuestion', {text: question.text})" (click)="deleting.set(question)" [disabled]="store.blocked()"></button>

@@ -2,8 +2,10 @@ import { Component, computed, inject, input, OnInit, output } from '@angular/cor
 import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
-import { categories, Question } from '../../services/quiz.models';
+import { Question } from '../../services/quiz.models';
 import { QuizStore } from '../../services/quiz-store';
+import { ReviewCatalogService } from '../../../review/services/review-catalog.service';
+import { GENERAL_CATEGORY, reviewCategories } from '../../services/quiz-categories';
 import { ModalFocus } from '../../../../services/modal-focus';
 import { SelectModule } from 'primeng/select';
 
@@ -18,19 +20,17 @@ export class QuestionEditor implements OnInit {
   readonly closed = output<void>();
   readonly store = inject(QuizStore);
   private readonly transloco = inject(TranslocoService);
+  private readonly reviewCatalog = inject(ReviewCatalogService);
   private readonly activeLang = toSignal(this.transloco.langChanges$, {
     initialValue: this.transloco.getActiveLang(),
   });
-  readonly categories = categories;
   readonly categoryOptions = computed(() => {
     this.activeLang();
-    return categories.map(value => ({
-      value,
-      label: this.transloco.translate(`categories.${value}`),
-    }));
+    return [{ value: GENERAL_CATEGORY, label: this.transloco.translate('categories.Generale') },
+      ...reviewCategories(this.reviewCatalog.lessons())];
   });
   text = '';
-  category = 'Generale';
+  category = GENERAL_CATEGORY;
   options = ['', '', '', ''];
   correct = -1;
   submitted = false;

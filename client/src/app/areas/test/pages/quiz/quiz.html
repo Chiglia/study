@@ -7,8 +7,8 @@
       }
     </div>
     <h1 class="my-3 text-[clamp(24px,2.4vw,33px)] tracking-[-1px] max-md:text-[26px]">{{ store.active()?.name }}</h1>
-    <p class="text-[13px] leading-[1.7] text-[var(--muted)]">{{ t('quiz.description') }}</p>
   </div>
+  @if (store.categoriesError()) { <p class="mb-4 text-sm text-red-700" role="alert">{{ t('reviewStudio.catalogError') }} <button type="button" class="underline" (click)="store.loadCategories(true)">{{ t('reviewStudio.retry') }}</button></p> }
 
   @if (store.session(); as session) {
     @if (displayedQuestions().length) {
@@ -33,11 +33,12 @@
 
         @for (question of displayedQuestions(); track question.id) {
           <p-card class="test-card block">
-            <div class="flex items-center justify-between gap-3 text-[10px] text-[#a297b0]">
-              <p-tag severity="secondary" [value]="categories.includes(question.category) ? t('categories.' + question.category) : question.category" />
-              <span>{{ t('quiz.remaining', {count: remaining()}) }}</span>
+            <div class="mb-2 flex items-start gap-4">
+              <h2 class="m-0 min-w-0 flex-1 break-words text-[25px] leading-normal tracking-[-0.5px] max-md:text-[21px]">{{ question.text }}</h2>
+              <span class="grid size-10 shrink-0 place-items-center rounded-full border border-[var(--review-active-color)] bg-[var(--review-active-background)] text-lg text-[var(--review-active-color)]" role="img" [attr.aria-label]="subjectName(question.category)" [title]="subjectName(question.category)">
+                <i [class]="subjectIcon(subjectName(question.category))" aria-hidden="true"></i>
+              </span>
             </div>
-            <h2 class="mb-2 mt-6 break-words text-[25px] leading-normal tracking-[-0.5px] max-md:text-[21px]">{{ question.text }}</h2>
             <p class="mb-[26px] mt-0 text-xs text-[var(--muted)]">{{ reviewing() ? t('quiz.reviewInstruction') : t('quiz.instruction') }}</p>
 
             <div class="grid gap-3" role="group" [attr.aria-label]="t('quiz.answerOptions')">
@@ -110,15 +111,15 @@
       [class.result-medium]="resultRange() === 'medium'"
       [class.result-high]="resultRange() === 'high'"
     >
-      <div class="result-spectacle" [class.spectacle-low]="resultRange() === 'low'" [class.spectacle-medium]="resultRange() === 'medium'" [class.spectacle-high]="resultRange() === 'high'" aria-hidden="true">
-        <div class="spectacle-burst"></div>
-        <div class="spectacle-ring"></div>
-        @if (resultRange() === 'high') {
+      @if (resultRange() === 'high') {
+        <div class="result-spectacle spectacle-high" aria-hidden="true">
+          <div class="spectacle-burst"></div>
+          <div class="spectacle-ring"></div>
           @for (particle of celebrationParticles; track particle) {
             <span class="spectacle-confetti" [style.left.%]="(particle * 37) % 100" [style.--delay]="(particle % 8) * 0.18 + 's'" [style.--drift]="((particle * 53) % 40 - 20) + 'cqw'"></span>
           }
-        }
-      </div>
+        </div>
+      }
       <div class="mx-auto mb-4 grid h-[68px] w-[68px] place-items-center rounded-full border-8 border-[#faf7fe] bg-[#ede5fa] text-[#a082c8]">
         <i
           class="text-[24px]"
@@ -128,7 +129,8 @@
           [class.pi-trophy]="resultRange() === 'high'"
         ></i>
       </div>
-      <div class="text-[clamp(64px,10vw,84px)] font-bold leading-none tracking-[-4px] text-[var(--purple)]">
+      <div class="text-[clamp(64px,10vw,84px)] font-bold leading-none tracking-[-4px]"
+        [class]="resultRange() === 'low' ? 'text-[#b95454] dark:text-[#e39b9f]' : resultRange() === 'medium' ? 'text-[#956500] dark:text-[#e6ca7d]' : 'text-[#347951] dark:text-[#9bd0b4]'">
         <span class="relative inline-block">{{ score() }}<span class="absolute left-full top-1/2 ml-2 -translate-y-1/2 text-[28px] tracking-[-1px]">%</span></span>
       </div>
       <div class="mt-3 flex gap-6 text-[13px] font-medium">
@@ -140,13 +142,15 @@
       @if (reviewLookupError()) {
         <p-message severity="warn" icon="pi pi-exclamation-triangle" class="mx-auto mt-5 block max-w-[460px]" role="alert">{{ t('quiz.reviewLookupError') }}</p-message>
       }
-      <div class="mx-auto mt-7 flex max-w-[500px] flex-col justify-center gap-3 sm:flex-row">
-        @if (result.incorrectQuestionIds?.length) {
-          <button pButton [label]="t('quiz.retryIncorrect')" (click)="store.retryIncorrect()" [disabled]="store.blocked()"></button>
+      <div class="mx-auto mt-7 flex w-full max-w-[380px] flex-col gap-2.5">
+        @if (result.correct < result.total && result.incorrectQuestionIds?.length) {
+          <button pButton class="w-full !justify-center !rounded-xl !py-3" icon="pi pi-refresh" [label]="t('quiz.retryIncorrect')" (click)="store.retryIncorrect()" [disabled]="store.blocked()"></button>
         }
-        <button pButton [outlined]="!!result.incorrectQuestionIds?.length" [label]="t('quiz.backToReview')" (click)="returnToReview()" [disabled]="reviewLoading()"></button>
+        <div class="flex w-full gap-2.5">
+          <button pButton class="min-w-0 flex-1 !justify-center !rounded-xl !px-2 !py-3" icon="pi pi-book" [outlined]="result.correct < result.total && !!result.incorrectQuestionIds?.length" [label]="t('quiz.backToReview')" (click)="returnToReview()" [disabled]="reviewLoading()"></button>
+          <a pButton [outlined]="true" severity="secondary" class="min-w-0 flex-1 !justify-center !rounded-xl !px-2 !py-3" icon="pi pi-list" [label]="t('quiz.test')" [routerLink]="['/test', store.active()?.id]"></a>
+        </div>
       </div>
-      <a pButton [text]="true" severity="secondary" class="mt-2" [label]="t('quiz.test')" [routerLink]="['/test', store.active()?.id]"></a>
       <p class="mt-3 text-[11px] text-[var(--muted)]">{{ t('quiz.lastTest', {date: (result.date | date:'dd/MM/yyyy, HH:mm')}) }}</p>
     </p-card>
   } @else {

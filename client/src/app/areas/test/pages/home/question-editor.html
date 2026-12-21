@@ -5,6 +5,8 @@
       <span class="eyebrow">{{ t('editor.eyebrow') }}</span>
       <h2 id="editor-title">{{ question() ? t('editor.editTitle') : t('editor.newTitle') }}</h2>
       <p class="muted">{{ t('editor.description') }}</p>
+      @if (store.categoriesLoading()) { <p class="option-hint" role="status">{{ t('reviewStudio.catalogLoading') }}</p> }
+      @if (store.categoriesError()) { <p class="form-error" role="alert">{{ t('reviewStudio.catalogError') }} <button type="button" class="underline" (click)="store.loadCategories(true)">{{ t('reviewStudio.retry') }}</button></p> }
       <form (ngSubmit)="save()">
         <label for="question-text">{{ t('editor.question') }} <span>*</span></label>
         <textarea id="question-text" name="text" [(ngModel)]="text" [placeholder]="t('editor.questionPlaceholder')" rows="3" maxlength="2000" required autofocus></textarea>
@@ -17,6 +19,7 @@
           optionLabel="label"
           optionValue="value"
           [(ngModel)]="category"
+          [disabled]="store.categoriesLoading() || store.categoriesError()"
           [ariaLabelledBy]="'category-label'"
           appendTo="body"
         />
@@ -35,7 +38,7 @@
         @if (submitted && !valid) { <p class="form-error" role="alert">{{ t('editor.validation') }}</p> }
         @if (store.error()) { <p class="form-error" role="alert">{{ store.error() }}</p> }
         @if (store.session()) { <p class="option-hint">{{ t('editor.sessionHint') }}</p> }
-        <div class="dialog-actions"><button type="button" class="button secondary" (click)="closed.emit()">{{ t('editor.cancel') }}</button><button type="submit" class="button primary" [disabled]="store.blocked()"><i class="pi pi-check"></i> {{ t('editor.save') }}</button></div>
+        <div class="dialog-actions"><button type="button" class="button secondary" (click)="closed.emit()">{{ t('editor.cancel') }}</button><button type="submit" class="button primary" [disabled]="store.blocked() || store.categoriesLoading() || store.categoriesError()"><i class="pi pi-check"></i> {{ t('editor.save') }}</button></div>
       </form>
     </section>
   </div>

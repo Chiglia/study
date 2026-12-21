@@ -2,6 +2,8 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { QuizStore } from '../../areas/test/services/quiz-store';
 import { CatalogTest, parseCatalog } from '../../areas/test/services/test-catalog';
+import { categoryName } from '../../areas/test/services/quiz-categories';
+import { ReviewCatalogService } from '../../areas/review/services/review-catalog.service';
 import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
@@ -15,6 +17,7 @@ import { InputTextModule } from 'primeng/inputtext';
 export class TestCatalog {
     readonly store = inject(QuizStore);
     private readonly transloco = inject(TranslocoService);
+    private readonly reviewCatalog = inject(ReviewCatalogService);
     readonly tests = signal<CatalogTest[]>([]);
     readonly query = signal('');
     readonly loading = signal(true);
@@ -24,7 +27,9 @@ export class TestCatalog {
     readonly filtered = computed(() => {
         const query = this.normalize(this.query().trim());
         return this.tests().filter(test => this.normalize([
-            test.name, ...test.questions.map(question => question.category),
+            test.name, ...test.questions.map(question => categoryName(
+                question.category, this.reviewCatalog.lessons(), this.transloco.translate('categories.Generale'),
+            )),
         ].join(' ')).includes(query));
     });
 
