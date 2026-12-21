@@ -1,6 +1,8 @@
 <ng-container *transloco="let t">
-  <button pButton severity="secondary" outlined (click)="show()" [disabled]="store.blocked()" [attr.aria-label]="t('reviewImport.open')">
-    <i class="pi pi-upload" aria-hidden="true"></i>{{ t('reviewImport.button') }}
+  <button pButton severity="secondary" outlined class="h-[50px] !w-full gap-1.5 px-4 py-0 text-xs font-semibold min-[761px]:!w-auto" (click)="show()" [disabled]="store.blocked()" [attr.aria-label]="t('reviewImport.open')">
+    <i class="pi pi-upload" aria-hidden="true"></i>
+    <span class="min-[761px]:hidden">{{ t('reviewImport.buttonShort') }}</span>
+    <span class="hidden min-[761px]:inline">{{ t('reviewImport.button') }}</span>
   </button>
   @if (message()) { <span class="max-w-[200px] text-xs text-green-700" role="status">{{ message() }}</span> }
   @if (open()) {
