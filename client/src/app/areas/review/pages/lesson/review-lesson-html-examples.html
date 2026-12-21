@@ -1,0 +1,63 @@
+<section *transloco="let t" class="grid gap-3" [attr.aria-label]="t('reviewLesson.examples')">
+  <h3 class="m-0 text-lg font-bold">{{ t('reviewLesson.examples') }}</h3>
+  <p class="m-0 text-sm text-[var(--muted)]">{{ t('reviewLesson.examplesHint') }}</p>
+  @for (example of block().examples; track $index; let index = $index) {
+    <div class="overflow-hidden rounded-xl border border-[var(--border)]">
+      <p class="m-0 border-b border-[var(--border)] bg-[var(--review-hover-background)] px-4 py-3 text-sm leading-6">
+        <code class="font-bold text-[var(--purple)]">{{ example.tag }}</code> — {{ example.note }}
+      </p>
+      <div class="grid gap-0 sm:grid-cols-2">
+        <div class="min-w-0 border-b border-[var(--border)] p-4 sm:border-b-0 sm:border-r">
+          <p class="mb-2 mt-0 text-xs font-bold uppercase text-[var(--muted)]">{{ t('reviewLesson.exampleCode') }}</p>
+          <pre class="m-0 overflow-x-auto whitespace-pre-wrap break-words text-sm"><code>{{ exampleCode(example, exampleId(index)) }}</code></pre>
+        </div>
+        <div class="min-w-0 p-4">
+          <p class="mb-2 mt-0 text-xs font-bold uppercase text-[var(--muted)]">{{ t('reviewLesson.exampleResult') }}</p>
+          @switch (example.tag) {
+            @case ('h1') { <h1 class="my-2 text-[2em] font-bold leading-tight">{{ example.text }}</h1> }
+            @case ('h2') { <h2 class="my-2 text-[1.5em] font-bold leading-tight">{{ example.text }}</h2> }
+            @case ('h3') { <h3 class="my-2 text-[1.17em] font-bold leading-tight">{{ example.text }}</h3> }
+            @case ('h4') { <h4 class="my-2 text-base font-bold">{{ example.text }}</h4> }
+            @case ('h5') { <h5 class="my-2 text-[0.83em] font-bold">{{ example.text }}</h5> }
+            @case ('h6') { <h6 class="my-2 text-[0.67em] font-bold">{{ example.text }}</h6> }
+            @case ('p') { <p class="my-2">{{ example.text }}</p> }
+            @case ('strong') { <strong class="font-bold">{{ example.text }}</strong> }
+            @case ('em') { <em class="italic">{{ example.text }}</em> }
+            @case ('button') { <button type="button" class="rounded-lg border border-[var(--border)] bg-[var(--review-hover-background)] px-3 py-2">{{ example.text }}</button> }
+            @case ('header') { <header>{{ example.text }}</header> }
+            @case ('nav') { <nav>{{ example.text }}</nav> }
+            @case ('section') { <section>{{ example.text }}</section> }
+            @case ('article') { <article>{{ example.text }}</article> }
+            @case ('footer') { <footer>{{ example.text }}</footer> }
+            @case ('div') { <div>{{ example.text }}</div> }
+            @case ('br') { <p class="my-2">{{ example.text }}<br>{{ example.detail }}</p> }
+            @case ('a') { <a href="#contatti" class="text-blue-600 underline dark:text-blue-300" (click)="$event.preventDefault()">{{ example.text }}</a> }
+            @case ('ul') { <ul class="my-2 list-disc pl-6"><li>{{ example.text }}</li><li>{{ example.detail }}</li></ul> }
+            @case ('ol') { <ol class="my-2 list-decimal pl-6"><li>{{ example.text }}</li><li>{{ example.detail }}</li></ol> }
+            @case ('img') { <img src="/review-assets/subject-computer-science.svg" [alt]="example.text" class="h-20 w-20 object-contain"> }
+            @case ('table') {
+              <table class="border-collapse text-left"><tr><th scope="col" class="border border-[var(--border)] px-3 py-1 font-bold">{{ example.text }}</th></tr>
+                <tr><td class="border border-[var(--border)] px-3 py-1">{{ example.detail }}</td></tr></table>
+            }
+            @case ('form') {
+              <form (submit)="$event.preventDefault()">
+                <label [for]="exampleId(index)" class="mb-1 block text-sm">{{ example.text }}</label>
+                <input [id]="exampleId(index)" name="email" type="email" required class="w-full rounded-lg border border-[var(--border)] bg-[var(--review-surface)] px-3 py-2">
+              </form>
+            }
+            @case ('textarea') {
+              <label [for]="exampleId(index)" class="mb-1 block text-sm">{{ example.text }}</label>
+              <textarea [id]="exampleId(index)" name="note" class="w-full rounded-lg border border-[var(--border)] bg-[var(--review-surface)] px-3 py-2"></textarea>
+            }
+            @case ('select') {
+              <label [for]="exampleId(index)" class="mb-1 block text-sm">{{ example.text }}</label>
+              <select [id]="exampleId(index)" name="choice" class="w-full rounded-lg border border-[var(--border)] bg-[var(--review-surface)] px-3 py-2">
+                <option>{{ example.detail }}</option>
+              </select>
+            }
+          }
+        </div>
+      </div>
+    </div>
+  }
+</section>

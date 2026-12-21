@@ -75,6 +75,10 @@ export class ReviewCatalog {
           return `${block.question} ${block.options.join(' ')}`;
         case 'reflection':
           return `${block.question} ${block.answer}`;
+        case 'fill-blank':
+          return `${block.question} ${block.before} ${block.after}`;
+        case 'html-examples':
+          return block.examples.map(example => `${example.tag} ${example.text} ${example.detail ?? ''} ${example.note}`).join(' ');
       }
     }).join(' ');
   }

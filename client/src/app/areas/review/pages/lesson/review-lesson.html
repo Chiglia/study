@@ -75,7 +75,6 @@
             </span>
             <h1 class="mb-0 mt-0 pr-10 text-[clamp(28px,4vw,38px)] font-bold leading-tight tracking-[-1px]">{{ current.title }}</h1>
           </div>
-
           <div class="border-b border-[var(--border)] px-8 py-5 max-sm:px-5" [attr.aria-label]="t('reviewLesson.progress')">
             <div class="relative h-6 overflow-hidden rounded-full bg-[var(--review-hover-background)]" role="progressbar"
               [attr.aria-valuenow]="stepIndex() + 1" [attr.aria-valuemin]="1" [attr.aria-valuemax]="steps().length"
@@ -93,7 +92,7 @@
             </div>
             @for (item of step.blocks; track item.index) {
               @if (item.block.type === 'paragraph') {
-                <p class="m-0 text-[15px] leading-7 text-[var(--ink)]">{{ item.block.text }}</p>
+                <p class="m-0 whitespace-pre-wrap text-[15px] leading-7 text-[var(--ink)]">{{ item.block.text }}</p>
               } @else if (item.block.type === 'image') {
                 <figure class="m-0">
                   <img [src]="item.block.src" [alt]="item.block.alt" class="mx-auto max-h-[560px] max-w-full rounded-xl object-contain dark:invert dark:hue-rotate-180">
@@ -125,6 +124,10 @@
                 </figure>
               } @else if (item.block.type === 'reflection') {
                 <app-review-lesson-reflection [block]="item.block" />
+              } @else if (item.block.type === 'fill-blank') {
+                <app-review-lesson-fill-blank [block]="item.block" [index]="item.index" [state]="fillBlank" />
+              } @else if (item.block.type === 'html-examples') {
+                <app-review-lesson-html-examples [block]="item.block" [blockIndex]="item.index" />
               } @else {
                 <section class="rounded-2xl border border-[var(--review-question-border)] bg-[var(--review-question-background)] p-5" [attr.aria-labelledby]="'exercise-question-' + item.index">
                   <span class="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[1.2px] text-[var(--purple)]">

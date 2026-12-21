@@ -5,6 +5,54 @@ import { parseReviewCatalog } from '../src/app/areas/review/services/review-impo
 import { parseReviewDocumentDraft } from '../src/app/areas/review/services/review.models.ts';
 import { groupLessonSteps, shuffleLessonAnswers } from '../src/app/areas/review/pages/lesson/review-lesson.utils.ts';
 import { findReviewLessons, indexReviewLessons } from '../src/app/areas/review/services/review-search.utils.ts';
+import { matchesFillBlank } from '../src/app/areas/review/services/review-fill-blank.ts';
+import { htmlExampleCode } from '../src/app/areas/review/services/review-html-examples.ts';
+
+test('la lezione HTML offre esempi completi e attività di completamento in entrambe le lingue', async () => {
+  const catalog = JSON.parse(await readFile(new URL('../public/review-catalog.json', import.meta.url), 'utf8'));
+  for (const language of ['it', 'en']) {
+    const lesson = parseReviewCatalog(catalog, language).find(item => item.id === 'html');
+    const steps = groupLessonSteps(lesson.title, lesson.blocks);
+    assert.equal(steps.length, 16);
+    assert.ok(lesson.blocks.filter(block => block.type === 'fill-blank').length >= 6);
+    assert.ok(lesson.blocks.some(block => block.type === 'paragraph'
+      && block.text.includes('<!doctype html>') && block.text.includes('</html>')));
+    const exampleSteps = steps.filter(step => step.blocks.some(item => item.block.type === 'html-examples'));
+    assert.ok(exampleSteps.length >= 13);
+    const headingExamples = steps[3].blocks.find(item => item.block.type === 'html-examples').block.examples;
+    assert.deepEqual(headingExamples.map(example => example.tag), ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'br']);
+  }
+});
+
+test('gli esempi HTML validano i dati e generano codice che rappresenta il risultato', () => {
+  const examples = { type: 'html-examples', examples: [
+    { tag: 'h1', text: 'Giardino & orto', note: 'Titolo' },
+    { tag: 'ul', text: 'Menta', detail: 'Salvia', note: 'Lista' },
+  ] };
+  const draft = { title: 'Esempio', subject: 'HTML', blocks: [examples] };
+  assert.deepEqual(parseReviewDocumentDraft(draft).blocks, [examples]);
+  assert.equal(htmlExampleCode(examples.examples[0]), '<h1>Giardino &amp; orto</h1>');
+  assert.equal(htmlExampleCode(examples.examples[1]), '<ul>\n  <li>Menta</li>\n  <li>Salvia</li>\n</ul>');
+  assert.equal(htmlExampleCode({ tag: 'textarea', text: 'Nota', note: 'Campo' }, 'field-1'),
+    '<label for="field-1">Nota</label>\n<textarea id="field-1" name="note"></textarea>');
+  assert.throws(() => parseReviewDocumentDraft({ ...draft, blocks: [{ ...examples, examples: [
+    { tag: 'script', text: 'x', note: 'x' },
+  ] }] }));
+  assert.throws(() => parseReviewDocumentDraft({ ...draft, blocks: [{ ...examples, examples: [
+    { tag: 'ul', text: 'x', note: 'x' },
+  ] }] }));
+});
+
+test('valida gli esercizi di completamento e confronta risposte non vuote', () => {
+  const block = { type: 'fill-blank', question: 'Completa', before: '<', after: '>', answers: ['body'], explanation: 'Il corpo.' };
+  const draft = { title: 'Esempio', subject: 'HTML', blocks: [block] };
+  assert.deepEqual(parseReviewDocumentDraft(draft).blocks, [block]);
+  assert.throws(() => parseReviewDocumentDraft({ ...draft, blocks: [{ ...block, answers: [' '] }] }));
+  assert.throws(() => parseReviewDocumentDraft({ ...draft, blocks: [{ ...block, before: 'x'.repeat(1001) }] }));
+  assert.equal(matchesFillBlank(' BODY ', block.answers), true);
+  assert.equal(matchesFillBlank(' ', block.answers), false);
+  assert.equal(matchesFillBlank('head', block.answers), false);
+});
 
 test('ogni lezione nelle due lingue alterna attività e distanzia i quiz', async () => {
   const catalog = JSON.parse(await readFile(new URL('../public/review-catalog.json', import.meta.url), 'utf8'));

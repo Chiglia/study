@@ -272,28 +272,133 @@
       "title": "HTML: struttura e contenuti del Web",
       "blocks": [
         { "type": "heading", "text": "1. Che cos'è HTML" },
-        { "type": "paragraph", "text": "Al termine della lezione saprai riconoscere la struttura di una pagina HTML e usare elementi semantici e accessibili." },
-        { "type": "paragraph", "text": "HTML, HyperText Markup Language, è il linguaggio di marcatura che descrive la struttura e il significato dei contenuti di una pagina Web. Il browser legge il documento e costruisce una rappresentazione degli elementi da mostrare. HTML non è un linguaggio di programmazione: CSS si occupa della presentazione e JavaScript aggiunge comportamenti dinamici." },
+        { "type": "paragraph", "text": "Al termine della lezione saprai creare una semplice pagina HTML con testo, immagini, collegamenti, liste e un modulo accessibile." },
+        { "type": "paragraph", "text": "HTML è un linguaggio di marcatura: descrive struttura e significato dei contenuti. Il browser legge i tag e mostra la pagina. CSS ne cura la presentazione, mentre JavaScript aggiunge interazioni." },
+        { "type": "paragraph", "text": "Pensa a una pagina come a un documento: prima scegli cosa è un titolo, un paragrafo o un collegamento; poi puoi decidere colori e dimensioni con CSS. Il codice HTML viene salvato in un file di testo con estensione .html. Qui sotto il browser interpreta un semplice paragrafo: il testo tra i tag diventa contenuto visibile." },
+        { "type": "html-examples", "examples": [
+          { "tag": "p", "text": "Benvenuto nel mio giardino!", "note": "Un paragrafo contiene una porzione di testo." }
+        ] },
         { "type": "image", "src": "/review-assets/html-structure.svg", "alt": "Struttura semplificata di una pagina HTML: documento, intestazione e corpo." },
         { "type": "exercise", "question": "Qual è il compito principale di HTML?", "options": ["Descrivere struttura e significato dei contenuti", "Gestire solo i colori della pagina", "Sostituire il browser", "Memorizzare automaticamente i dati in un database"], "correctIndex": 0, "explanation": "HTML organizza e descrive i contenuti; CSS e JavaScript svolgono ruoli diversi." },
         { "type": "heading", "text": "2. Elementi e attributi" },
-        { "type": "paragraph", "text": "Un elemento è spesso composto da un tag di apertura, un contenuto e un tag di chiusura: <p>Ciao</p> rappresenta un paragrafo. Gli elementi possono essere annidati, purché siano chiusi nell'ordine corretto. Alcuni elementi, come img, non hanno un tag di chiusura. Gli attributi nel tag di apertura forniscono informazioni aggiuntive, per esempio la destinazione href di un collegamento." },
-        { "type": "reflection", "question": "Quale attributo indica la destinazione di un collegamento?", "answer": "href. L'attributo href dell'elemento a contiene l'indirizzo della destinazione." },
-        { "type": "heading", "text": "3. La struttura di un documento" },
-        { "type": "paragraph", "text": "Una pagina moderna inizia con <!doctype html>, seguito dall'elemento html. Al suo interno, head contiene metadati come il titolo mostrato nella scheda e la codifica dei caratteri; body contiene il contenuto della pagina. L'attributo lang sull'elemento html indica la lingua principale, per esempio it, e aiuta browser e tecnologie assistive." },
-        { "type": "heading", "text": "4. Testo e struttura semantica" },
-        { "type": "paragraph", "text": "Usa h1 per il titolo principale e h2, h3 e così via per organizzare le sezioni in modo gerarchico. I paragrafi si scrivono con p; ul e ol contengono elenchi di elementi li. Elementi semantici come header, nav, main, section e footer descrivono il ruolo delle diverse parti, aiutando sia chi legge il codice sia le tecnologie assistive." },
-        { "type": "mindmap", "central": "Struttura HTML", "concepts": ["head: metadati", "body: contenuti", "h1 e h2: titoli", "p: paragrafo", "a: collegamento", "img: immagine"] },
-        { "type": "exercise", "question": "Quale elemento identifica il contenuto principale della pagina?", "options": ["main", "head", "title", "img"], "correctIndex": 0, "explanation": "L'elemento main identifica il contenuto principale del documento." },
-        { "type": "heading", "text": "5. Collegamenti e immagini" },
-        { "type": "paragraph", "text": "Un collegamento come <a href=\"/contatti\">Contatti</a> permette di raggiungere un'altra risorsa. Il testo del link dovrebbe descrivere chiaramente la destinazione. L'elemento img usa src per indicare la risorsa e alt per fornire un'alternativa testuale significativa; per un'immagine puramente decorativa si usa alt vuoto. Il testo alternativo non è una didascalia generica: deve comunicare lo scopo dell'immagine nel contesto." },
-        { "type": "heading", "text": "6. Moduli e accessibilità" },
-        { "type": "paragraph", "text": "Un form raccoglie dati tramite controlli come input, select e button. Associa ogni campo a una label, per esempio usando lo stesso valore negli attributi for della label e id dell'input. Scegli il tipo di input adatto, come email, e non affidarti al solo segnaposto per spiegare il campo. La validazione nel browser aiuta l'utente, ma non sostituisce la verifica dei dati sul server." },
-        { "type": "reflection", "question": "Come si associa esplicitamente una label a un input?", "answer": "Il for della label corrisponde all'id dell'input. Il valore di for sulla label deve corrispondere all'id univoco del controllo." },
-        { "type": "heading", "text": "7. Mettere insieme una pagina" },
-        { "type": "paragraph", "text": "Per creare una pagina di presentazione, dichiara la lingua, inserisci un title significativo in head e costruisci il contenuto nel body. Dentro main puoi usare un h1, un paragrafo e un link; aggiungi una sezione con un h2 se serve. Controlla che la gerarchia dei titoli sia coerente, che i link abbiano testi comprensibili e che le immagini informative abbiano alternative appropriate." },
-        { "type": "chart", "title": "Elementi nell'esempio: un titolo, due paragrafi e un link", "points": [{ "label": "Titoli", "value": 1 }, { "label": "Paragrafi", "value": 2 }, { "label": "Link", "value": 1 }] },
-        { "type": "exercise", "question": "Quale elemento contiene normalmente i metadati del documento?", "options": ["head", "main", "p", "footer"], "correctIndex": 0, "explanation": "Head contiene metadati come il titolo della scheda e la codifica dei caratteri." }
+        { "type": "paragraph", "text": "Un elemento come <p>Ciao</p> ha un tag iniziale, un contenuto e un tag finale. Gli elementi possono essere annidati: <p>Ciao <strong>Anna</strong></p>. Chiudi prima il tag aperto per ultimo. Alcuni elementi, come img e br, non hanno tag di chiusura. Gli attributi nel tag iniziale aggiungono informazioni, ad esempio lang=\"it\"." },
+        { "type": "paragraph", "text": "Nel codice <p>Ciao</p>, p è il nome dell'elemento e la barra distingue il tag finale. In <a href=\"contatti.html\">Contatti</a>, href è un attributo e il suo valore è scritto tra virgolette. I tag non appaiono come testo nella pagina: servono al browser per interpretare il contenuto. Scrivere <p><strong>Ciao</p></strong> è un annidamento scorretto: strong va chiuso prima di p." },
+        { "type": "html-examples", "examples": [
+          { "tag": "p", "text": "Un elemento completo.", "note": "Il testo è racchiuso tra apertura e chiusura." },
+          { "tag": "strong", "text": "Importante", "note": "Il tag iniziale e quello finale racchiudono il testo importante." }
+        ] },
+        { "type": "fill-blank", "question": "Completa il tag di chiusura del paragrafo. Scrivi solo il nome del tag.", "before": "<p>Ciao</", "after": ">", "answers": ["p"], "explanation": "Il tag </p> chiude il paragrafo aperto con <p>." },
+        { "type": "heading", "text": "3. Scheletro di una pagina" },
+        { "type": "paragraph", "text": "Inizia con <!doctype html>, poi racchiudi il documento in <html lang=\"it\">. In head vanno i metadati; in body i contenuti. <meta charset=\"utf-8\"> imposta la codifica e <title> dà un nome alla scheda del browser." },
+        { "type": "paragraph", "text": "La dichiarazione doctype indica al browser di usare la modalità HTML moderna: non è un elemento visibile. html racchiude head e body; lang aiuta a identificare la lingua. Il titolo in head compare nella scheda, non come titolo all'interno della pagina. Un h1 invece si trova nel body e viene mostrato. Più avanti vedrai un documento completo da copiare e modificare." },
+        { "type": "html-examples", "examples": [
+          { "tag": "h1", "text": "Il mio giardino", "note": "Questo titolo va nel body ed è visibile; title in head identifica invece la scheda." }
+        ] },
+        { "type": "fill-blank", "question": "Quale elemento contiene il contenuto visibile? Scrivi solo il nome.", "before": "<", "after": ">\n  <h1>Ciao!</h1>\n</body>", "answers": ["body"], "explanation": "Il contenuto della pagina va nel body." },
+        { "type": "heading", "text": "4. Titoli e paragrafi" },
+        { "type": "paragraph", "text": "Usa h1 per il titolo principale e h2 o h3 per le sezioni, rispettando la gerarchia. Il tag p crea un paragrafo. Per esempio: <h1>Il mio giardino</h1><h2>Le piante</h2><p>Coltivo erbe aromatiche.</p>. Il tag br inserisce un'interruzione di riga quando ha significato, non serve per creare spaziature." },
+        { "type": "paragraph", "text": "I livelli vanno da h1 a h6: il numero esprime la posizione nella struttura, non soltanto la grandezza. Usa h2 per le sezioni di h1, h3 per le sottosezioni di h2 e così via, senza saltare livelli inutilmente. Di solito una pagina semplice ha un h1 descrittivo. I paragrafi p raggruppano frasi; br va bene per esempio fra due righe di un indirizzo, mentre paragrafi distinti richiedono p separati. Le dimensioni mostrate sono indicative: il CSS può cambiarle." },
+        { "type": "html-examples", "examples": [
+          { "tag": "h1", "text": "Il mio giardino", "note": "Titolo principale della pagina." },
+          { "tag": "h2", "text": "Le piante", "note": "Titolo di una sezione del giardino." },
+          { "tag": "h3", "text": "Erbe aromatiche", "note": "Sottosezione di «Le piante»." },
+          { "tag": "h4", "text": "Basilico", "note": "Livello più specifico sotto h3." },
+          { "tag": "h5", "text": "La semina", "note": "Sottosezione ancora più dettagliata." },
+          { "tag": "h6", "text": "Periodo consigliato", "note": "Sesto e ultimo livello di titolo." },
+          { "tag": "p", "text": "Il basilico ama la luce e il terreno umido.", "note": "Un paragrafo separa un'idea dalle altre." },
+          { "tag": "br", "text": "Via dei Fiori 12", "detail": "Roma", "note": "Un'interruzione di riga all'interno dello stesso paragrafo." }
+        ] },
+        { "type": "exercise", "question": "Trova la scelta più adatta: quale tag introduce una sezione sotto il titolo h1?", "options": ["h2", "title", "br", "img"], "correctIndex": 0, "explanation": "h2 identifica un titolo di sezione sotto h1." },
+        { "type": "heading", "text": "5. Dare significato al testo" },
+        { "type": "paragraph", "text": "<strong> segnala una forte importanza e <em> un'enfasi: <p>Porta <strong>acqua</strong> e parti <em>presto</em>.</p>. Usa questi elementi per il significato, non solo per ottenere grassetto o corsivo. Un commento come <!-- nota --> è leggibile nel sorgente ma non viene mostrato come contenuto." },
+        { "type": "paragraph", "text": "Il browser mostra spesso strong in grassetto ed em in corsivo, ma la loro funzione principale è comunicare importanza ed enfasi. Possono stare all'interno di un paragrafo senza creare un nuovo blocco. Per mostrare un carattere < come testo nel codice puoi scrivere &lt;; per & usa &amp;. I commenti non sono segreti: chiunque può leggerli nel sorgente." },
+        { "type": "html-examples", "examples": [
+          { "tag": "strong", "text": "Annaffia ogni giorno", "note": "Indica un'informazione particolarmente importante." },
+          { "tag": "em", "text": "preferibilmente al mattino", "note": "Aggiunge enfasi alla frase." },
+          { "tag": "p", "text": "Le foglie profumano di estate.", "note": "Il paragrafo raccoglie il testo in un blocco." }
+        ] },
+        { "type": "fill-blank", "question": "Completa il tag che segnala una forte importanza.", "before": "<", "after": ">Attenzione</strong>", "answers": ["strong"], "explanation": "strong indica un contenuto di particolare importanza." },
+        { "type": "heading", "text": "6. Elenchi ordinati e non ordinati" },
+        { "type": "paragraph", "text": "Usa ul quando l'ordine non conta e ol quando conta. Entrambi contengono elementi li. Esempio: <ul><li>Basilico</li><li>Menta</li></ul>. Per una ricetta, <ol><li>Semina</li><li>Annaffia</li></ol> comunica la sequenza." },
+        { "type": "paragraph", "text": "Ogni voce deve avere il proprio li dentro la lista: non scrivere le voci come testo libero direttamente in ul o ol. La lista non ordinata è utile per ingredienti o caratteristiche; quella ordinata è adatta a istruzioni in sequenza. Puoi anche inserire una lista dentro un li per creare un sottoelenco." },
+        { "type": "html-examples", "examples": [
+          { "tag": "ul", "text": "Basilico", "detail": "Menta", "note": "Elenco puntato: l'ordine delle voci non è essenziale." },
+          { "tag": "ol", "text": "Semina", "detail": "Annaffia", "note": "Elenco numerato: la sequenza delle operazioni conta." }
+        ] },
+        { "type": "fill-blank", "question": "Completa il tag per un elemento dell'elenco.", "before": "<ul><", "after": ">Menta</li></ul>", "answers": ["li"], "explanation": "li rappresenta un elemento di una lista ul o ol." },
+        { "type": "heading", "text": "7. Collegamenti e percorsi" },
+        { "type": "paragraph", "text": "Il tag a crea un collegamento; href contiene la destinazione: <a href=\"contatti.html\">Contatti</a>. Un percorso relativo cerca la risorsa rispetto alla pagina corrente; un URL assoluto come https://example.com/ comprende il dominio. Il testo del link deve descrivere la destinazione." },
+        { "type": "paragraph", "text": "Un percorso come immagini/foto.jpg indica una sottocartella rispetto alla pagina; ../contatti.html risale di una cartella. Un indirizzo che inizia con #, come #contatti, punta a un elemento della stessa pagina con id=\"contatti\". Per esempio puoi collegare una voce di menu alla sezione Contatti. Nell'anteprima il collegamento è dimostrativo e non cambia pagina." },
+        { "type": "html-examples", "examples": [
+          { "tag": "a", "text": "Vai ai contatti", "note": "Il testo visibile descrive la destinazione indicata da href." }
+        ] },
+        { "type": "exercise", "question": "Quale attributo contiene la destinazione di un link?", "options": ["href", "src", "alt", "lang"], "correctIndex": 0, "explanation": "L'attributo href dell'elemento a contiene la destinazione." },
+        { "type": "heading", "text": "8. Immagini e testo alternativo" },
+        { "type": "paragraph", "text": "Usa <img src=\"basilico.jpg\" alt=\"Pianta di basilico in vaso\">: src indica il file e alt ne comunica il significato a chi non vede l'immagine. Per un'immagine puramente decorativa usa alt=\"\". Un percorso relativo si riferisce alla posizione del documento. img non ha tag di chiusura." },
+        { "type": "paragraph", "text": "Se il file non si vede, controlla il nome, l'estensione e la posizione rispetto al documento: foto.jpg e Foto.jpg possono riferirsi a file diversi. Il testo alt è utile anche quando l'immagine non si carica. Sceglilo in base al ruolo dell'immagine, evitando formule generiche come «immagine». L'esempio seguente usa una risorsa presente in questa applicazione." },
+        { "type": "html-examples", "examples": [
+          { "tag": "img", "text": "Icona della materia informatica", "note": "src individua il file; alt ne descrive il contenuto." }
+        ] },
+        { "type": "fill-blank", "question": "Completa l'attributo che fornisce l'alternativa testuale.", "before": "<img src=\"basilico.jpg\" ", "after": "=\"Pianta di basilico\">", "answers": ["alt"], "explanation": "alt descrive il contenuto o lo scopo di un'immagine informativa." },
+        { "type": "heading", "text": "9. Sezioni semantiche" },
+        { "type": "paragraph", "text": "header introduce una pagina o sezione; nav raccoglie collegamenti di navigazione; main identifica il contenuto principale; section raggruppa contenuti correlati e footer contiene informazioni conclusive. Per esempio: <header>...</header><main><section><h2>Le piante</h2></section></main><footer>...</footer>." },
+        { "type": "paragraph", "text": "Questi elementi descrivono il ruolo del contenuto e non aggiungono automaticamente un aspetto grafico particolare. Un header può contenere logo e titolo; nav i link principali; main il contenuto unico della pagina; una section di solito ha un proprio titolo; footer può contenere autore o contatti. Usa un solo main visibile per il contenuto principale." },
+        { "type": "html-examples", "examples": [
+          { "tag": "header", "text": "Il mio giardino", "note": "Introduce la pagina o una sua sezione." },
+          { "tag": "nav", "text": "Navigazione", "note": "Raccoglie i collegamenti di navigazione; qui è mostrata un'etichetta semplificata." },
+          { "tag": "section", "text": "Le mie piante", "note": "Raggruppa contenuti collegati; nella pagina aggiungi un titolo alla sezione." },
+          { "tag": "footer", "text": "Creato da me", "note": "Contiene informazioni conclusive." }
+        ] },
+        { "type": "mindmap", "central": "La pagina", "concepts": ["head: metadati", "body: contenuti", "header: introduzione", "nav: navigazione", "main: contenuto principale", "footer: conclusione"] },
+        { "type": "heading", "text": "10. Organizzare le informazioni" },
+        { "type": "paragraph", "text": "article può contenere un contenuto autonomo, come un articolo; div è un contenitore generico senza significato specifico. Preferisci un elemento semantico quando descrive davvero il contenuto. Non scegliere un tag soltanto per il suo aspetto." },
+        { "type": "paragraph", "text": "Un article dovrebbe avere senso anche se condiviso separatamente, per esempio una notizia o un post. Un div può invece raggruppare elementi per applicare uno stile, senza suggerire che formino una sezione autonoma. Spesso i contenitori semantici e quelli generici appaiono uguali: la differenza riguarda il significato nella struttura del documento." },
+        { "type": "html-examples", "examples": [
+          { "tag": "article", "text": "Una breve notizia sul giardino.", "note": "Contenuto autonomo, normalmente accompagnato da un titolo." },
+          { "tag": "div", "text": "Un gruppo generico di contenuti.", "note": "Contenitore senza significato semantico aggiuntivo." }
+        ] },
+        { "type": "exercise", "question": "Quale elemento identifica il contenuto principale della pagina?", "options": ["main", "head", "title", "img"], "correctIndex": 0, "explanation": "main identifica il contenuto principale del documento." },
+        { "type": "heading", "text": "11. Tabelle semplici" },
+        { "type": "paragraph", "text": "Per dati tabellari usa table; caption descrive la tabella, tr crea una riga, th un'intestazione e td una cella. Esempio: <table><caption>Raccolto</caption><tr><th scope=\"col\">Pianta</th><th scope=\"col\">Mese</th></tr><tr><td>Menta</td><td>Giugno</td></tr></table>. Non usare una tabella per impaginare la pagina." },
+        { "type": "paragraph", "text": "Leggi la tabella una riga alla volta: tr contiene le celle, th identifica un'intestazione e td un dato. scope=\"col\" associa un'intestazione alla sua colonna; caption dà un titolo alla tabella. Nell'esempio qui sotto la tabella ha una colonna e due righe. I bordi servono solo a rendere chiara l'anteprima e si possono aggiungere con CSS." },
+        { "type": "html-examples", "examples": [
+          { "tag": "table", "text": "Pianta", "detail": "Menta", "note": "Una colonna con intestazione th e dato td." }
+        ] },
+        { "type": "fill-blank", "question": "Completa il tag di una cella di dati.", "before": "<tr><", "after": ">Menta</td></tr>", "answers": ["td"], "explanation": "td è una cella di dati; th è una cella di intestazione." },
+        { "type": "heading", "text": "12. Un modulo con etichette" },
+        { "type": "paragraph", "text": "Un form raccoglie dati. Associa ogni input a una label usando for e id uguali: <label for=\"email\">Email</label><input id=\"email\" name=\"email\" type=\"email\" required>. name identifica il dato inviato; required richiede un valore. Il segnaposto non sostituisce l'etichetta." },
+        { "type": "paragraph", "text": "L'id deve essere unico nella pagina e permette alla label di individuare il campo: cliccando l'etichetta il focus passa all'input. type=\"email\" richiede un formato email quando il modulo viene validato, mentre required impedisce l'invio vuoto. Puoi provare a digitare nell'anteprima; non viene inviato né salvato nulla." },
+        { "type": "html-examples", "examples": [
+          { "tag": "form", "text": "La tua email", "note": "Un campo email obbligatorio associato alla sua etichetta." }
+        ] },
+        { "type": "fill-blank", "question": "Completa l'attributo che collega la label all'id del campo.", "before": "<label ", "after": "=\"email\">Email</label><input id=\"email\">", "answers": ["for"], "explanation": "Il valore di for deve corrispondere all'id del controllo." },
+        { "type": "heading", "text": "13. Altri controlli del modulo" },
+        { "type": "paragraph", "text": "textarea accoglie testo su più righe; select contiene opzioni option; button type=\"submit\" invia il modulo. Ad esempio: <label for=\"nota\">Messaggio</label><textarea id=\"nota\" name=\"nota\"></textarea><button type=\"submit\">Invia</button>. Per elaborare o salvare i dati occorre configurare una destinazione e un servizio: il solo HTML non li memorizza." },
+        { "type": "paragraph", "text": "Usa textarea per un messaggio libero e select quando l'utente deve scegliere tra alternative: ogni option rappresenta una scelta. Un pulsante submit invia i valori dei controlli con name; type=\"button\" invece non invia il modulo. La verifica del browser è utile, ma il servizio che riceve i dati deve validarli a sua volta. Le anteprime non inviano dati." },
+        { "type": "html-examples", "examples": [
+          { "tag": "textarea", "text": "Messaggio", "note": "Un campo per scrivere su più righe." },
+          { "tag": "select", "text": "Pianta preferita", "detail": "Basilico", "note": "Un menu con una option; puoi aggiungerne altre nel codice." },
+          { "tag": "button", "text": "Pulsante di esempio", "note": "Questo pulsante dimostrativo non esegue azioni; type=\"button\" non invia il modulo." }
+        ] },
+        { "type": "exercise", "question": "Trova l'errore: quale affermazione sul modulo è falsa?", "options": ["Il solo HTML salva automaticamente i dati in un database", "Una label può descrivere un input", "textarea permette testo su più righe", "Un button può inviare il modulo"], "correctIndex": 0, "explanation": "Per salvare i dati serve un servizio che li riceva e li elabori." },
+        { "type": "heading", "text": "14. Scrivi la tua pagina" },
+        { "type": "paragraph", "text": "Crea un file chiamato index.html con un editor di testo e inserisci questo esempio completo:\n<!doctype html>\n<html lang=\"it\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Il mio giardino</title>\n</head>\n<body>\n  <header><h1>Il mio giardino</h1></header>\n  <main>\n    <section>\n      <h2>Le mie piante</h2>\n      <p>Coltivo erbe aromatiche.</p>\n      <ul><li>Basilico</li><li>Menta</li></ul>\n      <a href=\"contatti.html\">Contattami</a>\n    </section>\n  </main>\n  <footer><p>Creato da me</p></footer>\n</body>\n</html>" },
+        { "type": "paragraph", "text": "Leggi il documento dall'esterno verso l'interno: html contiene head e body; body contiene header, main e footer; la section dentro main raggruppa titolo, testo, lista e collegamento. Copia tutto, compreso il doctype, e salva come testo semplice. Di seguito puoi vedere alcuni dei risultati che compongono la pagina." },
+        { "type": "html-examples", "examples": [
+          { "tag": "h1", "text": "Il mio giardino", "note": "Il titolo principale dentro header." },
+          { "tag": "h2", "text": "Le mie piante", "note": "Il titolo della section." },
+          { "tag": "p", "text": "Coltivo erbe aromatiche.", "note": "Il paragrafo di presentazione." },
+          { "tag": "ul", "text": "Basilico", "detail": "Menta", "note": "Le due voci della lista." }
+        ] },
+        { "type": "reflection", "question": "Come aggiungeresti una nuova pianta all'elenco?", "answer": "Inserisci un altro elemento li dentro ul, per esempio <li>Salvia</li>." },
+        { "type": "heading", "text": "15. Prova e correggi" },
+        { "type": "paragraph", "text": "Salva il file con estensione .html, aprilo nel browser e aggiorna la pagina dopo ogni modifica. Il collegamento dell'esempio funzionerà quando creerai contatti.html nella stessa cartella. Prova ad aggiungere un'immagine locale con alt e un modulo con label; verifica percorsi, tag chiusi e navigazione da tastiera." },
+        { "type": "paragraph", "text": "Se vedi i tag come testo, controlla di aver salvato come file .html e di non aver sostituito < con &lt; nel documento. Se manca un'immagine, verifica il percorso e il nome del file. Se il link non funziona, controlla che la pagina di destinazione esista. Usa Tab per raggiungere link e campi e verifica che le etichette descrivano i controlli." },
+        { "type": "fill-blank", "question": "Completa il titolo mostrato nella scheda del browser.", "before": "<", "after": ">Il mio giardino</title>", "answers": ["title"], "explanation": "title, dentro head, fornisce il titolo del documento." },
+        { "type": "heading", "text": "16. Sfida finale" },
+        { "type": "paragraph", "text": "Ora modifica la pagina con un tuo argomento: un titolo, una sezione, un paragrafo, una lista e un link. Puoi aggiungere un'immagine e un modulo. Controlla che ogni elemento abbia un ruolo chiaro e che il contenuto resti comprensibile anche senza immagini." },
+        { "type": "paragraph", "text": "Progetto suggerito: crea una pagina sul tuo hobby. Inserisci un h1 con il nome dell'attività, un h2 con una breve presentazione, almeno due elementi li e un link a una seconda pagina locale. Aggiungi un'immagine con alt significativo e un campo con label. Apri la pagina nel browser e controlla che il titolo della scheda e il contenuto visibile siano corretti." },
+        { "type": "exercise", "question": "Quale combinazione è corretta per una pagina semplice?", "options": ["title in head; contenuti in body; alt per un'immagine informativa", "Tutto il testo in head; immagini senza alt", "title dentro ogni p; liste senza li", "Solo un'immagine senza testo né struttura"], "correctIndex": 0, "explanation": "Il titolo del documento va in head, il contenuto in body e le immagini informative hanno un'alternativa testuale." }
       ],
       "translations": {
         "en": {
@@ -302,28 +407,133 @@
           "title": "HTML: structure and content of the Web",
           "blocks": [
             { "type": "heading", "text": "1. What is HTML?" },
-            { "type": "paragraph", "text": "By the end of this lesson you will be able to identify an HTML page structure and use semantic and accessible elements." },
-            { "type": "paragraph", "text": "HTML, HyperText Markup Language, is the markup language that describes the structure and meaning of web page content. The browser reads the document and builds a representation of the elements to display. HTML is not a programming language: CSS handles presentation, while JavaScript adds dynamic behavior." },
+            { "type": "paragraph", "text": "By the end of this lesson you will be able to create a simple HTML page with text, images, links, lists, and an accessible form." },
+            { "type": "paragraph", "text": "HTML is a markup language: it describes the structure and meaning of content. The browser reads tags and displays the page. CSS handles presentation, while JavaScript adds interactions." },
+            { "type": "paragraph", "text": "Think of a page as a document: first decide what is a heading, paragraph, or link; then choose colors and sizes with CSS. HTML code is saved in a text file with an .html extension. Below, the browser interprets a simple paragraph: the text between the tags becomes visible content." },
+            { "type": "html-examples", "examples": [
+              { "tag": "p", "text": "Welcome to my garden!", "note": "A paragraph contains a piece of text." }
+            ] },
             { "type": "image", "src": "/review-assets/html-structure.svg", "alt": "Simplified HTML page structure: document, head, and body." },
             { "type": "exercise", "question": "What is HTML's main role?", "options": ["Describe the structure and meaning of content", "Manage only page colors", "Replace the browser", "Automatically store data in a database"], "correctIndex": 0, "explanation": "HTML organizes and describes content; CSS and JavaScript have different roles." },
             { "type": "heading", "text": "2. Elements and attributes" },
-            { "type": "paragraph", "text": "An element often consists of an opening tag, content, and a closing tag: <p>Hello</p> represents a paragraph. Elements can be nested as long as they are closed in the correct order. Some elements, such as img, have no closing tag. Attributes in the opening tag provide additional information, such as a link's href destination." },
-            { "type": "reflection", "question": "Which attribute specifies a link's destination?", "answer": "href. The href attribute of an a element contains the destination address." },
-            { "type": "heading", "text": "3. Document structure" },
-            { "type": "paragraph", "text": "A modern page starts with <!doctype html>, followed by the html element. Inside it, head contains metadata such as the browser tab title and character encoding; body contains the page content. The lang attribute on html specifies the main language, for example en, and helps browsers and assistive technologies." },
-            { "type": "heading", "text": "4. Text and semantic structure" },
-            { "type": "paragraph", "text": "Use h1 for the main heading and h2, h3, and so on to organize sections hierarchically. Paragraphs use p; ul and ol contain lists of li elements. Semantic elements such as header, nav, main, section, and footer describe the role of different parts, helping both people reading the code and assistive technologies." },
-            { "type": "mindmap", "central": "HTML structure", "concepts": ["head: metadata", "body: content", "h1 and h2: headings", "p: paragraph", "a: link", "img: image"] },
-            { "type": "exercise", "question": "Which element identifies the main content of the page?", "options": ["main", "head", "title", "img"], "correctIndex": 0, "explanation": "The main element identifies the document's primary content." },
-            { "type": "heading", "text": "5. Links and images" },
-            { "type": "paragraph", "text": "A link such as <a href=\"/contact\">Contact</a> lets users reach another resource. Link text should clearly describe the destination. An img element uses src to specify the resource and alt to provide a meaningful text alternative; use an empty alt for a purely decorative image. Alternative text is not a generic caption: it should communicate the image's purpose in context." },
-            { "type": "heading", "text": "6. Forms and accessibility" },
-            { "type": "paragraph", "text": "A form collects data using controls such as input, select, and button. Associate each field with a label, for example by using the same value in the label's for attribute and the input's id. Choose an appropriate input type, such as email, and do not rely on placeholder text alone to explain a field. Browser validation helps the user, but does not replace checking data on the server." },
-            { "type": "reflection", "question": "How do you explicitly associate a label with an input?", "answer": "The label's for matches the input's id. The label's for value must match the control's unique id." },
-            { "type": "heading", "text": "7. Putting a page together" },
-            { "type": "paragraph", "text": "To create an introduction page, declare its language, add a meaningful title in head, and build the content inside body. Inside main you can use an h1, a paragraph, and a link; add a section with an h2 if needed. Check that the heading hierarchy is consistent, links have understandable text, and informative images have appropriate alternatives." },
-            { "type": "chart", "title": "Elements in the example: one heading, two paragraphs, and one link", "points": [{ "label": "Headings", "value": 1 }, { "label": "Paragraphs", "value": 2 }, { "label": "Links", "value": 1 }] },
-            { "type": "exercise", "question": "Which element normally contains document metadata?", "options": ["head", "main", "p", "footer"], "correctIndex": 0, "explanation": "Head contains metadata such as the browser tab title and character encoding." }
+            { "type": "paragraph", "text": "An element like <p>Hello</p> has an opening tag, content, and a closing tag. Elements can be nested: <p>Hello <strong>Anna</strong></p>. Close the last opened tag first. Some elements, including img and br, have no closing tag. Attributes in the opening tag add information, for example lang=\"en\"." },
+            { "type": "paragraph", "text": "In <p>Hello</p>, p is the element name and the slash marks the closing tag. In <a href=\"contact.html\">Contact</a>, href is an attribute and its value is quoted. Tags do not appear as page text: they tell the browser how to interpret the content. <p><strong>Hello</p></strong> is incorrectly nested: close strong before p." },
+            { "type": "html-examples", "examples": [
+              { "tag": "p", "text": "A complete element.", "note": "The text is enclosed by opening and closing tags." },
+              { "tag": "strong", "text": "Important", "note": "The opening and closing tags surround important text." }
+            ] },
+            { "type": "fill-blank", "question": "Complete the paragraph's closing tag. Enter only the tag name.", "before": "<p>Hello</", "after": ">", "answers": ["p"], "explanation": "The </p> tag closes the paragraph opened with <p>." },
+            { "type": "heading", "text": "3. Page skeleton" },
+            { "type": "paragraph", "text": "Start with <!doctype html>, then wrap the document in <html lang=\"en\">. Head holds metadata; body holds content. <meta charset=\"utf-8\"> sets the character encoding and <title> names the browser tab." },
+            { "type": "paragraph", "text": "The doctype tells the browser to use modern HTML mode: it is not a visible element. html contains head and body; lang identifies the language. The title in head appears in the browser tab, not as the page heading. An h1 belongs in body and is displayed. Later you will see a complete document to copy and adapt." },
+            { "type": "html-examples", "examples": [
+              { "tag": "h1", "text": "My garden", "note": "This heading belongs in body and is visible; title in head identifies the browser tab." }
+            ] },
+            { "type": "fill-blank", "question": "Which element contains visible content? Enter only its name.", "before": "<", "after": ">\n  <h1>Hello!</h1>\n</body>", "answers": ["body"], "explanation": "Page content goes inside body." },
+            { "type": "heading", "text": "4. Headings and paragraphs" },
+            { "type": "paragraph", "text": "Use h1 for the main heading and h2 or h3 for sections, following their hierarchy. The p tag creates a paragraph. For example: <h1>My garden</h1><h2>Plants</h2><p>I grow herbs.</p>. The br tag inserts a meaningful line break, not spacing between elements." },
+            { "type": "paragraph", "text": "Levels run from h1 to h6: the number expresses the position in the structure, not just size. Use h2 for sections under h1, h3 for subsections under h2, and so on without skipping levels unnecessarily. A simple page usually has a descriptive h1. Paragraphs group sentences; br suits meaningful line breaks, such as in an address, while separate paragraphs need separate p elements. Sizes shown are illustrative: CSS can change them." },
+            { "type": "html-examples", "examples": [
+              { "tag": "h1", "text": "My garden", "note": "The main page heading." },
+              { "tag": "h2", "text": "Plants", "note": "A garden section heading." },
+              { "tag": "h3", "text": "Herbs", "note": "A subsection of Plants." },
+              { "tag": "h4", "text": "Basil", "note": "A more specific level below h3." },
+              { "tag": "h5", "text": "Planting", "note": "A still more detailed subsection." },
+              { "tag": "h6", "text": "Recommended season", "note": "The sixth and final heading level." },
+              { "tag": "p", "text": "Basil likes light and moist soil.", "note": "A paragraph separates one idea from another." },
+              { "tag": "br", "text": "12 Flower Street", "detail": "London", "note": "A line break inside the same paragraph." }
+            ] },
+            { "type": "exercise", "question": "Choose the best answer: which tag introduces a section below an h1 heading?", "options": ["h2", "title", "br", "img"], "correctIndex": 0, "explanation": "h2 identifies a section heading below h1." },
+            { "type": "heading", "text": "5. Meaning in text" },
+            { "type": "paragraph", "text": "<strong> indicates strong importance and <em> indicates emphasis: <p>Bring <strong>water</strong> and leave <em>early</em>.</p>. Use these elements for meaning, not just bold or italic styling. A comment like <!-- note --> is visible in the source but not displayed as content." },
+            { "type": "paragraph", "text": "Browsers often render strong in bold and em in italics, but their main purpose is to communicate importance and emphasis. They can appear inside a paragraph without creating another block. To display a < character as text in code, write &lt;; for & use &amp;. Comments are not secret: anyone can read them in the source." },
+            { "type": "html-examples", "examples": [
+              { "tag": "strong", "text": "Water every day", "note": "Indicates particularly important information." },
+              { "tag": "em", "text": "preferably in the morning", "note": "Adds emphasis to the phrase." },
+              { "tag": "p", "text": "The leaves smell like summer.", "note": "A paragraph groups text into a block." }
+            ] },
+            { "type": "fill-blank", "question": "Complete the tag that indicates strong importance.", "before": "<", "after": ">Important</strong>", "answers": ["strong"], "explanation": "strong identifies content of particular importance." },
+            { "type": "heading", "text": "6. Ordered and unordered lists" },
+            { "type": "paragraph", "text": "Use ul when order does not matter and ol when it does. Both contain li items. Example: <ul><li>Basil</li><li>Mint</li></ul>. For a recipe, <ol><li>Plant</li><li>Water</li></ol> communicates a sequence." },
+            { "type": "paragraph", "text": "Each entry needs its own li inside the list: do not put loose list text directly in ul or ol. An unordered list suits ingredients or features; an ordered list suits sequential instructions. You can also put a list inside an li to create a nested list." },
+            { "type": "html-examples", "examples": [
+              { "tag": "ul", "text": "Basil", "detail": "Mint", "note": "Bulleted list: the order is not essential." },
+              { "tag": "ol", "text": "Plant", "detail": "Water", "note": "Numbered list: the order of the steps matters." }
+            ] },
+            { "type": "fill-blank", "question": "Complete the tag for a list item.", "before": "<ul><", "after": ">Mint</li></ul>", "answers": ["li"], "explanation": "li represents an item in a ul or ol list." },
+            { "type": "heading", "text": "7. Links and paths" },
+            { "type": "paragraph", "text": "The a tag creates a link; href holds its destination: <a href=\"contact.html\">Contact</a>. A relative path locates a resource relative to the current page; an absolute URL such as https://example.com/ includes the domain. Link text should describe the destination." },
+            { "type": "paragraph", "text": "A path like images/photo.jpg names a subfolder relative to the page; ../contact.html goes up one folder. An address starting with #, such as #contatti, targets an element on the same page with id=\"contatti\". For instance, link a menu item to a contact section. The preview link is illustrative and does not navigate." },
+            { "type": "html-examples", "examples": [
+              { "tag": "a", "text": "Go to contacts", "note": "The visible text describes the destination in href." }
+            ] },
+            { "type": "exercise", "question": "Which attribute contains a link's destination?", "options": ["href", "src", "alt", "lang"], "correctIndex": 0, "explanation": "The href attribute of an a element holds the destination." },
+            { "type": "heading", "text": "8. Images and alternative text" },
+            { "type": "paragraph", "text": "Use <img src=\"basil.jpg\" alt=\"Basil plant in a pot\">: src identifies the file and alt communicates its meaning to someone who cannot see it. Use alt=\"\" for a purely decorative image. A relative path refers to the document's location. img has no closing tag." },
+            { "type": "paragraph", "text": "If the file does not appear, check its name, extension, and location relative to the document: photo.jpg and Photo.jpg can refer to different files. Alt text also helps when the image fails to load. Choose it according to the image's purpose rather than using a generic description such as 'image'. This example uses a resource available in the application." },
+            { "type": "html-examples", "examples": [
+              { "tag": "img", "text": "Computer science subject icon", "note": "src identifies the file; alt describes its content." }
+            ] },
+            { "type": "fill-blank", "question": "Complete the attribute that provides the text alternative.", "before": "<img src=\"basil.jpg\" ", "after": "=\"Basil plant\">", "answers": ["alt"], "explanation": "alt describes the content or purpose of an informative image." },
+            { "type": "heading", "text": "9. Semantic sections" },
+            { "type": "paragraph", "text": "header introduces a page or section; nav groups navigation links; main identifies the primary content; section groups related content and footer holds concluding information. For example: <header>...</header><main><section><h2>Plants</h2></section></main><footer>...</footer>." },
+            { "type": "paragraph", "text": "These elements describe content roles and do not automatically add a particular visual style. A header can contain a logo and heading; nav can contain main links; main holds unique page content; a section usually has its own heading; footer can hold author or contact information. Use one visible main for the primary content." },
+            { "type": "html-examples", "examples": [
+              { "tag": "header", "text": "My garden", "note": "Introduces the page or a section." },
+              { "tag": "nav", "text": "Navigation", "note": "Groups navigation links; a simplified label is shown here." },
+              { "tag": "section", "text": "My plants", "note": "Groups related content; add a heading in your page." },
+              { "tag": "footer", "text": "Created by me", "note": "Contains concluding information." }
+            ] },
+            { "type": "mindmap", "central": "The page", "concepts": ["head: metadata", "body: content", "header: introduction", "nav: navigation", "main: primary content", "footer: conclusion"] },
+            { "type": "heading", "text": "10. Organizing information" },
+            { "type": "paragraph", "text": "article can contain a self-contained piece of content, such as an article; div is a generic container without specific meaning. Prefer a semantic element when it truly describes the content. Do not select tags based only on appearance." },
+            { "type": "paragraph", "text": "An article should make sense if shared separately, for example a news item or post. A div can group elements for styling without suggesting that they form a self-contained section. Semantic and generic containers often look the same: their difference is their meaning in the document structure." },
+            { "type": "html-examples", "examples": [
+              { "tag": "article", "text": "A short garden news item.", "note": "Self-contained content, normally accompanied by a heading." },
+              { "tag": "div", "text": "A generic group of content.", "note": "A container without additional semantic meaning." }
+            ] },
+            { "type": "exercise", "question": "Which element identifies the main content of the page?", "options": ["main", "head", "title", "img"], "correctIndex": 0, "explanation": "main identifies the document's primary content." },
+            { "type": "heading", "text": "11. Simple tables" },
+            { "type": "paragraph", "text": "For tabular data use table; caption describes the table, tr creates a row, th a heading and td a cell. Example: <table><caption>Harvest</caption><tr><th scope=\"col\">Plant</th><th scope=\"col\">Month</th></tr><tr><td>Mint</td><td>June</td></tr></table>. Do not use a table to lay out the page." },
+            { "type": "paragraph", "text": "Read a table one row at a time: tr holds cells, th identifies a heading and td a data cell. scope=\"col\" associates a heading with its column; caption titles the table. The example below has one column and two rows. Borders only clarify the preview and can be added with CSS." },
+            { "type": "html-examples", "examples": [
+              { "tag": "table", "text": "Plant", "detail": "Mint", "note": "One column with a th heading and a td data cell." }
+            ] },
+            { "type": "fill-blank", "question": "Complete the tag for a data cell.", "before": "<tr><", "after": ">Mint</td></tr>", "answers": ["td"], "explanation": "td is a data cell; th is a header cell." },
+            { "type": "heading", "text": "12. A form with labels" },
+            { "type": "paragraph", "text": "A form collects data. Associate each input with a label using matching for and id values: <label for=\"email\">Email</label><input id=\"email\" name=\"email\" type=\"email\" required>. name identifies the submitted data; required requires a value. Placeholder text does not replace a label." },
+            { "type": "paragraph", "text": "An id must be unique on the page and lets the label identify its field: clicking the label focuses the input. type=\"email\" requires an email format when the form is validated, while required prevents empty submission. You can type in the preview; nothing is sent or saved." },
+            { "type": "html-examples", "examples": [
+              { "tag": "form", "text": "Your email", "note": "A required email field associated with its label." }
+            ] },
+            { "type": "fill-blank", "question": "Complete the attribute that connects the label to the field's id.", "before": "<label ", "after": "=\"email\">Email</label><input id=\"email\">", "answers": ["for"], "explanation": "The for value must match the control's id." },
+            { "type": "heading", "text": "13. Other form controls" },
+            { "type": "paragraph", "text": "textarea accepts multiple lines of text; select contains option elements; button type=\"submit\" submits the form. For example: <label for=\"note\">Message</label><textarea id=\"note\" name=\"note\"></textarea><button type=\"submit\">Send</button>. Processing or saving data requires a configured destination and service: HTML alone does not store it." },
+            { "type": "paragraph", "text": "Use textarea for a free-form message and select when the user chooses from alternatives: each option is one choice. A submit button sends values of controls with a name; type=\"button\" does not submit the form. Browser validation helps, but the receiving service must validate data too. Previews do not send data." },
+            { "type": "html-examples", "examples": [
+              { "tag": "textarea", "text": "Message", "note": "A field for multiple lines of text." },
+              { "tag": "select", "text": "Favorite plant", "detail": "Basil", "note": "A menu with one option; add more in your code." },
+              { "tag": "button", "text": "Example button", "note": "This demonstration button has no action; type=\"button\" does not submit a form." }
+            ] },
+            { "type": "exercise", "question": "Find the mistake: which statement about forms is false?", "options": ["HTML alone automatically saves data to a database", "A label can describe an input", "textarea allows multiple lines of text", "A button can submit a form"], "correctIndex": 0, "explanation": "Saving data requires a service to receive and process it." },
+            { "type": "heading", "text": "14. Write your page" },
+            { "type": "paragraph", "text": "Create a file called index.html in a text editor and enter this complete example:\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>My garden</title>\n</head>\n<body>\n  <header><h1>My garden</h1></header>\n  <main>\n    <section>\n      <h2>My plants</h2>\n      <p>I grow herbs.</p>\n      <ul><li>Basil</li><li>Mint</li></ul>\n      <a href=\"contact.html\">Contact me</a>\n    </section>\n  </main>\n  <footer><p>Created by me</p></footer>\n</body>\n</html>" },
+            { "type": "paragraph", "text": "Read the document from outside in: html contains head and body; body contains header, main and footer; the section inside main groups a heading, text, list and link. Copy everything including the doctype, and save as plain text. Below are some of the results that make up the page." },
+            { "type": "html-examples", "examples": [
+              { "tag": "h1", "text": "My garden", "note": "The main heading inside header." },
+              { "tag": "h2", "text": "My plants", "note": "The section heading." },
+              { "tag": "p", "text": "I grow herbs.", "note": "The introduction paragraph." },
+              { "tag": "ul", "text": "Basil", "detail": "Mint", "note": "The two list entries." }
+            ] },
+            { "type": "reflection", "question": "How would you add a new plant to the list?", "answer": "Add another li element inside ul, for example <li>Sage</li>." },
+            { "type": "heading", "text": "15. Try and fix" },
+            { "type": "paragraph", "text": "Save the file with an .html extension, open it in a browser and refresh after every edit. The example link will work once you create contact.html in the same folder. Try adding a local image with alt and a form with labels; check paths, closing tags and keyboard navigation." },
+            { "type": "paragraph", "text": "If tags appear as text, check that the file is saved as .html and that you have not replaced < with &lt; in the document. If an image is missing, check its path and filename. If a link fails, check that its destination exists. Use Tab to reach links and fields, and check that labels describe their controls." },
+            { "type": "fill-blank", "question": "Complete the title shown in the browser tab.", "before": "<", "after": ">My garden</title>", "answers": ["title"], "explanation": "title, inside head, provides the document title." },
+            { "type": "heading", "text": "16. Final challenge" },
+            { "type": "paragraph", "text": "Now adapt the page to a subject of your choice: a heading, section, paragraph, list and link. You can add an image and a form. Check that each element has a clear role and that the content remains understandable without images." },
+            { "type": "paragraph", "text": "Suggested project: create a page about a hobby. Add an h1 with the activity's name, an h2 with a short introduction, at least two li items and a link to a second local page. Add an image with meaningful alt and a field with a label. Open the page in a browser and check that the tab title and visible content are correct." },
+            { "type": "exercise", "question": "Which combination is correct for a simple page?", "options": ["title in head; content in body; alt for an informative image", "All text in head; images without alt", "title inside every p; lists without li", "Only an image without text or structure"], "correctIndex": 0, "explanation": "The document title belongs in head, content in body, and informative images have a text alternative." }
           ]
         }
       }

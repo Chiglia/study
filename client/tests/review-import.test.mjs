@@ -67,11 +67,12 @@ test('catalogo e modello pubblici rispettano lo schema documentale', async () =>
   assert.ok(catalog.every(item => {
     const steps = groupLessonSteps(item.title, item.blocks);
     const activitySteps = steps.filter(step =>
-      step.blocks.some(({ block }) => block.type === 'exercise' || block.type === 'reflection')).length;
+      step.blocks.some(({ block }) => ['exercise', 'reflection', 'fill-blank'].includes(block.type))).length;
+    if (item.id === 'html') return steps.length >= 16 && activitySteps >= 12 && activitySteps < steps.length;
     return steps.length >= 7 && activitySteps >= (item.id === 'fractions' ? 3 : 4)
       && activitySteps <= 6 && activitySteps < steps.length;
   }));
-  assert.ok(catalog.every(item => ['image', 'mindmap', 'chart'].every(type =>
+  assert.ok(catalog.every(item => (item.id === 'html' ? ['image', 'mindmap'] : ['image', 'mindmap', 'chart']).every(type =>
     item.blocks.some(block => block.type === type))));
   assert.deepEqual(new Set(catalog.map(item => item.subject)), new Set([
     'Matematica', 'Fisica', 'Chimica', 'Informatica', 'Biologia', 'Geografia',

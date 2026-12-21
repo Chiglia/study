@@ -1,32 +1,29 @@
 import { parseReflection, type ReflectionBlock } from './review-reflection.ts';
+import { parseFillBlank, type FillBlankBlock } from './review-fill-blank.ts';
+import { parseHtmlExamples, type HtmlExamplesBlock } from './review-html-examples.ts';
 
 export interface ReviewPoint {
   label: string;
   value: number;
 }
-
 export interface ParagraphBlock {
   type: 'paragraph';
   text: string;
 }
-
 export interface HeadingBlock {
   type: 'heading';
   text: string;
 }
-
 export interface ImageBlock {
   type: 'image';
   src: string;
   alt: string;
 }
-
 export interface MindMapBlock {
   type: 'mindmap';
   central: string;
   concepts: string[];
 }
-
 export interface ChartBlock {
   type: 'chart';
   title: string;
@@ -41,7 +38,7 @@ export interface ExerciseBlock {
   explanation: string;
 }
 
-export type ReviewBlock = ParagraphBlock | HeadingBlock | ImageBlock | MindMapBlock | ChartBlock | ExerciseBlock | ReflectionBlock;
+export type ReviewBlock = ParagraphBlock | HeadingBlock | ImageBlock | MindMapBlock | ChartBlock | ExerciseBlock | ReflectionBlock | FillBlankBlock | HtmlExamplesBlock;
 
 export interface ReviewDocumentDraft {
   title: string;
@@ -77,7 +74,11 @@ export function parseReviewDocumentDraft(value: unknown): ReviewDocumentDraft {
     block.type === 'paragraph' || block.type === 'heading' ? block.text.length
       : block.type === 'exercise'
         ? block.question.length + block.options.join('').length + block.explanation.length
-        : block.type === 'reflection' ? block.question.length + block.answer.length : 0), 0);
+        : block.type === 'reflection' ? block.question.length + block.answer.length
+        : block.type === 'fill-blank' ? block.question.length + block.before.length + block.after.length
+          + block.answers.join('').length + block.explanation.length
+        : block.type === 'html-examples' ? block.examples.reduce((sum, item) =>
+          sum + item.text.length + (item.detail?.length ?? 0) + item.note.length, 0) : 0), 0);
   if (imageSize > 2800000 || textSize > 250000) throw new Error('Review document is too large');
   return { title: value['title'].trim(), subject: value['subject'].trim(), blocks };
 }
@@ -116,6 +117,8 @@ export function scheduleReviewProgress(
 function parseBlock(value: unknown): ReviewBlock {
   if (!isRecord(value) || !isString(value['type'])) throw new Error('Invalid document block');
   if (value['type'] === 'reflection') return parseReflection(value);
+  if (value['type'] === 'fill-blank') return parseFillBlank(value);
+  if (value['type'] === 'html-examples') return parseHtmlExamples(value);
   if (value['type'] === 'paragraph' || value['type'] === 'heading') {
     if (!isString(value['text']) || value['text'].length > 100000) throw new Error('Invalid text block');
     return { type: value['type'], text: value['text'] };

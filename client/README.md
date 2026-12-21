@@ -51,6 +51,10 @@ La `category` usa il `subjectId` della materia nel catalogo di ripasso, oppure `
 
 Le lezioni in [public/review-catalog.json](public/review-catalog.json) condividono un `subjectId` stabile per ogni materia, indipendente dal nome tradotto. Usare lettere minuscole, numeri e trattini; l'identificativo determina l'URL `/review/subject/:subjectId`. I cataloghi precedenti senza `subjectId` ricavano un identificativo dal nome originale della materia.
 
+I blocchi `fill-blank` propongono una parola mancante: `question` contiene la consegna, `before` e `after` il testo ai lati del campo, `answers` le risposte accettate e `explanation` il feedback corretto. Il confronto ignora maiuscole e spazi iniziali o finali. Le risposte corrette sbloccano il passo successivo e restano disponibili durante la navigazione nella lezione corrente.
+
+I blocchi `html-examples` mostrano codice e risultato affiancati usando una lista validata di esempi (`tag`, `text`, `note` e, per liste e altri esempi composti, `detail`). Il codice viene generato dagli stessi dati dell'anteprima, senza eseguire HTML arbitrario.
+
 ## Importare un test personale
 
 Dalla dashboard (**Importa > Da file**), seleziona un JSON basato sul modello `public/test-template.json`. Ogni domanda richiede `text`, `category`, da 2 a 6 `options` e `correct` (indice da zero). Gli identificativi vengono generati automaticamente; i nomi già presenti ricevono un suffisso numerico.

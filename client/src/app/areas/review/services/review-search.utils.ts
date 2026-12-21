@@ -22,6 +22,10 @@ export function reviewBlockText(block: ReviewBlock): string {
       return `${block.question} ${block.options.join(' ')}`;
     case 'reflection':
       return `${block.question} ${block.answer}`;
+    case 'fill-blank':
+      return `${block.question} ${block.before} ${block.after}`;
+    case 'html-examples':
+      return block.examples.map(example => `${example.tag} ${example.text} ${example.detail ?? ''} ${example.note}`).join(' ');
   }
 }
 
@@ -36,7 +40,7 @@ export function indexReviewLessons(lessons: ReviewPreset[]): LessonSearchEntry[]
       lesson, heading,
       text: normalizeReviewSearch([
         heading,
-        ...lesson.blocks.filter(block => block.type !== 'exercise' && block.type !== 'reflection')
+        ...lesson.blocks.filter(block => block.type !== 'exercise' && block.type !== 'reflection' && block.type !== 'fill-blank')
           .map(reviewBlockText),
       ].join(' ')),
     };

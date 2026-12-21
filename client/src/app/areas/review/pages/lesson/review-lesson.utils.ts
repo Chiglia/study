@@ -12,6 +12,14 @@ export interface ReviewLessonStep {
   blocks: IndexedLessonBlock[];
 }
 
+export function lessonAnswerClass(selected: boolean, checked: number | undefined, correctIndex: number): string {
+  if (!selected) return 'border-[var(--border)] bg-[var(--review-surface)] hover:border-[#bca3df]';
+  if (checked === undefined) return 'border-[var(--purple)] bg-[var(--review-selected-background)]';
+  return checked === correctIndex
+    ? 'border-[var(--review-correct-border)] bg-[var(--review-correct-background)]'
+    : 'border-[var(--review-wrong-border)] bg-[var(--review-wrong-background)]';
+}
+
 export function groupLessonSteps(title: string, blocks: ReviewBlock[]): ReviewLessonStep[] {
   const steps: ReviewLessonStep[] = [];
   for (const [index, block] of blocks.entries()) {

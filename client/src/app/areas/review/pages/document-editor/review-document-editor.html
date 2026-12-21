@@ -87,6 +87,17 @@
                   <p class="m-0 text-sm">{{ block.answer }}</p>
                   <p class="mb-0 mt-3 text-xs text-[var(--muted)]">{{ t('reviewEditor.exerciseReadOnly') }}</p>
                 </div>
+              } @else if (block.type === 'html-examples') {
+                <div class="rounded-lg border border-[var(--border)] p-4">
+                  @for (example of block.examples; track $index) { <p class="text-sm"><strong>{{ example.tag }}</strong> — {{ example.note }}</p> }
+                  <p class="mb-0 text-xs text-[var(--muted)]">{{ t('reviewEditor.exerciseReadOnly') }}</p>
+                </div>
+              } @else if (block.type === 'fill-blank') {
+                <div class="rounded-lg border border-[var(--review-question-border)] bg-[var(--review-question-background)] p-4">
+                  <p class="mb-3 mt-0 text-sm font-semibold">{{ block.question }}</p>
+                  <p class="whitespace-pre-wrap font-mono text-sm">{{ block.before }}___{{ block.after }}</p>
+                  <p class="mb-0 mt-3 text-xs text-[var(--muted)]">{{ t('reviewEditor.exerciseReadOnly') }}</p>
+                </div>
               } @else if (block.type === 'exercise') {
                 <div class="rounded-lg border border-[var(--review-question-border)] bg-[var(--review-question-background)] p-4">
                   <p class="mb-3 mt-0 text-sm font-semibold">{{ block.question }}</p>
