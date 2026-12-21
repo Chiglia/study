@@ -1,8 +1,8 @@
 <ng-container *transloco="let t">
   <div class="min-h-screen min-[761px]:flex">
-    <aside class="border-b border-[var(--border)] bg-[var(--review-surface)] px-5 pb-2.5 pt-4 min-[761px]:fixed min-[761px]:inset-y-0 min-[761px]:left-0 min-[761px]:z-20 min-[761px]:flex min-[761px]:w-[218px] min-[761px]:flex-col min-[761px]:overflow-y-auto min-[761px]:border-b-0 min-[761px]:border-r min-[761px]:px-[15px] min-[761px]:pb-[18px] min-[761px]:pt-[35px] min-[1101px]:w-[252px] min-[1101px]:px-[22px]">
-      <div class="flex items-center justify-between">
-        <app-brand destination="/review" [label]="t('review.brandLabel')" />
+    <aside class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--review-surface)] px-5 pb-2.5 pt-4 min-[761px]:fixed min-[761px]:inset-y-0 min-[761px]:left-0 min-[761px]:z-20 min-[761px]:flex min-[761px]:w-[218px] min-[761px]:flex-col min-[761px]:overflow-y-auto min-[761px]:border-b-0 min-[761px]:border-r min-[761px]:px-[15px] min-[761px]:pb-[18px] min-[761px]:pt-[35px] min-[1101px]:w-[252px] min-[1101px]:px-[22px]">
+      <div class="relative z-10 flex items-center justify-between max-[760px]:mb-2.5">
+        <app-brand class="max-[760px]:[&_a]:mb-0" destination="/review" [label]="t('review.brandLabel')" />
         <button type="button" class="grid h-10 w-10 cursor-pointer place-items-center rounded-lg border border-[var(--border)] bg-transparent text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-[var(--purple)] focus-visible:outline-offset-2 min-[761px]:hidden"
           [attr.aria-label]="mobileNavOpen() ? t('app.closeNavigation') : t('app.openNavigation')"
           aria-controls="review-mobile-navigation" [attr.aria-expanded]="mobileNavOpen()"
@@ -10,9 +10,11 @@
           <i [class]="mobileNavOpen() ? 'pi pi-times' : 'pi pi-bars'" aria-hidden="true"></i>
         </button>
       </div>
-      <div id="review-mobile-navigation" [class]="mobileNavOpen() ? '' : 'max-[760px]:hidden'" class="min-[761px]:flex min-[761px]:flex-1 min-[761px]:flex-col">
+      <div id="review-mobile-navigation"
+        [class]="mobileNavOpen() ? 'max-[760px]:visible max-[760px]:[clip-path:inset(0_0_0_0)]' : 'max-[760px]:invisible max-[760px]:pointer-events-none max-[760px]:[clip-path:inset(0_0_100%_0)]'"
+        class="max-[760px]:fixed max-[760px]:inset-0 max-[760px]:flex max-[760px]:w-screen max-[760px]:flex-col max-[760px]:overflow-hidden max-[760px]:overscroll-contain max-[760px]:bg-[var(--review-surface)] max-[760px]:px-5 max-[760px]:pb-5 max-[760px]:pt-[77px] max-[760px]:transition-[clip-path,visibility] max-[760px]:duration-300 max-[760px]:ease-in-out min-[761px]:flex min-[761px]:flex-1 min-[761px]:flex-col">
         <div class="mx-3.5 mb-[18px] hidden text-[9px] font-bold tracking-[1.6px] text-[#a0a1af] min-[761px]:block">{{ t('app.workspace') }}</div>
-        <nav class="flex gap-[5px] min-[761px]:grid min-[761px]:gap-[7px]" [attr.aria-label]="t('app.mainNavigation')">
+        <nav class="flex gap-[5px] max-[760px]:shrink-0 min-[761px]:grid min-[761px]:gap-[7px]" [attr.aria-label]="t('app.mainNavigation')">
           <a routerLink="/review" routerLinkActive="active" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{exact: true}"
             class="flex flex-1 items-center justify-center gap-[7px] rounded-[9px] px-1.5 py-3 text-[11px] font-[550] text-[#737386] hover:bg-[var(--review-hover-background)] [&.active]:bg-[var(--review-active-background)] [&.active]:font-bold [&.active]:text-[var(--review-active-color)] min-[761px]:justify-start min-[761px]:gap-[13px] min-[761px]:p-3.5 min-[761px]:text-[13px]">
             <i class="pi pi-compass" aria-hidden="true"></i>{{ t('app.reviewNavigation') }}
@@ -21,7 +23,7 @@
             <i class="pi pi-arrow-right" aria-hidden="true"></i>{{ t('app.goToTests') }}
           </a>
         </nav>
-        <nav class="mt-5 min-h-0 flex-1 overflow-y-auto border-t border-[var(--border)] pt-4" [attr.aria-label]="t('reviewStudio.sidebarLabel')">
+        <nav class="mt-5 min-h-0 flex-1 overflow-y-auto border-t border-[var(--border)] pt-4 max-[760px]:overscroll-contain" [attr.aria-label]="t('reviewStudio.sidebarLabel')">
           <p class="mb-2 px-2 text-[9px] font-bold tracking-[1.2px] text-[var(--muted)]">{{ t('reviewStudio.sidebarTitle') }}</p>
           @if (catalog.loading()) {
             <p class="px-2 text-[11px] leading-5 text-[var(--muted)]" role="status">{{ t('reviewStudio.catalogLoading') }}</p>
@@ -90,6 +92,9 @@
             }
           }
         </nav>
+        <div class="mt-4 flex shrink-0 justify-end border-t border-[var(--border)] pt-4 min-[761px]:hidden">
+          <app-theme-language-controls />
+        </div>
         <div class="mt-auto hidden border-t border-[var(--border)] pb-0.5 pt-[19px] text-center text-[9px] text-[#a6a4b2] min-[761px]:block">{{ t('app.sidebarFooter') }}</div>
       </div>
     </aside>
