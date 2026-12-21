@@ -149,7 +149,7 @@ export class ReviewLesson {
       }
       const testId = this.quizStore.active()?.id;
       if (!testId) throw new Error(`Quiz collection not selected for lesson ${lesson.id}`);
-      await this.router.navigate(['/test', testId, 'play']);
+      await this.router.navigate(['/test', testId, 'play'], { queryParams: { lesson: lesson.id } });
     } catch (error) {
       console.error('QuizFlow: avvio test della lezione non riuscito', error);
       this.error.set(this.transloco.translate('reviewLesson.testStartError'));

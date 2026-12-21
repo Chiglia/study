@@ -2,6 +2,7 @@
   <p class="mb-4 text-sm text-[var(--muted)]" role="status">
     {{ lessons().length === 1 ? t('reviewStudio.oneResult') : t('reviewStudio.resultCount', {count: lessons().length}) }}
   </p>
+  <ng-content select="[lessonSearch]" />
   <div class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,290px),1fr))] gap-4">
     @for (lesson of visibleLessons(); track lesson.id) {
       <article class="flex min-h-[220px] flex-col rounded-2xl border border-[var(--border)] bg-[var(--review-surface)] p-5 transition hover:-translate-y-0.5 hover:border-[#c5b1e4] hover:shadow-md"

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { parseReviewCatalog } from '../src/app/areas/review/services/review-import.ts';
+import { findSubjectLessons, indexReviewLessons } from '../src/app/areas/review/services/review-search.utils.ts';
 
 const lesson = {
   id: 'one', subject: 'Scienze della Terra', title: 'Terra',
@@ -31,4 +32,20 @@ test('gestisce cataloghi precedenti e rifiuta identificativi non validi o in con
     { ...lesson, subjectId: 'same' },
     { ...lesson, id: 'two', subjectId: 'same', subject: 'Biologia' },
   ])));
+});
+
+test('cerca solo nella materia selezionata anche quando altre lezioni corrispondono', () => {
+  const documents = [
+    { ...lesson, subjectId: 'earth' },
+    { ...lesson, id: 'two', subjectId: 'biology', subject: 'Biologia',
+      translations: { en: { subject: 'Biology', title: 'Earth' } } },
+  ];
+  for (const [language, query] of [['it', 'TÉRRA'], ['en', 'EARTH']]) {
+    const index = indexReviewLessons(parseReviewCatalog({ version: 2, documents }, language));
+    assert.deepEqual(findSubjectLessons(index, 'earth', query).map(item => item.id), ['one']);
+    assert.deepEqual(findSubjectLessons(index, 'biology', query).map(item => item.id), ['two']);
+    assert.deepEqual(findSubjectLessons(index, 'earth', '').map(item => item.id), ['one']);
+    assert.deepEqual(findSubjectLessons(index, 'earth', 'inesistente'), []);
+    assert.deepEqual(findSubjectLessons(index, 'unknown', query), []);
+  }
 });

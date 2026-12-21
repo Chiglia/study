@@ -51,3 +51,7 @@ export function findReviewLessons(index: LessonSearchEntry[], query: string, sub
       - Number(terms.every(term => a.heading.includes(term))))
     .map(({ lesson }) => lesson);
 }
+
+export function findSubjectLessons(index: LessonSearchEntry[], subjectId: string | null, query: string): ReviewPreset[] {
+  return findReviewLessons(index.filter(({ lesson }) => lesson.subjectId === subjectId), query);
+}

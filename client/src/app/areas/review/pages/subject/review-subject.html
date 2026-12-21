@@ -15,7 +15,20 @@
           <i class="pi pi-arrow-left" aria-hidden="true"></i>{{ t('reviewStudio.backToSubjects') }}
         </a>
         <app-review-subject-hero [subject]="activeSubject" />
-        <app-review-lesson-cards [lessons]="lessons()" [accent]="subjectTheme(activeSubject).accent" (start)="startLesson($event)" />
+        <app-review-lesson-cards [lessons]="filteredLessons()" [accent]="subjectTheme(activeSubject).accent" (start)="startLesson($event)">
+          <div lessonSearch class="mb-6">
+            <div class="flex flex-wrap gap-2">
+              <div class="min-w-0 flex-1">
+                <input pInputText id="subject-lesson-search" type="search" class="w-full"
+                  [attr.aria-label]="t('reviewStudio.searchLessons')"
+                  [placeholder]="t('reviewStudio.searchLessonsPlaceholder')" [ngModel]="search()" (ngModelChange)="search.set($event)">
+              </div>
+              @if (search()) {
+                <button type="button" class="rounded-lg border border-[var(--border)] px-4 py-2 text-sm font-semibold" (click)="search.set('')">{{ t('reviewStudio.clearLessonSearch') }}</button>
+              }
+            </div>
+          </div>
+        </app-review-lesson-cards>
       </section>
     } @else {
       <section class="rounded-2xl border border-[var(--border)] bg-[var(--review-surface)] p-8 text-center">

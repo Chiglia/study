@@ -1,0 +1,165 @@
+.result-card:is(.result-low, .result-medium, .result-high)::ng-deep .p-card-body {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.result-spectacle {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  container-type: size;
+  animation: spectacle-exit 8s ease-out forwards;
+}
+
+.spectacle-burst,
+.spectacle-ring {
+  position: absolute;
+  pointer-events: none;
+}
+
+.spectacle-low {
+  background: radial-gradient(ellipse at 50% 120%, rgb(244 138 117 / 55%), transparent 65%);
+}
+
+.spectacle-low .spectacle-burst {
+  inset: -50%;
+  background: repeating-conic-gradient(from 0deg at 50% 82%, rgb(240 139 123 / 25%) 0deg 9deg, transparent 10deg 26deg);
+  animation: dawn-rays 7s ease-out forwards;
+}
+
+.spectacle-low .spectacle-ring {
+  width: 150cqw;
+  height: 150cqw;
+  left: 50%;
+  top: 100%;
+  border: clamp(12px, 3cqw, 30px) solid rgb(250 169 143 / 70%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(.1);
+  animation: dawn-rise 4s ease-out forwards;
+}
+
+.spectacle-medium {
+  background: radial-gradient(ellipse at 50% 100%, rgb(253 194 82 / 42%), transparent 68%);
+}
+
+.spectacle-medium .spectacle-burst {
+  inset: -60%;
+  background: repeating-conic-gradient(from 10deg, rgb(251 185 63 / 38%) 0deg 5deg, transparent 6deg 23deg);
+  animation: progress-rays 7s ease-out forwards;
+}
+
+.spectacle-medium .spectacle-ring {
+  width: 140cqw;
+  height: 140cqw;
+  left: 50%;
+  top: 50%;
+  border: clamp(14px, 4cqw, 35px) solid rgb(255 201 78 / 70%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 35px rgb(255 223 121 / 25%), 0 0 100px #ffd36a;
+  transform: translate(-50%, -50%) scale(.1);
+  animation: progress-ring 3s ease-out forwards;
+}
+
+.spectacle-high {
+  background: radial-gradient(ellipse at 50% 40%, rgb(184 129 243 / 30%), transparent 70%);
+}
+
+.spectacle-high .spectacle-burst {
+  inset: -60%;
+  background: repeating-conic-gradient(from 0deg, rgb(255 208 75 / 36%) 0deg 5deg, transparent 6deg 18deg, rgb(201 135 255 / 28%) 19deg 23deg, transparent 24deg 36deg);
+  animation: celebration-rays 7s ease-out forwards;
+}
+
+.spectacle-high .spectacle-ring {
+  width: 140cqw;
+  height: 140cqw;
+  left: 50%;
+  top: 45%;
+  border: clamp(16px, 4cqw, 40px) solid rgb(255 215 107 / 85%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 30px rgb(221 162 255 / 40%), 0 0 100px #ffcd63;
+  transform: translate(-50%, -50%) scale(.05);
+  animation: celebration-ring 2.5s cubic-bezier(.16, 1, .3, 1) forwards;
+}
+
+.spectacle-confetti {
+  position: absolute;
+  top: -45px;
+  width: clamp(8px, 1.8cqw, 20px);
+  height: clamp(16px, 3cqw, 34px);
+  background: #ffce4d;
+  border-radius: 3px;
+  opacity: 0;
+  animation: confetti-fall 5.2s ease-in var(--delay) forwards;
+}
+
+.spectacle-confetti:nth-of-type(4n) { background: #ed629d; }
+.spectacle-confetti:nth-of-type(4n + 1) { background: #a576ef; border-radius: 50%; }
+.spectacle-confetti:nth-of-type(4n + 2) { background: #48c8be; }
+
+.result-card.result-low {
+  border-color: #df9c9c;
+  box-shadow: 0 18px 55px rgb(207 114 101 / 24%);
+}
+
+.result-card.result-medium {
+  border-color: #d4b46f;
+  box-shadow: 0 18px 55px rgb(215 164 65 / 25%);
+}
+
+.result-card.result-high {
+  border-color: #a98cd2;
+  box-shadow: 0 18px 65px rgb(160 110 210 / 35%);
+}
+
+@keyframes spectacle-exit {
+  0%, 65% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes dawn-rays {
+  from { transform: translateY(28%) rotate(-12deg); opacity: 0; }
+  30% { opacity: 1; }
+  to { transform: translateY(0) rotate(12deg); opacity: .7; }
+}
+
+@keyframes dawn-rise {
+  0% { transform: translate(-50%, -15%) scale(.1); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1.3); opacity: 0; }
+}
+
+@keyframes progress-rays {
+  from { transform: rotate(-35deg) scale(.4); opacity: 0; }
+  25% { opacity: 1; }
+  to { transform: rotate(25deg) scale(1.3); opacity: .5; }
+}
+
+@keyframes progress-ring {
+  to { transform: translate(-50%, -50%) scale(1.5); opacity: 0; }
+}
+
+@keyframes celebration-rays {
+  from { transform: rotate(-30deg) scale(.25); opacity: 0; }
+  20% { opacity: 1; }
+  to { transform: rotate(30deg) scale(1.3); opacity: .6; }
+}
+
+@keyframes celebration-ring {
+  to { transform: translate(-50%, -50%) scale(1.7); opacity: 0; }
+}
+
+@keyframes confetti-fall {
+  0% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg); }
+  85% { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(var(--drift), calc(100cqh + 90px), 0) rotate(900deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .result-spectacle {
+    display: none;
+  }
+}

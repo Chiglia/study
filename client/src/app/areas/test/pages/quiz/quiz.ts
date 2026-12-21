@@ -1,7 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { TranslocoDirective } from '@jsverse/transloco';
-import { Router, RouterLink } from '@angular/router';
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
 import { MessageModule } from 'primeng/message';
@@ -10,6 +10,8 @@ import { TagModule } from 'primeng/tag';
 import { QuizStore } from '../../services/quiz-store';
 import { pageSize } from '../../services/quiz-state';
 import { categories } from '../../services/quiz.models';
+import { ReviewCatalogService } from '../../../review/services/review-catalog.service';
+import { linkedLessonId } from './quiz-review.utils';
 
 @Component({
   selector: 'app-quiz',
@@ -24,11 +26,17 @@ import { categories } from '../../services/quiz.models';
     TagModule,
   ],
   templateUrl: './quiz.html',
-  styleUrl: './quiz.css',
+  styleUrls: ['./quiz.css', './quiz-result.css'],
 })
 export class Quiz {
   readonly store = inject(QuizStore);
   private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
+  private readonly transloco = inject(TranslocoService);
+  private readonly reviewCatalog = inject(ReviewCatalogService);
+  private readonly wrongFeedbackIndexes = new Map<string, number>();
+  private readonly wrongFeedbackCount = 6;
+  private readonly resultMessageIndexes = new Map<string, number>();
   readonly categories = categories;
   readonly visibleQuestions = computed(() => {
     const session = this.store.session();
@@ -107,5 +115,60 @@ export class Quiz {
     const result = this.result();
     return result ? Math.round(result.correct / result.total * 100) : 0;
   });
+  readonly resultRange = computed<'low' | 'medium' | 'high'>(() => {
+    const score = this.score();
+    if (score < 40) return 'low';
+    if (score < 80) return 'medium';
+    return 'high';
+  });
+  readonly celebrationParticles = Array.from({ length: 60 }, (_, index) => index);
+  readonly reviewLoading = signal(false);
+  readonly reviewLookupError = signal(false);
+  async returnToReview(): Promise<void> {
+    if (this.reviewLoading()) return;
+    this.reviewLoading.set(true);
+    this.reviewLookupError.set(false);
+    try {
+      const catalogId = this.store.active()?.catalogId;
+      if (catalogId) {
+        await this.reviewCatalog.load();
+        if (this.reviewCatalog.error()) {
+          this.reviewLookupError.set(true);
+          return;
+        }
+      }
+      const lessonId = linkedLessonId(
+        catalogId, this.reviewCatalog.lessons(), this.route.snapshot.queryParamMap.get('lesson'),
+      );
+      await this.router.navigate(lessonId ? ['/review', 'lesson', lessonId] : ['/review']);
+    } catch (error) {
+      console.error('QuizFlow: ritorno al ripasso non riuscito', error);
+      this.reviewLookupError.set(true);
+    } finally {
+      this.reviewLoading.set(false);
+    }
+  }
+  wrongFeedback(questionId: string): string {
+    let index = this.wrongFeedbackIndexes.get(questionId);
+    if (index === undefined) {
+      index = Math.floor(Math.random() * this.wrongFeedbackCount);
+      this.wrongFeedbackIndexes.set(questionId, index);
+    }
+    return this.transloco.translate(`quiz.wrongMessage${index}`);
+  }
+  completedTitle(): string {
+    const score = this.score();
+    const range = score < 40 ? '0'
+      : score < 60 ? '40'
+      : score < 80 ? '60'
+      : score < 95 ? '80'
+      : '95';
+    let index = this.resultMessageIndexes.get(range);
+    if (index === undefined) {
+      index = Math.floor(Math.random() * 3);
+      this.resultMessageIndexes.set(range, index);
+    }
+    return this.transloco.translate(`quiz.completedTitle${range}_${index}`);
+  }
 
 }
